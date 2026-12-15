@@ -6,26 +6,31 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>BUBLO AI • Friend &amp; INSTA CREDIT Support</title>
+  <!-- Inline SVG Browser Favicon: BUBLO Sunglasses Raccoon Badge -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='47' fill='%23ffffff' stroke='%2308080a' stroke-width='5'/%3E%3Cpath d='M22 39 C16 24 21 15 30 16 C37 17 42 25 44 31 Z' fill='%23ffffff' stroke='%2308080a' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M25 36 C22 27 25 22 29 22 C33 22 37 27 39 32 Z' fill='%2308080a'/%3E%3Cpath d='M56 31 C59 22 66 15 74 16 C82 18 84 28 79 39 Z' fill='%23ffffff' stroke='%2308080a' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M61 32 C64 25 69 21 73 22 C76 23 77 29 75 36 Z' fill='%2308080a'/%3E%3Cpath d='M18 52 C20 33 35 24 50 24 C65 24 80 33 82 52 L88 57 L81 63 L85 69 L75 74 C70 84 61 88 50 88 C39 88 30 84 25 74 L15 69 L19 63 L12 57 Z' fill='%23ffffff' stroke='%2308080a' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M28 42 C34 29 45 26 62 29 C69 31 74 36 76 43 C64 36 39 36 28 42 Z' fill='%238c8f96'/%3E%3Cpath d='M21 47 L80 41 L81 46 L77 48 L75 60 C74 65 70 68 65 68 L56 68 C52 68 49 65 48 61 L47 54 L45 54 L43 61 C42 65 38 68 34 68 L26 68 C21 68 18 65 18 60 L17 49 Z' fill='%2308080a'/%3E%3Cpolygon points='28,47 34,47 26,65 21,65' fill='%23ffffff' opacity='0.9'/%3E%3Cpolygon points='58,44 64,44 56,65 51,65' fill='%23ffffff' opacity='0.9'/%3E%3Cellipse cx='50' cy='72' rx='5.5' ry='3.5' fill='%2308080a'/%3E%3Cpath d='M41 79 C45 83 51 82 54 78 C57 81 61 81 64 78' fill='none' stroke='%2308080a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+
   <style>
-    /* ==================== 1. DESIGN TOKENS ==================== */
+    /* ==================== 1. OBSIDIAN MONOCHROME DESIGN TOKENS ==================== */
     :root {
-      --bg-app: #09090B;
-      --bg-surface: #121216;
-      --bg-elevated: #1A1A20;
-      --bg-hover: #24242C;
-      --bg-glass: rgba(18, 18, 22, 0.88);
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.17);
+      --bg-app: #060608;
+      --bg-surface: #0D0D11;
+      --bg-elevated: #15151B;
+      --bg-hover: #1E1E26;
+      --bg-glass: rgba(14, 14, 18, 0.8);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
       --text-primary: #FAFAFA;
       --text-secondary: #A1A1AA;
       --text-muted: #71717A;
-      --accent: #FAFAFA;
+      --accent: #FFFFFF;
       --accent-text: #09090B;
-      --user-bubble: #FAFAFA;
+      --user-bubble: #FFFFFF;
       --user-text: #09090B;
-      --bot-bubble: #141419;
-      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.72);
-      --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.36);
+      --bot-bubble: #111115;
+      --bot-highlight: rgba(255, 255, 255, 0.06);
+      --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.78);
+      --shadow-sm: 0 6px 24px rgba(0, 0, 0, 0.42);
+      --mesh-top: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(255, 255, 255, 0.055), transparent 70%);
       --green: #22C55E;
       --danger: #EF4444;
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -34,23 +39,25 @@
     }
 
     [data-theme="light"] {
-      --bg-app: #F8F8FA;
+      --bg-app: #F5F5F7;
       --bg-surface: #FFFFFF;
-      --bg-elevated: #F1F1F5;
-      --bg-hover: #E6E6EE;
-      --bg-glass: rgba(255, 255, 255, 0.9);
+      --bg-elevated: #EFEFF4;
+      --bg-hover: #E5E5EC;
+      --bg-glass: rgba(255, 255, 255, 0.84);
       --border: rgba(9, 9, 11, 0.08);
       --border-strong: rgba(9, 9, 11, 0.16);
       --text-primary: #09090B;
       --text-secondary: #52525B;
       --text-muted: #71717A;
-      --accent: #09090B;
+      --accent: #111115;
       --accent-text: #FFFFFF;
-      --user-bubble: #09090B;
+      --user-bubble: #111115;
       --user-text: #FFFFFF;
       --bot-bubble: #FFFFFF;
+      --bot-highlight: rgba(9, 9, 11, 0.03);
       --shadow-lg: 0 24px 64px rgba(9, 9, 11, 0.12);
       --shadow-sm: 0 4px 18px rgba(9, 9, 11, 0.06);
+      --mesh-top: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(9, 9, 11, 0.04), transparent 70%);
     }
 
     /* ==================== 2. RESET & VIEWPORT LOCK ==================== */
@@ -83,6 +90,7 @@
       display: flex;
       overflow: hidden;
       background-color: var(--bg-app);
+      background-image: var(--mesh-top);
       transition: background-color 0.24s ease, color 0.24s ease;
     }
 
@@ -106,7 +114,7 @@
 
     button:active:not(:disabled) { transform: scale(0.96); }
 
-    /* ==================== 3. ANIMATED BUBLO INTRO SPLASH ==================== */
+    /* ==================== 3. CINEMATIC BUBLO INTRO SPLASH ==================== */
     #introOverlay {
       position: fixed;
       inset: 0;
@@ -131,7 +139,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.025) 35%, rgba(5, 5, 7, 0) 68%);
+      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 36%, rgba(5, 5, 7, 0) 68%);
       opacity: 0;
     }
 
@@ -156,8 +164,8 @@
       color: #E4E4E7;
       background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .skip-intro-btn:hover { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; }
@@ -165,17 +173,23 @@
     .intro-stage {
       position: relative;
       z-index: 5;
-      width: min(88vw, 410px);
+      width: min(88vw, 420px);
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 0 12px;
     }
 
+    #introLogoMount {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
     .intro-svg {
       width: 100%;
       height: auto;
-      filter: drop-shadow(0 0 34px rgba(255, 255, 255, 0.14));
+      filter: drop-shadow(0 0 36px rgba(255, 255, 255, 0.16));
     }
 
     .intro-brand-footer {
@@ -207,7 +221,7 @@
 
     .intro-progress {
       margin-top: 16px;
-      width: 144px;
+      width: 148px;
       height: 2.5px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
@@ -235,7 +249,7 @@
       100% { stroke-dashoffset: 0; opacity: 1; }
     }
     @keyframes raccoonRise {
-      0% { opacity: 0; transform: translateY(50px) scale(0.76); }
+      0% { opacity: 0; transform: translateY(48px) scale(0.76); }
       68% { opacity: 1; transform: translateY(-5px) scale(1.03); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
@@ -265,22 +279,22 @@
 
     .intro-active .intro-spotlight { animation: spotlightIn 0.7s var(--ease-spring) forwards; }
     .intro-active .anim-orbit { stroke-dasharray: 1450; stroke-dashoffset: 1450; animation: drawOrbit 0.78s var(--ease-spring) 0.08s forwards; }
-    .intro-active .anim-raccoon { opacity: 0; transform-origin: 250px 210px; animation: raccoonRise 0.64s var(--ease-spring) 0.36s forwards; }
-    .intro-active .anim-sheen { opacity: 0; animation: lensSweep 0.68s ease-in-out 0.88s forwards; }
-    .intro-active .anim-wordmark { opacity: 0; transform-origin: 250px 312px; animation: wordReveal 0.56s var(--ease-spring) 0.85s forwards; }
-    .intro-active .anim-o-star { opacity: 0; transform-origin: 388px 306px; animation: starSpinPulse 0.72s var(--ease-spring) 1.15s forwards; }
+    .intro-active .anim-raccoon { opacity: 0; transform-origin: 250px 210px; animation: raccoonRise 0.64s var(--ease-spring) 0.34s forwards; }
+    .intro-active .anim-sheen { opacity: 0; animation: lensSweep 0.68s ease-in-out 0.86s forwards; }
+    .intro-active .anim-wordmark { opacity: 0; transform-origin: 250px 312px; animation: wordReveal 0.56s var(--ease-spring) 0.82s forwards; }
+    .intro-active .anim-o-star { opacity: 0; transform-origin: 388px 306px; animation: starSpinPulse 0.72s var(--ease-spring) 1.12s forwards; }
     .intro-active .anim-sp1 { animation: twinkle 1.6s ease-in-out 0.3s infinite; }
     .intro-active .anim-sp2 { animation: twinkle 1.4s ease-in-out 0.6s infinite; }
     .intro-active .anim-sp3 { animation: twinkle 1.9s ease-in-out 0.15s infinite; }
-    .intro-active .intro-brand-footer { animation: metaIn 0.48s var(--ease-spring) 1.32s forwards; }
+    .intro-active .intro-brand-footer { animation: metaIn 0.48s var(--ease-spring) 1.3s forwards; }
     .intro-active .intro-progress-fill { animation: barProgress 2.35s linear forwards; }
 
-    /* ==================== 4. SIDEBAR (DESKTOP TOGGLE + MOBILE DRAWER) ==================== */
+    /* ==================== 4. SIDEBAR (DESKTOP >= 900px + MOBILE DRAWER) ==================== */
     #sidebarBackdrop {
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: rgba(0, 0, 0, 0.56);
+      background: rgba(0, 0, 0, 0.58);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       opacity: 0;
@@ -294,7 +308,9 @@
       width: var(--sidebar-w);
       flex-shrink: 0;
       height: 100%;
-      background: var(--bg-surface);
+      background: var(--bg-glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -303,7 +319,7 @@
       transition: transform 0.32s var(--ease-spring), width 0.32s var(--ease-spring), opacity 0.24s ease, background-color 0.24s ease;
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 900px) {
       #sidebar.collapsed {
         width: 0;
         opacity: 0;
@@ -313,15 +329,12 @@
       }
     }
 
-    @media (max-width: 1023px) {
+    @media (max-width: 899px) {
       #sidebar {
         position: fixed;
         top: 0;
         left: 0;
         bottom: 0;
-        background: var(--bg-glass);
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
         transform: translateX(-100%);
       }
       #sidebar.open { transform: translateX(0); }
@@ -339,16 +352,24 @@
 
     .brand-lockup { display: flex; align-items: center; gap: 10px; }
 
-    .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--accent);
-      display: flex;
+    /* BUBLO Raccoon Sticker Avatar Badge */
+    .bublo-avatar-ring {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
+      overflow: hidden;
       flex-shrink: 0;
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease;
+    }
+
+    .bublo-avatar-ring:hover {
+      transform: rotate(-6deg) scale(1.06);
     }
 
     .brand-title { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
@@ -378,10 +399,10 @@
     .sync-pill.synced { color: var(--text-secondary); }
 
     .icon-btn {
-      min-width: 40px;
-      min-height: 40px;
-      width: 40px;
-      height: 40px;
+      min-width: 38px;
+      min-height: 38px;
+      width: 38px;
+      height: 38px;
       border-radius: 11px;
       display: inline-flex;
       align-items: center;
@@ -603,7 +624,7 @@
     .ic-tg-badge { font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--accent-text); }
 
     .credits-block { text-align: center; }
-    .credit-line { font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); line-height: 1.65; }
+    .credit-line { font-size: 9.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--text-muted); line-height: 1.65; }
     .credit-line strong { color: var(--text-primary); font-weight: 800; }
     .credit-line a { color: var(--text-primary); text-decoration: none; border-bottom: 1px dotted var(--border-strong); }
     .credit-line a:hover { opacity: 0.8; }
@@ -615,7 +636,7 @@
       height: 100%;
       display: flex;
       flex-direction: column;
-      background: var(--bg-app);
+      background: transparent;
     }
 
     .top-bar {
@@ -624,8 +645,8 @@
       padding: max(8px, env(safe-area-inset-top)) 14px 8px;
       border-bottom: 1px solid var(--border);
       background: var(--bg-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -633,12 +654,45 @@
       z-index: 20;
     }
 
-    .top-left, .top-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .top-left, .top-right { display: flex; align-items: center; gap: 7px; min-width: 0; }
     .top-left { flex: 1; overflow: hidden; }
 
     .top-brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .top-brand-name { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; }
-    @media (max-width: 520px) { .top-brand-name { display: none; } }
+
+    .top-wordmark {
+      display: inline-flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .wordmark-o {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      color: var(--bg-app);
+      margin-left: 1px;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
+      margin-left: 2px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 520px) {
+      .top-wordmark, .live-dot { display: none; }
+    }
 
     .mode-pill-scroll {
       display: flex;
@@ -673,8 +727,8 @@
     .mode-pill-btn.active { background: var(--accent); color: var(--accent-text); }
 
     .header-avatar-btn {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid var(--border-strong);
       background: var(--bg-elevated);
@@ -700,6 +754,7 @@
       scroll-behavior: smooth;
     }
 
+    /* Welcome Hero Pedestal */
     #welcomeView {
       margin: auto;
       width: 100%;
@@ -708,14 +763,23 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 8px 4px 16px;
+      padding: 6px 4px 16px;
+    }
+
+    .welcome-pedestal {
+      position: relative;
+      padding: 14px 24px 10px;
+      border-radius: 26px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+      animation: floatSoft 4.2s ease-in-out infinite;
     }
 
     .welcome-badge {
-      width: 108px;
+      width: 156px;
       height: auto;
-      margin-bottom: 12px;
-      animation: floatSoft 4s ease-in-out infinite;
     }
 
     @keyframes floatSoft {
@@ -724,7 +788,29 @@
     }
 
     .welcome-title { font-size: clamp(22px, 4vw, 30px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
-    .welcome-desc { font-size: 14px; color: var(--text-secondary); max-width: 480px; line-height: 1.55; margin-bottom: 22px; }
+    .welcome-desc { font-size: 14px; color: var(--text-secondary); max-width: 490px; line-height: 1.55; margin-bottom: 14px; }
+
+    .welcome-ic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px 5px 6px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      transition: border-color 0.16s ease, color 0.16s ease, transform 0.14s var(--ease-spring);
+    }
+
+    .welcome-ic-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
 
     .starter-grid {
       display: grid;
@@ -738,7 +824,7 @@
     .starter-chip {
       text-align: left;
       padding: 13px 15px;
-      border-radius: 15px;
+      border-radius: 16px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
@@ -748,14 +834,14 @@
     .starter-tag { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
     .starter-text { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
 
-    /* Messages */
+    /* ==================== 6. CHAT MESSAGES & RACCOON AVATAR ==================== */
     #messagesList {
       width: 100%;
-      max-width: 800px;
+      max-width: 820px;
       margin: 0 auto;
       display: none;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
       padding-bottom: 10px;
     }
 
@@ -764,7 +850,7 @@
     .msg-row {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 11px;
       will-change: transform, opacity;
       animation: msgSpring 0.3s var(--ease-spring);
     }
@@ -776,27 +862,75 @@
 
     .msg-row.user { justify-content: flex-end; }
 
-    .bot-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: var(--accent);
+    .bot-raccoon-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4px;
+      overflow: hidden;
       flex-shrink: 0;
       margin-top: 2px;
+      transition: transform 0.22s var(--ease-spring);
     }
 
-    .msg-content-wrap { display: flex; flex-direction: column; align-items: flex-start; max-width: min(84%, 640px); }
+    .msg-row.bot:hover .bot-raccoon-avatar {
+      transform: rotate(-7deg) scale(1.06);
+    }
+
+    .bot-raccoon-avatar.typing-bob {
+      animation: avatarBob 1.1s ease-in-out infinite;
+    }
+
+    @keyframes avatarBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(-5deg); }
+    }
+
+    .msg-content-wrap { display: flex; flex-direction: column; align-items: flex-start; max-width: min(85%, 650px); }
     .msg-row.user .msg-content-wrap { align-items: flex-end; }
+
+    .msg-header-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+      padding-left: 2px;
+    }
+
+    .msg-sender-name {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .msg-mode-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .msg-time {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
 
     .msg-bubble {
       padding: 13px 16px;
       border-radius: 18px;
       font-size: 14.5px;
-      line-height: 1.6;
+      line-height: 1.62;
       word-wrap: break-word;
       white-space: pre-wrap;
     }
@@ -806,14 +940,16 @@
       color: var(--user-text);
       border-bottom-right-radius: 5px;
       font-weight: 500;
+      box-shadow: var(--shadow-sm);
     }
 
     .msg-row.bot .msg-bubble {
       background: var(--bot-bubble);
       color: var(--text-primary);
       border: 1px solid var(--border);
+      border-top-color: var(--border-strong);
       border-bottom-left-radius: 5px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-sm), inset 0 1px 0 var(--bot-highlight);
     }
 
     .msg-bubble strong { font-weight: 700; }
@@ -822,7 +958,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 11px;
     }
 
     .chat-action-btn {
@@ -847,28 +983,28 @@
       border: 1px solid var(--border-strong);
     }
 
-    .msg-meta {
-      margin-top: 5px;
+    .msg-tools {
+      margin-top: 6px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-size: 11px;
       color: var(--text-muted);
     }
 
-    .copy-msg-btn {
+    .msg-tool-btn {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 4px 8px;
+      border-radius: 7px;
       font-size: 11px;
       font-weight: 600;
       color: var(--text-muted);
     }
 
-    .copy-msg-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
-    .copy-msg-btn.copied { color: var(--green); }
+    .msg-tool-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .msg-tool-btn.active { color: var(--green); background: rgba(34, 197, 94, 0.12); }
 
     .typing-dots { display: inline-flex; align-items: center; gap: 5px; padding: 4px 2px; }
     .typing-dots span {
@@ -885,36 +1021,73 @@
       40% { transform: translateY(-3px) scale(1.1); opacity: 1; }
     }
 
-    /* ==================== 6. INPUT DOCK & COPYRIGHT FOOTER ==================== */
+    /* ==================== 7. FLOATING INPUT DOCK & COPYRIGHT FOOTER ==================== */
     .input-dock {
       flex-shrink: 0;
-      padding: 10px 14px max(10px, env(safe-area-inset-bottom));
-      background: var(--bg-app);
+      padding: 8px 14px max(10px, env(safe-area-inset-bottom));
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--border);
     }
 
+    .quick-chips-bar {
+      max-width: 820px;
+      margin: 0 auto 8px;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .quick-chips-bar::-webkit-scrollbar { display: none; }
+    .quick-chips-bar.visible { display: flex; }
+
+    .quick-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .quick-chip:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
     .input-box {
-      max-width: 800px;
+      max-width: 820px;
       margin: 0 auto;
       display: flex;
       align-items: flex-end;
       gap: 8px;
-      padding: 8px 8px 8px 15px;
-      border-radius: 17px;
+      padding: 7px 7px 7px 16px;
+      border-radius: 24px;
       background: var(--bg-surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .input-box:focus-within { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+    .input-box:focus-within {
+      border-color: var(--text-secondary);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05), var(--shadow-sm);
+    }
 
     #chatInput {
       flex: 1;
       resize: none;
-      max-height: 120px;
+      max-height: 116px;
       font-size: 15px;
       line-height: 1.45;
-      padding: 6px 0;
+      padding: 7px 0;
       color: var(--text-primary);
     }
 
@@ -923,7 +1096,7 @@
     #sendBtn {
       width: 40px;
       height: 40px;
-      border-radius: 12px;
+      border-radius: 50%;
       background: var(--accent);
       color: var(--accent-text);
       display: inline-flex;
@@ -936,7 +1109,7 @@
 
     /* Dedicated Bottom Logo + Copyright Footer */
     .app-footer {
-      max-width: 800px;
+      max-width: 820px;
       margin: 9px auto 0;
       display: flex;
       flex-wrap: wrap;
@@ -964,18 +1137,6 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-    }
-
-    .footer-bublo-mini {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      background: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 3px;
-      flex-shrink: 0;
     }
 
     .footer-copy {
@@ -1011,7 +1172,7 @@
       .app-footer { justify-content: center; text-align: center; }
     }
 
-    /* ==================== 7. AUTH MODAL & TOAST ==================== */
+    /* ==================== 8. AUTH MODAL & TOAST ==================== */
     #authModal {
       position: fixed;
       inset: 0;
@@ -1021,8 +1182,8 @@
       justify-content: center;
       padding: 16px;
       background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     #authModal.open { display: flex; }
@@ -1041,7 +1202,7 @@
 
     .auth-close { position: absolute; top: 14px; right: 14px; }
     .auth-header { text-align: center; margin-bottom: 18px; }
-    .auth-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-top: 8px; }
+    .auth-title { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin-top: 10px; }
     .auth-sub { font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; }
 
     .auth-tabs {
@@ -1151,123 +1312,18 @@
 </head>
 <body>
 
-  <!-- ==================== 1. ANIMATED BUBLO INTRO SPLASH ==================== -->
+  <!-- ==================== 1. CINEMATIC BUBLO INTRO SPLASH ==================== -->
   <div id="introOverlay" class="intro-active" aria-label="BUBLO AI Intro">
     <div class="intro-spotlight"></div>
     <div id="introStars"></div>
     <button id="skipIntroBtn" type="button" class="skip-intro-btn" onclick="window.dismissBubloIntro && window.dismissBubloIntro()">Skip Intro →</button>
 
     <div class="intro-stage">
-      <svg viewBox="0 0 500 390" class="intro-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BUBLO Raccoon Logo">
-        <defs>
-          <clipPath id="lensClip">
-            <path d="M188 154 L245 147 C250 146 254 150 253 156 L246 184 C244 192 236 198 227 198 L201 198 C192 198 186 191 185 182 L183 161 C182 157 185 154 188 154 Z" />
-            <path d="M268 144 L326 135 C331 134 335 138 334 144 L329 172 C327 181 319 188 309 189 L283 191 C274 191 267 185 266 176 L263 151 C262 147 265 144 268 144 Z" />
-          </clipPath>
-          <linearGradient id="glintGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
-            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95" />
-            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-          </linearGradient>
-          <filter id="glowStar" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="3.5" result="blur" />
-            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-        </defs>
-
-        <!-- Sweeping Orbit Ring -->
-        <path class="anim-orbit"
-          d="M 86 266 C 16 305, 16 366, 126 364 C 240 362, 418 284, 444 196 C 462 138, 405 134, 342 150"
-          fill="none" stroke="#FFFFFF" stroke-width="10.5" stroke-linecap="round" />
-
-        <!-- Twinkling 4-Point Sparkles -->
-        <g class="anim-sp1" fill="#FFFFFF" filter="url(#glowStar)">
-          <path d="M88 142 Q91 161 108 164 Q91 167 88 186 Q85 167 68 164 Q85 161 88 142 Z" />
-        </g>
-        <g class="anim-sp2" fill="#FFFFFF" filter="url(#glowStar)">
-          <path d="M402 186 Q405 201 419 204 Q405 207 402 222 Q399 207 385 204 Q399 201 402 186 Z" />
-        </g>
-        <g class="anim-sp3" fill="#FFFFFF" opacity="0.72">
-          <path d="M138 90 Q140 98 148 100 Q140 102 138 110 Q136 102 128 100 Q136 98 138 90 Z" />
-        </g>
-
-        <!-- Sunglasses-Wearing Raccoon Mascot -->
-        <g class="anim-raccoon">
-          <g stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">
-            <path d="M135 268 C82 268, 52 246, 56 214 C60 184, 96 176, 134 198 Z" fill="#101014" />
-            <path d="M70 245 C78 224, 98 210, 122 212" fill="none" stroke="#E4E4E7" stroke-width="10" stroke-linecap="round" />
-            <path d="M84 260 C95 242, 112 232, 132 234" fill="none" stroke="#A1A1AA" stroke-width="9" stroke-linecap="round" />
-          </g>
-          <path d="M152 152 C136 116, 144 92, 162 88 C184 84, 206 106, 214 124 Z" fill="#FFFFFF" stroke="#050507" stroke-width="7" stroke-linejoin="round" />
-          <path d="M159 144 C150 120, 155 104, 166 102 C180 100, 194 114, 200 126 Z" fill="#101014" />
-          <path d="M254 108 C264 80, 286 64, 304 68 C322 72, 326 104, 318 134 Z" fill="#FFFFFF" stroke="#050507" stroke-width="7" stroke-linejoin="round" />
-          <path d="M266 108 C273 88, 287 78, 298 81 C308 84, 312 104, 307 124 Z" fill="#101014" />
-          <path d="M148 164 C152 126, 198 102, 248 102 C298 102, 336 126, 344 162 L362 172 L346 186 L360 200 L338 214 C334 242, 300 264, 250 266 C200 268, 162 248, 148 220 L128 206 L144 192 L130 176 Z"
-                fill="#FFFFFF" stroke="#050507" stroke-width="7" stroke-linejoin="round" />
-          <path d="M174 146 C192 114, 242 105, 294 114 C314 118, 328 132, 334 148 C302 134, 224 134, 174 146 Z" fill="#A1A1AA" />
-          <path d="M164 174 C178 148, 220 142, 256 146 C294 142, 328 148, 338 172 C328 196, 296 208, 266 196 C258 192, 248 192, 240 198 C210 212, 174 202, 164 174 Z" fill="#101014" />
-          <ellipse cx="268" cy="212" rx="44" ry="30" fill="#FFFFFF" />
-          <path d="M262 194 C270 192, 282 194, 285 200 C286 205, 278 211, 272 211 C265 211, 258 204, 260 198 Z" fill="#050507" />
-          <ellipse cx="270" cy="198" rx="4.5" ry="2" fill="#FFFFFF" opacity="0.7" />
-          <path d="M245 218 C254 226, 268 225, 274 216 C280 223, 291 222, 296 214" fill="none" stroke="#050507" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-
-          <!-- Sunglasses + Glint -->
-          <path d="M178 154 L338 132 L341 142 L334 146 L329 174 C327 184 318 191 307 192 L281 194 C271 194 263 187 262 177 L259 158 L254 159 L248 184 C246 194 237 201 226 201 L199 201 C189 201 182 194 181 184 L178 160 Z"
-                fill="#050507" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" />
-          <g clip-path="url(#lensClip)">
-            <polygon points="204,142 220,142 198,204 182,204" fill="#FFFFFF" opacity="0.88" />
-            <polygon points="228,142 235,142 213,204 206,204" fill="#FFFFFF" opacity="0.45" />
-            <polygon points="284,132 300,132 278,198 262,198" fill="#FFFFFF" opacity="0.88" />
-            <polygon points="308,132 315,132 293,198 286,198" fill="#FFFFFF" opacity="0.45" />
-            <rect class="anim-sheen" x="180" y="125" width="48" height="92" fill="url(#glintGrad)" />
-          </g>
-
-          <!-- Paws -->
-          <path d="M174 268 C172 246, 186 224, 206 218 C222 214, 236 226, 236 244 C236 258, 226 268, 214 272 Z" fill="#101014" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />
-          <path d="M282 268 C280 246, 298 232, 322 232 C346 232, 360 248, 356 268 Z" fill="#101014" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />
-        </g>
-
-        <!-- Bold BUBLO Wordmark + Spinning 4-Point Star in "O" -->
-        <g class="anim-wordmark" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="900" font-size="86" text-anchor="middle">
-          <text x="102" y="336" fill="#050507" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round">B</text>
-          <text x="102" y="336" fill="#050507">B</text>
-          <text x="174" y="336" fill="#050507" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round">U</text>
-          <text x="174" y="336" fill="#050507">U</text>
-          <text x="246" y="336" fill="#050507" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round">B</text>
-          <text x="246" y="336" fill="#050507">B</text>
-          <text x="312" y="336" fill="#050507" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round">L</text>
-          <text x="312" y="336" fill="#050507">L</text>
-          <circle cx="388" cy="306" r="36" fill="#050507" stroke="#FFFFFF" stroke-width="12" />
-          <circle cx="388" cy="306" r="31" fill="#050507" />
-        </g>
-        <g class="anim-o-star" filter="url(#glowStar)">
-          <path d="M388 282 Q392 302 412 306 Q392 310 388 330 Q384 310 364 306 Q384 302 388 282 Z" fill="#FFFFFF" />
-        </g>
-      </svg>
+      <div id="introLogoMount"></div>
 
       <div class="intro-brand-footer">
         <a href="https://t.me/+RIW-APDI62Y0ZTRl" target="_blank" rel="noopener noreferrer" class="intro-ic-badge">
-          <span class="ic-logo-wrap" style="width:26px;height:26px;">
-            <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-              <defs><path id="icArcIntro" d="M 30,104 A 70,70 0 1,1 170,104" /></defs>
-              <circle cx="100" cy="100" r="95" fill="#FFFFFF" stroke="#050507" stroke-width="5" />
-              <circle cx="100" cy="100" r="86" fill="none" stroke="#050507" stroke-width="2.2" />
-              <circle cx="100" cy="100" r="55" fill="none" stroke="#050507" stroke-width="2.8" />
-              <text font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#050507" letter-spacing="1.2">
-                <textPath href="#icArcIntro" startOffset="50%" text-anchor="middle">INSTA CREDIT</textPath>
-              </text>
-              <polygon points="31,103 33,108 38,108 34,111 35,116 31,113 27,116 28,111 24,108 29,108" fill="#050507" />
-              <polygon points="169,103 171,108 176,108 172,111 173,116 169,113 165,116 166,111 162,108 167,108" fill="#050507" />
-              <polygon points="81,164 83,168 87,168 84,171 85,175 81,172 77,175 78,171 75,168 79,168" fill="#050507" />
-              <polygon points="100,161 103,168 110,168 104,172 106,179 100,175 94,179 96,172 90,168 97,168" fill="#050507" />
-              <polygon points="119,164 121,168 125,168 122,171 123,175 119,172 115,175 116,171 113,168 117,168" fill="#050507" />
-              <rect x="66" y="66" width="68" height="68" rx="18" fill="none" stroke="#050507" stroke-width="8" />
-              <circle cx="100" cy="100" r="17" fill="none" stroke="#050507" stroke-width="7.5" />
-              <path d="M 65 112 Q 78 114 88 103 L 96 95 L 103 103 L 122 82" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M 65 112 Q 78 114 88 103 L 96 95 L 103 103 L 122 82" fill="none" stroke="#050507" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-              <polygon points="127,76 113,80 123,90" fill="#050507" />
-            </svg>
-          </span>
+          <span id="introIcMount" class="ic-logo-wrap" style="width:26px;height:26px;"></span>
           <span>CREATED BY IMAGINARY XD • POWERED BY INSTA CREDIT</span>
         </a>
       </div>
@@ -1286,17 +1342,12 @@
     <aside id="sidebar" aria-label="BUBLO Sidebar">
       <div class="sidebar-header">
         <div class="brand-lockup">
-          <div class="brand-badge">
-            <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="50" cy="50" r="46" fill="#050507" />
-              <path d="M50 16 Q54 44 84 50 Q54 56 50 84 Q46 56 16 50 Q46 44 50 16 Z" fill="#FFFFFF" />
-            </svg>
-          </div>
+          <div id="sidebarBubloLogo" class="bublo-avatar-ring" title="BUBLO AI"></div>
           <div>
             <div class="brand-title">BUBLO AI</div>
             <div id="syncStatusPill" class="sync-pill">
               <span class="sync-dot"></span>
-              <span id="syncStatusText">Guest • Local</span>
+              <span id="syncStatusText">Local Mode</span>
             </div>
           </div>
         </div>
@@ -1341,27 +1392,7 @@
         </div>
 
         <a href="https://t.me/+RIW-APDI62Y0ZTRl" target="_blank" rel="noopener noreferrer" class="ic-telegram-card" aria-label="Powered by INSTA CREDIT on Telegram">
-          <div class="ic-logo-wrap">
-            <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="INSTA CREDIT Logo">
-              <defs><path id="icArcSidebar" d="M 30,104 A 70,70 0 1,1 170,104" /></defs>
-              <circle cx="100" cy="100" r="95" fill="#FFFFFF" stroke="#050507" stroke-width="4.5" />
-              <circle cx="100" cy="100" r="87" fill="none" stroke="#050507" stroke-width="2" />
-              <circle cx="100" cy="100" r="55" fill="none" stroke="#050507" stroke-width="2.5" />
-              <text font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#050507" letter-spacing="1.4">
-                <textPath href="#icArcSidebar" startOffset="50%" text-anchor="middle">INSTA CREDIT</textPath>
-              </text>
-              <polygon points="31,103 33,108 38,108 34,111 35,116 31,113 27,116 28,111 24,108 29,108" fill="#050507" />
-              <polygon points="169,103 171,108 176,108 172,111 173,116 169,113 165,116 166,111 162,108 167,108" fill="#050507" />
-              <polygon points="81,164 83,168 87,168 84,171 85,175 81,172 77,175 78,171 75,168 79,168" fill="#050507" />
-              <polygon points="100,161 103,168 110,168 104,172 106,179 100,175 94,179 96,172 90,168 97,168" fill="#050507" />
-              <polygon points="119,164 121,168 125,168 122,171 123,175 119,172 115,175 116,171 113,168 117,168" fill="#050507" />
-              <rect x="66" y="66" width="68" height="68" rx="18" fill="none" stroke="#050507" stroke-width="7.5" />
-              <circle cx="100" cy="100" r="17" fill="none" stroke="#050507" stroke-width="7" />
-              <path d="M 65 112 Q 78 114 88 103 L 96 95 L 103 103 L 122 82" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M 65 112 Q 78 114 88 103 L 96 95 L 103 103 L 122 82" fill="none" stroke="#050507" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
-              <polygon points="127,76 113,80 123,90" fill="#050507" />
-            </svg>
-          </div>
+          <div id="sidebarIcMount" class="ic-logo-wrap"></div>
           <div class="ic-card-meta">
             <div class="ic-card-kicker">Powered By</div>
             <div class="ic-card-title">
@@ -1388,10 +1419,11 @@
           </button>
 
           <div class="top-brand">
-            <div class="brand-badge" style="width:30px;height:30px;border-radius:9px;padding:3px;">
-              <svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#050507"/><path d="M50 16 Q54 44 84 50 Q54 56 50 84 Q46 56 16 50 Q46 44 50 16 Z" fill="#FFFFFF"/></svg>
-            </div>
-            <span class="top-brand-name">BUBLO</span>
+            <div id="headerBubloLogo" class="bublo-avatar-ring" style="width:34px;height:34px;" title="BUBLO AI"></div>
+            <span class="top-wordmark">
+              BUBL<span class="wordmark-o"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M12 2 Q13.5 10.5 22 12 Q13.5 13.5 12 22 Q10.5 13.5 2 12 Q10.5 10.5 12 2 Z"/></svg></span>
+            </span>
+            <span class="live-dot" title="BUBLO Online"></span>
           </div>
 
           <div class="mode-pill-scroll">
@@ -1420,44 +1452,8 @@
       <!-- Scrollable Chat Area -->
       <div id="chatScroll">
         <div id="welcomeView">
-          <div class="welcome-badge">
-            <svg viewBox="0 0 500 380" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
-              <path d="M 86 266 C 16 305, 16 366, 126 364 C 240 362, 418 284, 444 196 C 462 138, 405 134, 342 150"
-                fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" />
-              <path d="M88 142 Q91 161 108 164 Q91 167 88 186 Q85 167 68 164 Q85 161 88 142 Z" fill="currentColor" />
-              <path d="M402 186 Q405 201 419 204 Q405 207 402 222 Q399 207 385 204 Q399 201 402 186 Z" fill="currentColor" />
-              <path d="M135 268 C82 268, 52 246, 56 214 C60 184, 96 176, 134 198 Z" fill="#101014" stroke="#FFFFFF" stroke-width="4" />
-              <path d="M70 245 C78 224, 98 210, 122 212" fill="none" stroke="#E4E4E7" stroke-width="9" stroke-linecap="round" />
-              <path d="M152 152 C136 116, 144 92, 162 88 C184 84, 206 106, 214 124 Z" fill="#FFFFFF" stroke="#050507" stroke-width="7" stroke-linejoin="round" />
-              <path d="M159 144 C150 120, 155 104, 166 102 C180 100, 194 114, 200 126 Z" fill="#101014" />
-              <path d="M254 108 C264 80, 286 64, 304 68 C322 72, 326 104, 318 134 Z" fill="#FFFFFF" stroke="#050507" stroke-width="7" stroke-linejoin="round" />
-              <path d="M266 108 C273 88, 287 78, 298 81 C308 84, 312 104, 307 124 Z" fill="#101014" />
-              <path d="M148 164 C152 126, 198 102, 248 102 C298 102, 336 126, 344 162 L362 172 L346 186 L360 200 L338 214 C334 242, 300 264, 250 266 C200 268, 162 248, 148 220 L128 206 L144 192 L130 176 Z"
-                fill="#FFFFFF" stroke="#050507" stroke-width="7" stroke-linejoin="round" />
-              <path d="M174 146 C192 114, 242 105, 294 114 C314 118, 328 132, 334 148 C302 134, 224 134, 174 146 Z" fill="#A1A1AA" />
-              <path d="M164 174 C178 148, 220 142, 256 146 C294 142, 328 148, 338 172 C328 196, 296 208, 266 196 C258 192, 248 192, 240 198 C210 212, 174 202, 164 174 Z" fill="#101014" />
-              <ellipse cx="268" cy="212" rx="44" ry="30" fill="#FFFFFF" />
-              <path d="M262 194 C270 192, 282 194, 285 200 C286 205, 278 211, 272 211 C265 211, 258 204, 260 198 Z" fill="#050507" />
-              <path d="M245 218 C254 226, 268 225, 274 216 C280 223, 291 222, 296 214" fill="none" stroke="#050507" stroke-width="4.5" stroke-linecap="round" />
-              <path d="M178 154 L338 132 L341 142 L334 146 L329 174 C327 184 318 191 307 192 L281 194 C271 194 263 187 262 177 L259 158 L254 159 L248 184 C246 194 237 201 226 201 L199 201 C189 201 182 194 181 184 L178 160 Z"
-                fill="#050507" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" />
-              <polygon points="204,154 218,152 199,196 187,196" fill="#FFFFFF" opacity="0.88" />
-              <polygon points="284,144 298,142 279,188 267,188" fill="#FFFFFF" opacity="0.88" />
-              <path d="M174 268 C172 246, 186 224, 206 218 C222 214, 236 226, 236 244 C236 258, 226 268, 214 272 Z" fill="#101014" stroke="#FFFFFF" stroke-width="4" />
-              <path d="M282 268 C280 246, 298 232, 322 232 C346 232, 360 248, 356 268 Z" fill="#101014" stroke="#FFFFFF" stroke-width="4" />
-              <g font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="900" font-size="84" text-anchor="middle">
-                <text x="102" y="334" fill="#050507" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round">B</text>
-                <text x="102" y="334" fill="#050507">B</text>
-                <text x="174" y="334" fill="#050507" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round">U</text>
-                <text x="174" y="334" fill="#050507">U</text>
-                <text x="246" y="334" fill="#050507" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round">B</text>
-                <text x="246" y="334" fill="#050507">B</text>
-                <text x="312" y="334" fill="#050507" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round">L</text>
-                <text x="312" y="334" fill="#050507">L</text>
-                <circle cx="388" cy="304" r="35" fill="#050507" stroke="#FFFFFF" stroke-width="11" />
-                <path d="M388 282 Q392 300 410 304 Q392 308 388 326 Q384 308 366 304 Q384 300 388 282 Z" fill="#FFFFFF" />
-              </g>
-            </svg>
+          <div class="welcome-pedestal">
+            <div id="welcomeLogoMount" class="welcome-badge"></div>
           </div>
 
           <h1 id="welcomeHeading" class="welcome-title">Hey, I'm BUBLO.</h1>
@@ -1465,14 +1461,26 @@
             Your friendly English &amp; Hinglish companion and INSTA CREDIT support assistant. Instant replies, cloud sync, zero lag.
           </p>
 
+          <a href="https://t.me/+RIW-APDI62Y0ZTRl" target="_blank" rel="noopener noreferrer" class="welcome-ic-pill">
+            <span id="welcomeIcMount" class="ic-logo-wrap" style="width:22px;height:22px;"></span>
+            <span>Powered by INSTA CREDIT (Telegram) ↗</span>
+          </a>
+
           <div id="starterGrid" class="starter-grid"></div>
         </div>
 
         <div id="messagesList"></div>
       </div>
 
-      <!-- Bottom Input Composer + Dedicated Logo & Copyright Footer -->
+      <!-- Floating Input Dock + Quick Support Chips + Copyright Footer -->
       <div class="input-dock">
+        <div id="quickChipsBar" class="quick-chips-bar">
+          <button type="button" class="quick-chip" data-q="My payment stuck">Payment Stuck</button>
+          <button type="button" class="quick-chip" data-q="How do I get a refund?">Refund Status</button>
+          <button type="button" class="quick-chip" data-q="My order is pending">Pending Order</button>
+          <button type="button" class="quick-chip" data-q="Contact Owner @imaginary_xd">Contact Owner</button>
+        </div>
+
         <div class="input-box">
           <textarea id="chatInput" rows="1" placeholder="Message BUBLO..." autocomplete="off"></textarea>
           <button id="sendBtn" type="button" disabled aria-label="Send Message">
@@ -1482,34 +1490,12 @@
 
         <footer class="app-footer" aria-label="BUBLO AI Copyright and Links">
           <div class="footer-logos">
-            <span class="footer-bublo-mini" title="BUBLO AI">
-              <svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#050507"/><path d="M50 16 Q54 44 84 50 Q54 56 50 84 Q46 56 16 50 Q46 44 50 16 Z" fill="#FFFFFF"/></svg>
-            </span>
-            <a href="https://t.me/+RIW-APDI62Y0ZTRl" target="_blank" rel="noopener noreferrer" class="ic-logo-wrap" style="width:24px;height:24px;" title="INSTA CREDIT">
-              <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                <defs><path id="icArcFooter" d="M 30,104 A 70,70 0 1,1 170,104" /></defs>
-                <circle cx="100" cy="100" r="95" fill="#FFFFFF" stroke="#050507" stroke-width="5" />
-                <circle cx="100" cy="100" r="86" fill="none" stroke="#050507" stroke-width="2.2" />
-                <circle cx="100" cy="100" r="55" fill="none" stroke="#050507" stroke-width="2.8" />
-                <text font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#050507" letter-spacing="1.2">
-                  <textPath href="#icArcFooter" startOffset="50%" text-anchor="middle">INSTA CREDIT</textPath>
-                </text>
-                <polygon points="31,103 33,108 38,108 34,111 35,116 31,113 27,116 28,111 24,108 29,108" fill="#050507" />
-                <polygon points="169,103 171,108 176,108 172,111 173,116 169,113 165,116 166,111 162,108 167,108" fill="#050507" />
-                <polygon points="81,164 83,168 87,168 84,171 85,175 81,172 77,175 78,171 75,168 79,168" fill="#050507" />
-                <polygon points="100,161 103,168 110,168 104,172 106,179 100,175 94,179 96,172 90,168 97,168" fill="#050507" />
-                <polygon points="119,164 121,168 125,168 122,171 123,175 119,172 115,175 116,171 113,168 117,168" fill="#050507" />
-                <rect x="66" y="66" width="68" height="68" rx="18" fill="none" stroke="#050507" stroke-width="8" />
-                <circle cx="100" cy="100" r="17" fill="none" stroke="#050507" stroke-width="7.5" />
-                <path d="M 65 112 Q 78 114 88 103 L 96 95 L 103 103 L 122 82" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M 65 112 Q 78 114 88 103 L 96 95 L 103 103 L 122 82" fill="none" stroke="#050507" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-                <polygon points="127,76 113,80 123,90" fill="#050507" />
-              </svg>
-            </a>
-            <span class="footer-copy">© 2026 <strong>BUBLO AI</strong> • All Rights Reserved • Created by <strong>IMAGINARY XD</strong> • Powered by <strong>INSTA CREDIT</strong></span>
+            <span id="footerBubloMount" class="bublo-avatar-ring" style="width:24px;height:24px;" title="BUBLO AI"></span>
+            <a id="footerIcMount" href="https://t.me/+RIW-APDI62Y0ZTRl" target="_blank" rel="noopener noreferrer" class="ic-logo-wrap" style="width:24px;height:24px;" title="INSTA CREDIT"></a>
+            <span class="footer-copy">© 2026 <strong>BUBLO AI</strong> • Created by <strong>IMAGINARY XD</strong> • Powered by <strong>INSTA CREDIT</strong></span>
           </div>
           <div class="footer-links">
-            <a href="https://t.me/+RIW-APDI62Y0ZTRl" target="_blank" rel="noopener noreferrer" class="footer-link">INSTA CREDIT (Telegram) ↗</a>
+            <a href="https://t.me/+RIW-APDI62Y0ZTRl" target="_blank" rel="noopener noreferrer" class="footer-link">Telegram ↗</a>
             <a href="https://t.me/imaginary_xd" target="_blank" rel="noopener noreferrer" class="footer-link">Owner @imaginary_xd ↗</a>
           </div>
         </footer>
@@ -1525,9 +1511,7 @@
       </button>
 
       <div class="auth-header">
-        <div class="brand-badge" style="margin:0 auto;width:40px;height:40px;border-radius:12px;">
-          <svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#050507"/><path d="M50 16 Q54 44 84 50 Q54 56 50 84 Q46 56 16 50 Q46 44 50 16 Z" fill="#FFFFFF"/></svg>
-        </div>
+        <div id="authBubloMount" class="bublo-avatar-ring" style="margin:0 auto;width:48px;height:48px;"></div>
         <h2 id="authModalTitle" class="auth-title">Welcome to BUBLO</h2>
         <p class="auth-sub">Sign in to cloud-sync your chats &amp; memory across devices.</p>
       </div>
@@ -1572,7 +1556,169 @@
     (function () {
       "use strict";
 
-      // -------------------- A. GUARANTEED INTRO CONTROLLER --------------------
+      // -------------------- A. FAITHFUL REUSABLE BRAND SVG HELPERS --------------------
+      // 1) Compact BUBLO Sunglasses Raccoon Circular Avatar Badge (used everywhere!)
+      function getBubloAvatarSVG() {
+        return (
+          '<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BUBLO Raccoon">' +
+            '<circle cx="50" cy="50" r="49" fill="#FFFFFF" />' +
+            // Left & Right Ears
+            '<path d="M21 41 C15 24 20 14 29 15 C37 16 42 25 44 32 Z" fill="#FFFFFF" stroke="#08080A" stroke-width="4.2" stroke-linejoin="round" />' +
+            '<path d="M24 38 C21 28 24 22 29 22 C33 22 37 28 39 33 Z" fill="#08080A" />' +
+            '<path d="M56 32 C59 22 66 14 75 15 C83 17 85 28 80 41 Z" fill="#FFFFFF" stroke="#08080A" stroke-width="4.2" stroke-linejoin="round" />' +
+            '<path d="M61 33 C64 25 69 21 73 22 C77 23 78 29 76 37 Z" fill="#08080A" />' +
+            // Fluffy Raccoon Head
+            '<path d="M18 52 C20 33 35 24 50 24 C65 24 80 33 82 52 L89 57 L81 63 L86 69 L76 74 C71 85 61 89 50 89 C39 89 29 85 24 74 L14 69 L19 63 L11 57 Z" fill="#FFFFFF" stroke="#08080A" stroke-width="4.2" stroke-linejoin="round" />' +
+            // Grey Crown Fur Shading
+            '<path d="M27 42 C34 29 45 26 62 29 C70 31 74 36 76 43 C64 36 39 36 27 42 Z" fill="#8C8F96" />' +
+            // Classic Dark Eye Mask
+            '<path d="M22 50 C28 41 40 39 50 41 C60 39 72 41 78 50 C74 60 64 64 55 60 C52 59 48 59 45 60 C36 64 26 60 22 50 Z" fill="#18181B" />' +
+            // Chunky Black Wrap-Around Sunglasses
+            '<path d="M19 46 L81 40 L82 45 L78 47 L75 60 C74 65 70 68 65 68 L56 68 C52 68 49 65 48 61 L47 54 L45 54 L43 61 C42 65 38 68 34 68 L25 68 C20 68 18 65 17 60 L16 49 Z" fill="#08080A" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" />' +
+            // Diagonal Crisp White Lens Glare Stripes
+            '<polygon points="27,46 33,46 25,65 20,65" fill="#FFFFFF" opacity="0.92" />' +
+            '<polygon points="36,45 39,45 31,65 28,65" fill="#FFFFFF" opacity="0.45" />' +
+            '<polygon points="58,43 64,43 56,65 51,65" fill="#FFFFFF" opacity="0.92" />' +
+            '<polygon points="67,42 70,42 62,65 59,65" fill="#FFFFFF" opacity="0.45" />' +
+            // Cute Nose & Confident Smirk
+            '<ellipse cx="50" cy="72" rx="5.5" ry="3.6" fill="#08080A" />' +
+            '<ellipse cx="49" cy="71" rx="1.8" ry="0.9" fill="#FFFFFF" opacity="0.7" />' +
+            '<path d="M40 79 C44 83 51 82 54 78 C57 81 61 81 64 78" fill="none" stroke="#08080A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />' +
+            // Mini 4-Point Sparkle Star
+            '<path d="M13 22 Q14 27 19 28 Q14 29 13 34 Q12 29 7 28 Q12 27 13 22 Z" fill="#08080A" />' +
+          '</svg>'
+        );
+      }
+
+      // 2) Full BUBLO Mascot & Bold Wordmark Sticker Emblem SVG (Intro + Welcome Hero)
+      function getBubloFullLogoSVG(isIntro) {
+        var uid = isIntro ? "intro" : "hero";
+        var clsOrbit = isIntro ? ' class="anim-orbit"' : "";
+        var clsRaccoon = isIntro ? ' class="anim-raccoon"' : "";
+        var clsSheen = isIntro ? ' class="anim-sheen"' : "";
+        var clsWord = isIntro ? ' class="anim-wordmark"' : "";
+        var clsOStar = isIntro ? ' class="anim-o-star"' : "";
+        var clsSp1 = isIntro ? ' class="anim-sp1"' : "";
+        var clsSp2 = isIntro ? ' class="anim-sp2"' : "";
+        var clsSp3 = isIntro ? ' class="anim-sp3"' : "";
+        var orbitStroke = isIntro ? "#FFFFFF" : "currentColor";
+        var sparkFill = isIntro ? "#FFFFFF" : "currentColor";
+
+        return (
+          '<svg viewBox="0 0 500 390" class="' + (isIntro ? "intro-svg" : "") + '" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BUBLO Mascot Logo">' +
+            '<defs>' +
+              '<clipPath id="lensClip_' + uid + '">' +
+                '<path d="M188 154 L245 147 C250 146 254 150 253 156 L246 184 C244 192 236 198 227 198 L201 198 C192 198 186 191 185 182 L183 161 C182 157 185 154 188 154 Z" />' +
+                '<path d="M268 144 L326 135 C331 134 335 138 334 144 L329 172 C327 181 319 188 309 189 L283 191 C274 191 267 185 266 176 L263 151 C262 147 265 144 268 144 Z" />' +
+              '</clipPath>' +
+              '<linearGradient id="glintGrad_' + uid + '" x1="0%" y1="0%" x2="100%" y2="0%">' +
+                '<stop offset="0%" stop-color="#ffffff" stop-opacity="0" />' +
+                '<stop offset="50%" stop-color="#ffffff" stop-opacity="0.95" />' +
+                '<stop offset="100%" stop-color="#ffffff" stop-opacity="0" />' +
+              '</linearGradient>' +
+              '<filter id="glowStar_' + uid + '" x="-40%" y="-40%" width="180%" height="180%">' +
+                '<feGaussianBlur stdDeviation="3" result="blur" />' +
+                '<feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>' +
+              '</filter>' +
+            '</defs>' +
+            // Sweeping Orbit Ring
+            '<path' + clsOrbit + ' d="M 86 266 C 16 305, 16 366, 126 364 C 240 362, 418 284, 444 196 C 462 138, 405 134, 342 150" fill="none" stroke="' + orbitStroke + '" stroke-width="11" stroke-linecap="round" />' +
+            // Twinkling 4-Point Sparkles
+            '<g' + clsSp1 + ' fill="' + sparkFill + '" filter="url(#glowStar_' + uid + ')"><path d="M88 142 Q91 161 108 164 Q91 167 88 186 Q85 167 68 164 Q85 161 88 142 Z" /></g>' +
+            '<g' + clsSp2 + ' fill="' + sparkFill + '" filter="url(#glowStar_' + uid + ')"><path d="M402 186 Q405 201 419 204 Q405 207 402 222 Q399 207 385 204 Q399 201 402 186 Z" /></g>' +
+            '<g' + clsSp3 + ' fill="' + sparkFill + '" opacity="0.72"><path d="M138 90 Q140 98 148 100 Q140 102 138 110 Q136 102 128 100 Q136 98 138 90 Z" /></g>' +
+            // Sunglasses-Wearing Raccoon Mascot
+            '<g' + clsRaccoon + '>' +
+              // Striped Tail
+              '<g stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round">' +
+                '<path d="M135 268 C82 268, 52 246, 56 214 C60 184, 96 176, 134 198 Z" fill="#08080A" />' +
+                '<path d="M70 245 C78 224, 98 210, 122 212" fill="none" stroke="#E4E4E7" stroke-width="10" stroke-linecap="round" />' +
+                '<path d="M84 260 C95 242, 112 232, 132 234" fill="none" stroke="#8C8F96" stroke-width="9" stroke-linecap="round" />' +
+              '</g>' +
+              // Ears
+              '<path d="M152 152 C136 116, 144 92, 162 88 C184 84, 206 106, 214 124 Z" fill="#FFFFFF" stroke="#08080A" stroke-width="7" stroke-linejoin="round" />' +
+              '<path d="M159 144 C150 120, 155 104, 166 102 C180 100, 194 114, 200 126 Z" fill="#08080A" />' +
+              '<path d="M254 108 C264 80, 286 64, 304 68 C322 72, 326 104, 318 134 Z" fill="#FFFFFF" stroke="#08080A" stroke-width="7" stroke-linejoin="round" />' +
+              '<path d="M266 108 C273 88, 287 78, 298 81 C308 84, 312 104, 307 124 Z" fill="#08080A" />' +
+              // Fluffy Head + Cheeks
+              '<path d="M148 164 C152 126, 198 102, 248 102 C298 102, 336 126, 344 162 L362 172 L346 186 L360 200 L338 214 C334 242, 300 264, 250 266 C200 268, 162 248, 148 220 L128 206 L144 192 L130 176 Z" fill="#FFFFFF" stroke="#08080A" stroke-width="7" stroke-linejoin="round" />' +
+              // Grey Crown Fur
+              '<path d="M174 146 C192 114, 242 105, 294 114 C314 118, 328 132, 334 148 C302 134, 224 134, 174 146 Z" fill="#8C8F96" />' +
+              // Dark Eye Mask
+              '<path d="M164 174 C178 148, 220 142, 256 146 C294 142, 328 148, 338 172 C328 196, 296 208, 266 196 C258 192, 248 192, 240 198 C210 212, 174 202, 164 174 Z" fill="#101014" />' +
+              // Snout, Nose & Smirk
+              '<ellipse cx="268" cy="212" rx="44" ry="30" fill="#FFFFFF" />' +
+              '<path d="M262 194 C270 192, 282 194, 285 200 C286 205, 278 211, 272 211 C265 211, 258 204, 260 198 Z" fill="#08080A" />' +
+              '<ellipse cx="270" cy="198" rx="4.5" ry="2" fill="#FFFFFF" opacity="0.7" />' +
+              '<path d="M245 218 C254 226, 268 225, 274 216 C280 223, 291 222, 296 214" fill="none" stroke="#08080A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />' +
+              // Sunglasses + Glint
+              '<path d="M178 154 L338 132 L341 142 L334 146 L329 174 C327 184 318 191 307 192 L281 194 C271 194 263 187 262 177 L259 158 L254 159 L248 184 C246 194 237 201 226 201 L199 201 C189 201 182 194 181 184 L178 160 Z" fill="#08080A" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" />' +
+              '<g clip-path="url(#lensClip_' + uid + ')">' +
+                '<polygon points="204,142 220,142 198,204 182,204" fill="#FFFFFF" opacity="0.88" />' +
+                '<polygon points="228,142 235,142 213,204 206,204" fill="#FFFFFF" opacity="0.45" />' +
+                '<polygon points="284,132 300,132 278,198 262,198" fill="#FFFFFF" opacity="0.88" />' +
+                '<polygon points="308,132 315,132 293,198 286,198" fill="#FFFFFF" opacity="0.45" />' +
+                (isIntro ? '<rect' + clsSheen + ' x="180" y="125" width="48" height="92" fill="url(#glintGrad_' + uid + ')" />' : "") +
+              '</g>' +
+              // Paws (Right propping chin, Left resting on wordmark)
+              '<path d="M174 268 C172 246, 186 224, 206 218 C222 214, 236 226, 236 244 C236 258, 226 268, 214 272 Z" fill="#101014" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />' +
+              '<path d="M282 268 C280 246, 298 232, 322 232 C346 232, 360 248, 356 268 Z" fill="#101014" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />' +
+            '</g>' +
+            // Bold BUBLO Wordmark + 4-Point Star in "O"
+            '<g' + clsWord + ' font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="900" font-size="86" text-anchor="middle">' +
+              '<text x="102" y="336" fill="#08080A" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round">B</text><text x="102" y="336" fill="#08080A">B</text>' +
+              '<text x="174" y="336" fill="#08080A" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round">U</text><text x="174" y="336" fill="#08080A">U</text>' +
+              '<text x="246" y="336" fill="#08080A" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round">B</text><text x="246" y="336" fill="#08080A">B</text>' +
+              '<text x="312" y="336" fill="#08080A" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round">L</text><text x="312" y="336" fill="#08080A">L</text>' +
+              '<circle cx="388" cy="306" r="36" fill="#08080A" stroke="#FFFFFF" stroke-width="12" />' +
+              '<circle cx="388" cy="306" r="31" fill="#08080A" />' +
+            '</g>' +
+            '<g' + clsOStar + ' filter="url(#glowStar_' + uid + ')">' +
+              '<path d="M388 282 Q392 302 412 306 Q392 310 388 330 Q384 310 364 306 Q384 302 388 282 Z" fill="#FFFFFF" />' +
+            '</g>' +
+          '</svg>'
+        );
+      }
+
+      // 3) Faithful INSTA CREDIT Circular Stamp SVG
+      function getInstaCreditSVG(idSuffix) {
+        var arcId = "icArc_" + idSuffix;
+        return (
+          '<svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="INSTA CREDIT Logo">' +
+            '<defs><path id="' + arcId + '" d="M 30,104 A 70,70 0 1,1 170,104" /></defs>' +
+            '<circle cx="100" cy="100" r="95" fill="#FFFFFF" stroke="#08080A" stroke-width="5" />' +
+            '<circle cx="100" cy="100" r="86" fill="none" stroke="#08080A" stroke-width="2.2" />' +
+            '<circle cx="100" cy="100" r="55" fill="none" stroke="#08080A" stroke-width="2.8" />' +
+            '<text font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#08080A" letter-spacing="1.2">' +
+              '<textPath href="#' + arcId + '" startOffset="50%" text-anchor="middle">INSTA CREDIT</textPath>' +
+            '</text>' +
+            '<polygon points="31,103 33,108 38,108 34,111 35,116 31,113 27,116 28,111 24,108 29,108" fill="#08080A" />' +
+            '<polygon points="169,103 171,108 176,108 172,111 173,116 169,113 165,116 166,111 162,108 167,108" fill="#08080A" />' +
+            '<polygon points="81,164 83,168 87,168 84,171 85,175 81,172 77,175 78,171 75,168 79,168" fill="#08080A" />' +
+            '<polygon points="100,161 103,168 110,168 104,172 106,179 100,175 94,179 96,172 90,168 97,168" fill="#08080A" />' +
+            '<polygon points="119,164 121,168 125,168 122,171 123,175 119,172 115,175 116,171 113,168 117,168" fill="#08080A" />' +
+            '<rect x="66" y="66" width="68" height="68" rx="18" fill="none" stroke="#08080A" stroke-width="8" />' +
+            '<circle cx="100" cy="100" r="17" fill="none" stroke="#08080A" stroke-width="7.5" />' +
+            '<path d="M 65 112 Q 78 114 88 103 L 96 95 L 103 103 L 122 82" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />' +
+            '<path d="M 65 112 Q 78 114 88 103 L 96 95 L 103 103 L 122 82" fill="none" stroke="#08080A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />' +
+            '<polygon points="127,76 113,80 123,90" fill="#08080A" />' +
+          '</svg>'
+        );
+      }
+
+      // Mount Static Brand SVGs Immediately
+      document.getElementById("introLogoMount").innerHTML = getBubloFullLogoSVG(true);
+      document.getElementById("welcomeLogoMount").innerHTML = getBubloFullLogoSVG(false);
+      document.getElementById("sidebarBubloLogo").innerHTML = getBubloAvatarSVG();
+      document.getElementById("headerBubloLogo").innerHTML = getBubloAvatarSVG();
+      document.getElementById("footerBubloMount").innerHTML = getBubloAvatarSVG();
+      document.getElementById("authBubloMount").innerHTML = getBubloAvatarSVG();
+      document.getElementById("introIcMount").innerHTML = getInstaCreditSVG("intro");
+      document.getElementById("sidebarIcMount").innerHTML = getInstaCreditSVG("sidebar");
+      document.getElementById("welcomeIcMount").innerHTML = getInstaCreditSVG("welcome");
+      document.getElementById("footerIcMount").innerHTML = getInstaCreditSVG("footer");
+
+      // -------------------- B. GUARANTEED INTRO CONTROLLER --------------------
       var introTimer = null;
       var introFailsafe = null;
       var introHideDone = null;
@@ -1630,11 +1776,11 @@
         }, 3400);
       }
 
-      // -------------------- B. CONSTANTS & STATE --------------------
-      var LS_CHATS = "bublo_v5_chats";
-      var LS_USER_NAME = "bublo_v5_name";
-      var LS_THEME = "bublo_v5_theme";
-      var LS_MODE = "bublo_v5_mode";
+      // -------------------- C. CONSTANTS & STATE --------------------
+      var LS_CHATS = "bublo_v6_chats";
+      var LS_USER_NAME = "bublo_v6_name";
+      var LS_THEME = "bublo_v6_theme";
+      var LS_MODE = "bublo_v6_mode";
       var TELEGRAM_URL = "https://t.me/+RIW-APDI62Y0ZTRl";
       var OWNER_URL = "https://t.me/imaginary_xd";
 
@@ -1647,7 +1793,6 @@
         searchQuery: "",
         lastTopic: "",
         pendingRiddle: null,
-        rpsActive: false,
         recentReplies: [],
         isTyping: false,
         authTab: "signin",
@@ -1659,7 +1804,6 @@
         state.userName = localStorage.getItem(LS_USER_NAME) || "";
       } catch (_) {}
 
-      // Bridge exposed for the non-blocking Firebase module
       var cloudBridge = {
         ready: false,
         saveProfile: function () {},
@@ -1672,7 +1816,7 @@
         signOutUser: null
       };
 
-      // -------------------- C. DOM REFERENCES --------------------
+      // -------------------- D. DOM REFERENCES --------------------
       var appShell = document.getElementById("appShell");
       var skipIntroBtn = document.getElementById("skipIntroBtn");
       var replayIntroBtn = document.getElementById("replayIntroBtn");
@@ -1702,6 +1846,7 @@
       var welcomeDesc = document.getElementById("welcomeDesc");
       var starterGrid = document.getElementById("starterGrid");
       var messagesList = document.getElementById("messagesList");
+      var quickChipsBar = document.getElementById("quickChipsBar");
       var chatInput = document.getElementById("chatInput");
       var sendBtn = document.getElementById("sendBtn");
 
@@ -1721,7 +1866,7 @@
       var toastEl = document.getElementById("toast");
       var toastTimer = null;
 
-      // -------------------- D. UTILITIES & VIEWPORT SYNC --------------------
+      // -------------------- E. UTILITIES & VIEWPORT SYNC --------------------
       function showToast(msg) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
@@ -1742,11 +1887,11 @@
         if (ok) {
           showToast("Copied!");
           if (btnEl) {
-            btnEl.classList.add("copied");
-            btnEl.innerHTML = "✓ Copied!";
+            btnEl.classList.add("active");
+            btnEl.textContent = "✓ Copied!";
             setTimeout(function () {
-              btnEl.classList.remove("copied");
-              btnEl.innerHTML = "Copy";
+              btnEl.classList.remove("active");
+              btnEl.textContent = "Copy";
             }, 1500);
           }
         }
@@ -1779,8 +1924,7 @@
         appShell.style.height = h + "px";
         appShell.style.top = topOffset + "px";
 
-        // Detect mobile virtual keyboard open to collapse footer cleanly
-        if (window.innerWidth < 1024) {
+        if (window.innerWidth < 900) {
           if (h > state.baseViewportH) state.baseViewportH = h;
           var kbOpen = (state.baseViewportH - h) > 130;
           appShell.classList.toggle("keyboard-open", kbOpen);
@@ -1792,9 +1936,10 @@
         });
       }
 
-      // -------------------- E. DYNAMIC MODE STARTERS & UI CONTROLS --------------------
+      // -------------------- F. MODE CONFIG & UI CONTROLS --------------------
       var MODE_CONFIG = {
         friend: {
+          label: "Friend",
           desc: "Your friendly English & Hinglish companion and INSTA CREDIT support assistant. Instant replies, cloud sync, zero lag.",
           placeholder: "Message BUBLO...",
           starters: [
@@ -1805,7 +1950,8 @@
           ]
         },
         support: {
-          desc: "Official INSTA CREDIT Support Desk. Get instant help with stuck payments, refunds, pending orders, or direct Owner @imaginary_xd contact.",
+          label: "Support",
+          desc: "Official INSTA CREDIT Support Desk. Instant help for stuck payments, refunds, pending orders, or direct Owner @imaginary_xd contact.",
           placeholder: "Ask INSTA CREDIT Support (e.g. my payment stuck)...",
           starters: [
             { tag: "Payment Issue", text: "My payment stuck" },
@@ -1815,6 +1961,7 @@
           ]
         },
         chill: {
+          label: "Chill",
           desc: "Pure chill vibes with BUBLO. Jokes, shayari, Rock-Paper-Scissors, riddles, fun facts, and zero stress.",
           placeholder: "Chill with BUBLO...",
           starters: [
@@ -1852,7 +1999,7 @@
       }
 
       function toggleSidebar() {
-        if (window.innerWidth >= 1024) {
+        if (window.innerWidth >= 900) {
           sidebar.classList.toggle("collapsed");
         } else {
           var isOpen = sidebar.classList.contains("open");
@@ -1862,7 +2009,7 @@
       }
 
       function closeSidebar() {
-        if (window.innerWidth < 1024) {
+        if (window.innerWidth < 900) {
           sidebar.classList.remove("open");
           sidebarBackdrop.classList.remove("open");
         }
@@ -1877,6 +2024,7 @@
         }
         var cfg = MODE_CONFIG[mode] || MODE_CONFIG.friend;
         chatInput.placeholder = cfg.placeholder;
+        quickChipsBar.classList.toggle("visible", mode === "support");
         renderStarters();
         if (syncCloud) cloudBridge.saveProfile();
       }
@@ -1912,12 +2060,12 @@
           sidebarAuthBtn.textContent = "Sign In";
           sidebarAuthBtn.classList.remove("secondary");
           syncStatusPill.classList.remove("synced");
-          syncStatusText.textContent = "Guest • Local";
+          syncStatusText.textContent = "Local Mode";
         }
         updateWelcomeHeading();
       }
 
-      // -------------------- F. DEEPLY TRAINED LOCAL AI & SUPPORT ENGINE --------------------
+      // -------------------- G. DEEPLY TRAINED LOCAL AI & SUPPORT ENGINE --------------------
       function pickFresh(list) {
         if (!list || list.length === 0) return "";
         if (list.length === 1) return list[0];
@@ -1927,7 +2075,7 @@
         if (pool.length === 0) pool = list;
         var chosen = pool[Math.floor(Math.random() * pool.length)];
         state.recentReplies.push(chosen);
-        if (state.recentReplies.length > 10) state.recentReplies.shift();
+        if (state.recentReplies.length > 6) state.recentReplies.shift();
         return chosen;
       }
 
@@ -1964,7 +2112,8 @@
           .replace(/\bkese\b/g, "kaise")
           .replace(/\bnhi\b/g, "nahi")
           .replace(/\bkr\b/g, "kar")
-          .replace(/\bhu\b/g, "hun");
+          .replace(/\bhu\b/g, "hun")
+          .replace(/\byr\b/g, "yaar");
 
         var plain = expanded
           .replace(/[^a-z0-9\s@]/g, " ")
@@ -1994,7 +2143,6 @@
         return false;
       }
 
-      // Safe Recursive-Descent Math Evaluator (No eval)
       function evaluateArithmetic(expr) {
         var tokens = [];
         var i = 0;
@@ -2075,22 +2223,15 @@
 
       function tryMathAndConvert(rawClean) {
         var c = rawClean.toLowerCase().trim();
-
-        // Square root
         var sq = c.match(/(?:sqrt|square root of)\s*\(?\s*(\d+(?:\.\d+)?)\s*\)?/);
-        if (sq) {
-          var v = Math.sqrt(parseFloat(sq[1]));
-          return "√" + sq[1] + " = **" + Number(v.toFixed(4)) + "**";
-        }
+        if (sq) return "√" + sq[1] + " = **" + Number(Math.sqrt(parseFloat(sq[1])).toFixed(4)) + "**";
 
-        // Percentage
         var pct = c.match(/(\d+(?:\.\d+)?)\s*%\s*(?:of|ka)\s*(\d+(?:\.\d+)?)/);
         if (pct) {
           var p = parseFloat(pct[1]), n = parseFloat(pct[2]);
           return p + "% of " + n + " = **" + Number(((p / 100) * n).toFixed(4)) + "**";
         }
 
-        // Unit Conversions
         var conv = c.match(/(-?\d+(?:\.\d+)?)\s*(km|miles?|kg|lbs?|pounds?|c|celsius|f|fahrenheit|cm|feet|ft)\s*(?:to|in)\s*(km|miles?|kg|lbs?|pounds?|c|celsius|f|fahrenheit|cm|feet|ft)/);
         if (conv) {
           var val = parseFloat(conv[1]), from = conv[2], to = conv[3];
@@ -2104,7 +2245,6 @@
           if ((from === "feet" || from === "ft") && to === "cm") return val + " ft = **" + (val * 30.48).toFixed(1) + " cm**";
         }
 
-        // Word math + direct arithmetic
         var expr = c
           .replace(/^(what is|calculate|solve|kitna hota hai|kitna hai|calc|=)\s*/i, "")
           .replace(/\bplus\b/g, "+")
@@ -2124,7 +2264,6 @@
         return null;
       }
 
-      // Knowledge & Entertainment Banks
       var JOKES_EN = [
         "Why don't scientists trust atoms? Because they make up everything!",
         "I told my phone I needed a break, and now it keeps showing me Kit-Kat ads.",
@@ -2141,8 +2280,7 @@
         "Ek dost: 'Bhai meri memory bahut sharp hai.' Doosra: 'Accha, pichle mahine wale 500 rupaye?' Pehla: 'Hello? Network cut raha hai...'",
         "Boy: 'Mujhe tumse kuch kehna hai.' Girl: 'Bolo.' Boy: 'Mera charger wapas kar do, 2% battery bachi hai!'",
         "Mummy: 'Phone rakh de, aankhein kharab ho jayengi.' Main: 'Mummy, main toh dark mode use kar raha hoon!'",
-        "Dost: 'Yaar main diet pe hoon.' Main: 'Toh pizza kyun kha raha hai?' Dost: 'Yeh cheat meal nahi, emotional support pizza hai!'",
-        "Doctor: 'Aapko aaram ki zaroorat hai, yeh neend ki goli le lo.' Patient: 'Kab khaun?' Doctor: 'Khud mat khana, apni biwi ko khila dena!'"
+        "Dost: 'Yaar main diet pe hoon.' Main: 'Toh pizza kyun kha raha hai?' Dost: 'Yeh cheat meal nahi, emotional support pizza hai!'"
       ];
       var FACTS_EN = [
         "Honey never spoils. Archaeologists found 3,000-year-old honey in Egyptian tombs that is still edible!",
@@ -2151,7 +2289,6 @@
         "Light from the Sun takes about 8 minutes and 20 seconds to reach Earth.",
         "Bananas are berries, while strawberries are technically not!",
         "There are more stars in the universe than grains of sand on all of Earth's beaches.",
-        "Your brain uses about 20% of your body's total energy even though it's only 2% of your weight.",
         "Sharks existed before trees — sharks have been around for ~400 million years!"
       ];
       var FACTS_HI = [
@@ -2159,8 +2296,7 @@
         "Venus planet par ek din, uske poore ek saal se bhi lamba hota hai!",
         "Octopus ke paas 3 dil (hearts) aur neela khoon hota hai.",
         "Chess ka invention India mein hua tha!",
-        "Suraj ki roshni ko Earth tak pahunchne mein sirf 8 minute 20 second lagte hain.",
-        "Hamara dimaag (brain) body ki 20% energy akela use karta hai!"
+        "Suraj ki roshni ko Earth tak pahunchne mein sirf 8 minute 20 second lagte hain."
       ];
       var RIDDLES = [
         { q: "What has keys that can't open locks?", a: ["piano", "keyboard"], display: "A piano (or keyboard)!" },
@@ -2170,28 +2306,23 @@
         { q: "What has to be broken before you can use it?", a: ["egg", "anda"], display: "An egg (Anda)!" },
         { q: "What goes up but never comes down?", a: ["age", "umar"], display: "Your age!" },
         { q: "I have cities, but no houses. I have mountains, but no trees. What am I?", a: ["map"], display: "A map!" },
-        { q: "What has a neck but no head?", a: ["bottle"], display: "A bottle!" },
-        { q: "What belongs to you, but other people use it more than you do?", a: ["name", "naam"], display: "Your name!" },
-        { q: "What has one eye, but cannot see?", a: ["needle", "sui"], display: "A needle!" }
+        { q: "What belongs to you, but other people use it more than you do?", a: ["name", "naam"], display: "Your name!" }
       ];
       var QUOTES_EN = [
         "Small steps every single day beat big plans that never start. You've got this!",
         "Don't aim for perfection — just aim to be 1% better than yesterday.",
         "Tough days don't last, but resilient people do. Keep going!",
-        "Discipline is choosing between what you want now and what you want most.",
-        "Your future self is already thanking you for not giving up today."
+        "Discipline is choosing between what you want now and what you want most."
       ];
       var QUOTES_HI = [
         "Chhote chhote steps roz lete raho — ek din wahi bada result ban jaate hain. Tu kar lega!",
         "Perfection ke peeche mat bhaag, bas kal se 1% better ban. Tu sahi track pe hai!",
-        "Mushkil waqt hamesha nahi rehta, par strong log hamesha tikte hain.",
-        "Aaj ki mehnat kal ka sukoon hai — bas rukna mat!"
+        "Mushkil waqt hamesha nahi rehta, par strong log hamesha tikte hain."
       ];
       var SHAYARI = [
         "Waqt sabka aata hai, bas sabr aur mehnat ka saath mat chhodna — kal ka din tumhara hi hoga.",
         "Khud pe bharosa rakhna seekh lo yaar, kyunki duniya sirf chamakte sitaron ko salaam karti hai.",
         "Manzil unhi ko milti hai jinke sapno mein jaan hoti hai, pankhon se kuch nahi hota hauslon se udaan hoti hai.",
-        "Andhera kitna bhi gehra ho, subah hone se koi nahi rok sakta — bas apni chamak banaye rakhna.",
         "Har thokar kuch sikha ke jaati hai, jo gir kar uthna jaanta hai wahi duniya jeet jaata hai."
       ];
 
@@ -2202,31 +2333,24 @@
         { k: /(republic day of india|india republic)/, a: "India's Republic Day is celebrated on **26 January** (1950)." },
         { k: /(national animal of india)/, a: "India's national animal is the **Royal Bengal Tiger**." },
         { k: /(national bird of india)/, a: "India's national bird is the **Indian Peacock**." },
-        { k: /(national anthem of india)/, a: "India's national anthem is **Jana Gana Mana**, written by Rabindranath Tagore." },
         { k: /(currency of india)/, a: "The currency of India is the **Indian Rupee (INR / ₹)**." },
         { k: /(how many states in india)/, a: "India has **28 states** and **8 Union Territories**." },
         { k: /(how many continents)/, a: "There are **7 continents**: Asia, Africa, North America, South America, Antarctica, Europe, and Australia." },
         { k: /(how many oceans)/, a: "There are **5 oceans**: Pacific, Atlantic, Indian, Southern, and Arctic." },
         { k: /(largest country|biggest country)/, a: "**Russia** is the largest country in the world by land area." },
-        { k: /(smallest country)/, a: "**Vatican City** is the smallest independent country in the world." },
         { k: /(highest mountain|tallest mountain|mount everest)/, a: "**Mount Everest** is the highest mountain above sea level at **8,848.86 meters**." },
-        { k: /(longest river)/, a: "The **Nile River** (and the **Amazon River**, depending on measurement) are the longest rivers on Earth." },
         { k: /(tallest building|burj khalifa)/, a: "The **Burj Khalifa** in Dubai is the tallest building in the world at **828 meters**." },
         { k: /(how many planets|solar system)/, a: "Our Solar System has **8 planets**: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune." },
-        { k: /(speed of light)/, a: "The speed of light in a vacuum is approximately **299,792 km/s** (about 3 × 10⁸ m/s)." },
-        { k: /(what is h2o|formula of water|chemical formula of water)/, a: "**H₂O** is the chemical formula for **Water** (2 hydrogen atoms + 1 oxygen atom)." },
-        { k: /(how many bones|human bones)/, a: "An adult human body has **206 bones** (babies are born with around 270 that fuse as they grow)." },
-        { k: /(what is photosynthesis)/, a: "**Photosynthesis** is the process plants use to convert sunlight, water, and CO₂ into food (glucose) and oxygen." },
-        { k: /(what is gravity)/, a: "**Gravity** is the invisible force that attracts objects with mass toward each other — it keeps us on Earth and planets orbiting the Sun." },
-        { k: /(what is dna)/, a: "**DNA** (Deoxyribonucleic Acid) is the molecule that carries the genetic instructions for all living organisms." },
-        { k: /(what is ai|what is artificial intelligence)/, a: "**AI (Artificial Intelligence)** is technology that enables computers to understand language, recognize patterns, and assist humans with tasks." },
+        { k: /(speed of light)/, a: "The speed of light in a vacuum is approximately **299,792 km/s**." },
+        { k: /(what is h2o|formula of water|chemical formula of water)/, a: "**H₂O** is the chemical formula for **Water**." },
+        { k: /(how many bones|human bones)/, a: "An adult human body has **206 bones**." },
+        { k: /(what is photosynthesis)/, a: "**Photosynthesis** is how plants convert sunlight, water, and CO₂ into food and oxygen." },
+        { k: /(what is gravity)/, a: "**Gravity** is the force that attracts objects with mass toward each other." },
+        { k: /(what is ai|what is artificial intelligence)/, a: "**AI (Artificial Intelligence)** enables computers to understand language, recognize patterns, and assist humans." },
         { k: /(what is upi)/, a: "**UPI (Unified Payments Interface)** is India's instant real-time bank-to-bank payment system developed by NPCI." },
-        { k: /(what is vpn)/, a: "A **VPN (Virtual Private Network)** encrypts your internet connection and hides your IP address for extra privacy." },
-        { k: /(what is ram|difference between ram and rom)/, a: "**RAM** is fast, temporary memory your device uses for active apps. **Storage/ROM** keeps your files saved even when powered off." },
-        { k: /(study tips|how to focus|exam tips|procrastination|padhai)/, a: "**Quick Focus & Study Tips:**\n• Use the **Pomodoro method**: 25 mins focused study + 5 mins break.\n• Put your phone on Do Not Disturb.\n• Use **active recall** — close the book and explain the topic in your own words." },
-        { k: /(password tips|cybersecurity|stay safe online)/, a: "**Online Safety Tips:**\n• Use unique passwords (12+ chars) and enable 2FA.\n• Never share OTPs or UPI PINs with anyone.\n• Always verify official handles like @imaginary_xd before making payments." },
-        { k: /(cricket|ipl|virat|dhoni|rohit)/, a: "Cricket is an emotion! Whether it's an IPL last-over thriller or a World Cup chase, nothing beats that energy. Who's your favorite player?" },
-        { k: /(chess)/, a: "Chess is awesome — fun fact, it originated in India! Do you prefer openings like the Italian Game, Sicilian, or just winging it?" }
+        { k: /(study tips|how to focus|exam tips|procrastination|padhai)/, a: "**Quick Focus & Study Tips:**\n• Use the **Pomodoro method**: 25 mins study + 5 mins break.\n• Put your phone on Do Not Disturb.\n• Use **active recall** — explain the topic in your own words." },
+        { k: /(cricket|ipl|virat|dhoni|rohit)/, a: "Cricket is pure emotion! Whether it's an IPL thriller or a World Cup chase, nothing beats that energy. Who's your favorite player?" },
+        { k: /(movie|movies|thriller|web series|anime)/, a: "Love a good thriller or binge-worthy series! What vibe are you in — mind-bending sci-fi, crime thriller, or chill comedy?" }
       ];
 
       var STOP_NAMES = {
@@ -2238,7 +2362,7 @@
 
       var SUPPORT_ACTIONS = [
         { label: "Contact Owner @imaginary_xd", url: OWNER_URL, style: "primary" },
-        { label: "INSTA CREDIT Telegram", url: TELEGRAM_URL, style: "outline" }
+        { label: "Join INSTA CREDIT Telegram", url: TELEGRAM_URL, style: "outline" }
       ];
 
       function rememberName(name) {
@@ -2248,7 +2372,6 @@
         cloudBridge.saveProfile();
       }
 
-      // Returns { text: string, actions?: Array<{label, url, style}> }
       function generateReply(rawInput) {
         var norm = normalizeInput(rawInput);
         var rawClean = norm.rawClean;
@@ -2256,71 +2379,56 @@
         var hi = isHinglish(plain);
         var n = state.userName ? (", " + state.userName) : "";
 
-        // ==================== PRIORITY 1: INSTA CREDIT SUPPORT SYSTEM ====================
-        // 1A. Payment Stuck / Deducted / UPI Pending / Failed
-        if (/(payment stuck|my payment stuck|paisa kat|paise kat|paise atak|paisa atak|payment failed|upi stuck|amount deducted|money deducted|paid but not|payment pending|transaction stuck|utr)/.test(plain)) {
+        // 1. INSTA CREDIT SUPPORT SYSTEM
+        if (/(payment stuck|my payment stuck|paisa kat|paise kat|paise atak|paisa atak|payment failed|upi stuck|amount deducted|money deducted|money cut|paid but not|payment pending|transaction stuck|utr)/.test(plain)) {
           state.lastTopic = "support";
           return {
             text: hi
-              ? ("Tension mat lo" + n + "! **Payment Stuck / Deducted Help:**\n\n**Try to wait until the refund is processed** (bank/UPI auto-refunds usually take 24–48 hours), or **contact Owner @imaginary_xd** directly with your payment screenshot & UTR/Transaction ID for fast resolution.")
-              : ("Don't worry" + n + "! **Payment Stuck / Deducted Help:**\n\n**Try to wait until the refund is processed** (bank/UPI auto-refunds usually take 24–48 hours), or **contact Owner @imaginary_xd** directly with your payment screenshot & UTR/Transaction ID for fast resolution."),
+              ? ("Tension mat lo" + n + "! Agar aapka payment stuck ya deduct ho gaya hai:\n\n• **Try to wait until the refund is automatically processed** (bank/UPI auto-refunds usually 24–48 hours mein aa jaate hain).\n• Fast resolution ke liye apna **Transaction ID / UTR & payment screenshot** lekar **Owner @imaginary_xd** se directly contact karein.")
+              : ("Don't worry" + n + "! If your payment is stuck or deducted:\n\n• **Try to wait until the refund is automatically processed** (usually 24–48 hours via your bank/UPI).\n• Or **contact Owner @imaginary_xd** directly with your **Transaction ID / UTR & payment screenshot** for quick help."),
             actions: SUPPORT_ACTIONS
           };
         }
 
-        // 1B. Refund / Money Back / Cancel Order
-        if (/(refund|money back|paisa wapas|paise wapas|cancel order)/.test(plain)) {
+        if (/(refund|money back|return money|paisa wapas|paise wapas|cancel order)/.test(plain)) {
           state.lastTopic = "support";
           return {
             text: hi
-              ? ("**Refund & Cancellation Help:**\n• Agar payment failed ya stuck hui thi, toh pehle bank/UPI auto-refund window (24–48 hours) ka wait karein.\n• Direct refund check ke liye apna **Transaction ID + Payment Screenshot** Owner @imaginary_xd ko bhejein.")
-              : ("**Refund & Cancellation Help:**\n• If your payment failed or got stuck, please wait for the standard bank/UPI auto-refund window (24–48 hours).\n• For direct refund verification, send your **Transaction ID + payment screenshot** to Owner @imaginary_xd."),
+              ? ("**Refund Status & Help:**\n• Failed/stuck payments ka bank/UPI auto-refund usually **24–48 hours** mein process hota hai.\n• Direct verification ke liye apna **Transaction ID + Payment Screenshot** Owner @imaginary_xd ko bhejein.")
+              : ("**Refund Status & Help:**\n• Bank/UPI auto-refunds for failed or stuck payments typically take **24–48 hours**.\n• For direct refund verification, share your **Transaction ID + payment screenshot** with Owner @imaginary_xd."),
             actions: SUPPORT_ACTIONS
           };
         }
 
-        // 1C. Order Pending / Delayed / Not Delivered
         if (/(order pending|order delayed|not delivered|order not received|order status|order stuck|processing)/.test(plain)) {
           state.lastTopic = "support";
           return {
             text: hi
-              ? ("**Order Status & Delay Help:**\n• Peak traffic ke time orders process hone mein thoda waqt lag sakta hai.\n• Agar aapka order kaafi der se pending hai, toh apna **Order ID + Screenshot** Owner @imaginary_xd ko send karein ya INSTA CREDIT Telegram channel par updates dekhein.")
-              : ("**Order Status & Delay Help:**\n• During peak traffic, orders may take a short while to complete.\n• If your order stays pending, please share your **Order ID + screenshot** with Owner @imaginary_xd or check live updates in the INSTA CREDIT Telegram channel."),
+              ? ("**Pending / Delayed Order Help:**\n• High traffic ke time orders queue mein thoda time le sakte hain.\n• Agar order kaafi der se pending hai, toh apna **Order ID + Screenshot** Owner @imaginary_xd ko send karein ya INSTA CREDIT Telegram par live updates dekhein.")
+              : ("**Pending / Delayed Order Help:**\n• During peak hours, orders in the delivery queue may take a short while.\n• If your order stays pending, share your **Order ID + screenshot** with Owner @imaginary_xd or check live updates on INSTA CREDIT Telegram."),
             actions: SUPPORT_ACTIONS
           };
         }
 
-        // 1D. Trust / Verification / Scam Alert
         if (/(scam|fake|real|trusted|legit|official|verify|impersonator)/.test(plain)) {
           state.lastTopic = "support";
           return {
-            text: "**Official Verification & Safety:**\n• Official Owner: @imaginary_xd\n• Official Channel: **INSTA CREDIT Telegram**\n• Always verify the exact handle before paying and beware of fake impersonators.",
+            text: "**Official Verification & Safety:**\n• Sole Official Owner: @imaginary_xd\n• Official Channel: **INSTA CREDIT Telegram**\n• Always verify the exact handle before paying and beware of impersonators.",
             actions: SUPPORT_ACTIONS
           };
         }
 
-        // 1E. Contact Owner / Admin / Support / Services / Pricing
         if (/(contact owner|@imaginary_xd|owner|admin|insta credit|telegram|pricing|price|rates|services|promotions|how to order|buy credits)/.test(plain)) {
           state.lastTopic = "support";
           return {
             text: hi
-              ? ("**INSTA CREDIT Official Support & Services:**\n• Latest rates, offers, aur updates ke liye hamara official **INSTA CREDIT Telegram** channel join karein.\n• Orders, payments, ya direct help ke liye Owner @imaginary_xd se contact karein.")
-              : ("**INSTA CREDIT Official Support & Services:**\n• Join our official **INSTA CREDIT Telegram** channel for the latest services, rates, and offers.\n• For orders, payments, or direct help, message Owner @imaginary_xd directly."),
+              ? ("**INSTA CREDIT Official Support & Services:**\n• Latest rates, services, aur updates ke liye official **INSTA CREDIT Telegram** channel join karein.\n• Direct help ya orders ke liye Owner @imaginary_xd ko message karein.")
+              : ("**INSTA CREDIT Official Support & Services:**\n• Join our official **INSTA CREDIT Telegram** channel for services, rates, and live updates.\n• For orders or direct help, message Owner @imaginary_xd directly."),
             actions: SUPPORT_ACTIONS
           };
         }
 
-        // 1F. App / Login / Sync Help
-        if (/(login issue|cant login|cannot login|sync issue|google login|reset password|account help)/.test(plain)) {
-          state.lastTopic = "support";
-          return {
-            text: "**BUBLO Account & Cloud Sync Help:**\n• Click **Sign In** in the sidebar or top-right avatar.\n• Use **Google Sign-In** or **Email & Password** to sync your chats across devices.\n• You can also use **Guest Mode** anytime. For persistent issues, reach out to @imaginary_xd.",
-            actions: SUPPORT_ACTIONS
-          };
-        }
-
-        // ==================== PRIORITY 2: INTERACTIVE CONTEXT CONTINUATIONS ====================
-        // 2A. Active Riddle Guessing
+        // 2. INTERACTIVE CONTEXT (RIDDLES, RPS, "ANOTHER")
         if (state.pendingRiddle) {
           if (/\b(give up|answer|bata do|batao|i do not know|pata nahi|skip)\b/.test(plain)) {
             var ans = state.pendingRiddle.display;
@@ -2342,14 +2450,11 @@
           state.pendingRiddle = null;
         }
 
-        // 2B. Rock-Paper-Scissors
         if (/(rock paper scissors|play rps)/.test(plain)) {
-          state.rpsActive = true;
           state.lastTopic = "game";
           return { text: "Game on" + n + "! Type **Rock**, **Paper**, or **Scissors**!" };
         }
         if (/^(rock|paper|scissors)$/.test(plain)) {
-          state.rpsActive = true;
           state.lastTopic = "game";
           var choices = ["rock", "paper", "scissors"];
           var botPick = choices[Math.floor(Math.random() * 3)];
@@ -2361,7 +2466,6 @@
           return { text: "You chose **" + plain + "**, I chose **" + botPick + "** — " + outcome + " Play again?" };
         }
 
-        // 2C. "Another" / "More" / "Next" Continuation
         if (/^(another|more|one more|aur|ek aur|next)$/.test(plain)) {
           if (state.lastTopic === "joke") return { text: hi ? pickFresh(JOKES_HI) : pickFresh(JOKES_EN) };
           if (state.lastTopic === "fact") return { text: hi ? pickFresh(FACTS_HI) : pickFresh(FACTS_EN) };
@@ -2372,7 +2476,7 @@
           }
         }
 
-        // ==================== PRIORITY 3: IDENTITY, CREATOR & MEMORY ====================
+        // 3. IDENTITY, CREATOR & MEMORY
         var nameRegexes = [
           /(?:my name is|call me|i am called|you can call me)\s+([a-z]{2,20})/i,
           /(?:mera naam|mera name|mujhe)\s+([a-z]{2,20})(?:\s+(?:hai|h|bulao|bolna|yaad rakhna))?/i,
@@ -2382,7 +2486,6 @@
           var nm = plain.match(nameRegexes[k]);
           if (nm && nm[1] && !STOP_NAMES[nm[1]]) {
             rememberName(nm[1]);
-            state.lastTopic = "greeting";
             return {
               text: hi
                 ? ("Done! Maine yaad rakh liya — tumhara naam **" + state.userName + "** hai. Nice to meet you, " + state.userName + "! Batao aaj kya chal raha hai?")
@@ -2405,20 +2508,14 @@
           };
         }
 
-        if (/(who made you|who created you|kisne banaya|creator|developer|imaginary xd)/.test(plain)) {
+        if (/(who made you|who created you|kisne banaya|creator|developer|imaginary xd|powered by)/.test(plain)) {
           return {
             text: "**BUBLO AI** is created by **IMAGINARY XD** (@imaginary_xd) and powered by **INSTA CREDIT**!",
             actions: SUPPORT_ACTIONS
           };
         }
 
-        if (/(are you human|are you chatgpt|are you gemini|what can you do|your features)/.test(plain)) {
-          return {
-            text: "I'm **BUBLO AI** — a custom, lightning-fast local Friend & **INSTA CREDIT** Support AI! I can:\n• Help with **INSTA CREDIT** payments, orders & refunds\n• Chat in **English & Hinglish** and remember your name\n• Answer GK & science Q&A, do math & unit conversions\n• Tell jokes, shayari, riddles, and play Rock-Paper-Scissors!"
-          };
-        }
-
-        // ==================== PRIORITY 4: SMART UTILITIES ====================
+        // 4. UTILITIES (TIME, DATE, MATH, UNITS, RANDOM)
         if (/^(time|clock|samay)$/.test(plain) || /(what time|current time|time kya|kitne baje|kya time|abhi time|time bata)/.test(plain)) {
           var t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
           return { text: hi ? ("Abhi time ho raha hai **" + t + "**.") : ("It's currently **" + t + "**.") };
@@ -2453,20 +2550,13 @@
           var roll = Math.floor(Math.random() * 6) + 1;
           return { text: hi ? ("Dice roll kiya... tumhara number aaya **" + roll + "**!") : ("Rolled the dice... you got **" + roll + "**!") };
         }
-        var randMatch = plain.match(/random number(?:\s+(?:between|from))?\s+(\d+)\s+(?:to|and)\s+(\d+)/);
-        if (randMatch) {
-          var mn = Math.min(parseInt(randMatch[1], 10), parseInt(randMatch[2], 10));
-          var mx = Math.max(parseInt(randMatch[1], 10), parseInt(randMatch[2], 10));
-          var rn = Math.floor(Math.random() * (mx - mn + 1)) + mn;
-          return { text: "Random number (" + mn + "–" + mx + "): **" + rn + "**!" };
-        }
         var choiceMatch = rawClean.match(/(?:choose|pick|decide)\s+(?:between\s+)?(.+?)\s+(?:or|and|ya)\s+(.+)/i);
         if (choiceMatch) {
           var pick = Math.random() < 0.5 ? choiceMatch[1].trim() : choiceMatch[2].trim().replace(/\?$/, "");
           return { text: hi ? ("Mera vote jaata hai **" + pick + "** ko!") : ("I'd go with **" + pick + "**!") };
         }
 
-        // ==================== PRIORITY 5: GENERAL KNOWLEDGE & Q&A ====================
+        // 5. GENERAL KNOWLEDGE
         for (var g = 0; g < GK_KB.length; g++) {
           if (GK_KB[g].k.test(plain)) {
             state.lastTopic = "gk";
@@ -2474,9 +2564,8 @@
           }
         }
 
-        // ==================== PRIORITY 6: SOCIAL, MOOD, FUN & BANTER ====================
+        // 6. SOCIAL, MOOD, FUN & BANTER
         if (/^(hi|hello|hey|hlo|helo|yo|sup|wassup|namaste|namaskar|salam|salaam|good morning|good afternoon|good evening|good night)\b/.test(plain)) {
-          state.lastTopic = "greeting";
           if (/good morning/.test(plain)) return { text: hi ? ("Good morning" + n + "! Naya din, nayi energy — aaj kya plan hai?") : ("Good morning" + n + "! Wishing you an awesome day ahead.") };
           if (/good night/.test(plain)) return { text: hi ? ("Good night" + n + "! Acchi neend lo, kal milte hain.") : ("Good night" + n + "! Get some great rest — talk soon.") };
           return {
@@ -2487,7 +2576,6 @@
         }
 
         if (/(how are you|kaise ho|kya haal|kya hal|kaisa hai|how is it going|kya chal raha|what are you doing)/.test(plain)) {
-          state.lastTopic = "mood";
           return {
             text: hi
               ? pickFresh(["Ekdum mast hoon" + n + ", sunglasses on aur full chill mode! Tum batao, kaise ho?", "Ek number yaar" + n + "! Tumhara din kaisa ja raha hai?"])
@@ -2496,24 +2584,14 @@
         }
 
         if (/^(good|great|fine|awesome|nice|amazing|super|cool|mast|badhiya|badiya|thik|theek|theek hai|thik hai|sab badhiya|all good|chill|chilling|vibing|happy)$/.test(plain)) {
-          state.lastTopic = "chatting";
           return {
             text: hi
-              ? pickFresh([
-                  "Wah, yeh sunke accha laga" + n + "! Aaj ka kya plan hai — chill, kaam, ya bas timepass?",
-                  "Ekdum badhiya" + n + "! Batao koi fun fact sunaun, ek joke, ya bas baatein karein?",
-                  "Mast vibe hai" + n + "! Kuch naya chal raha hai aajkal?"
-                ])
-              : pickFresh([
-                  "Love to hear that" + n + "! What's the plan for today — chilling, working, or just vibing?",
-                  "Awesome" + n + "! Glad things are going smooth. Want a fun fact, a quick riddle, or just a chill chat?",
-                  "Nice energy" + n + "! Anything exciting on your mind today?"
-                ])
+              ? pickFresh(["Wah, yeh sunke accha laga" + n + "! Aaj ka kya plan hai — chill, kaam, ya bas timepass?", "Ekdum badhiya" + n + "! Batao koi fun fact sunaun, ek joke, ya bas baatein karein?"])
+              : pickFresh(["Love to hear that" + n + "! What's the plan for today — chilling, working, or just vibing?", "Awesome" + n + "! Want a fun fact, a quick riddle, or just a chill chat?"])
           };
         }
 
         if (/(mood off|sad|depressed|lonely|upset|udaas|udas|rona|cry|dukhi|stress|stressed|tension|anxious|overthinking|heartbroken|not good|bad|terrible)/.test(plain)) {
-          state.lastTopic = "mood";
           return {
             text: hi
               ? ("Arre yaar" + n + ", tension mat le. Tu akela nahi hai — dil halka karna ho toh batao kya hua, main sun raha hoon. Ya mood fresh karne ke liye ek joke sunaun?")
@@ -2521,15 +2599,9 @@
           };
         }
 
-        if (/(tired|sleepy|thak gaya|thak gayi|neend|exhausted)/.test(plain)) {
-          return { text: hi ? ("Thoda rest le lo" + n + "! Paani piyo aur acchi neend lo.") : ("Sounds like you've earned a proper break" + n + ". Hydrate and get some solid rest!") };
-        }
         if (/(bored|boring|bore ho|bor ho|timepass)/.test(plain)) {
           state.lastTopic = "joke";
           return { text: hi ? ("Bore mat ho" + n + "! Ek joke suno:\n\n" + pickFresh(JOKES_HI)) : ("Let's fix that boredom" + n + "! Here's a quick one:\n\n" + pickFresh(JOKES_EN)) };
-        }
-        if (/(hungry|bhookh)/.test(plain)) {
-          return { text: hi ? ("Kuch accha kha lo yaar" + n + "! Khali pet kuch nahi hota.") : ("Go grab a good snack" + n + "! You deserve it.") };
         }
 
         if (/(joke|funny|hasa|hasao|chutkula|laugh)/.test(plain)) { state.lastTopic = "joke"; return { text: hi ? pickFresh(JOKES_HI) : pickFresh(JOKES_EN) }; }
@@ -2541,7 +2613,6 @@
         }
         if (/(motivate|motivation|inspire|quote|himmat)/.test(plain)) { state.lastTopic = "quote"; return { text: hi ? pickFresh(QUOTES_HI) : pickFresh(QUOTES_EN) }; }
         if (/(shayari|poetry|sher)/.test(plain)) { state.lastTopic = "shayari"; return { text: pickFresh(SHAYARI) }; }
-
         if (/(thanks|thank you|shukriya|dhanyawad)/.test(plain)) return { text: hi ? ("Arre koi baat nahi" + n + "! Dost kis kaam aate hain?") : ("Anytime" + n + "! Always happy to help.") };
         if (/^(bye|goodbye|cya|see you|chalta hun|chalti hun)\b/.test(plain)) return { text: hi ? ("Bye" + n + "! Apna khayal rakhna, phir milte hain!") : ("Take care" + n + "! Catch you later!") };
         if (/^(lol|lmao|haha|hehe|xd|ok|okay|yes|yeah|haan|no|nah|nahi|hmm|acha|accha)$/.test(plain)) {
@@ -2552,7 +2623,7 @@
           };
         }
 
-        // ==================== PRIORITY 7: FRIENDLY CODING BOUNDARY ====================
+        // 7. FRIENDLY CODING BOUNDARY
         if (/(write code|python|javascript|html|css|c\+\+|java|coding|program|script|react|debug|bug)/.test(plain)) {
           return {
             text: hi
@@ -2561,7 +2632,7 @@
           };
         }
 
-        // ==================== PRIORITY 8: SMART SUPPORT / CONVERSATIONAL FALLBACK ====================
+        // 8. SMART FALLBACK
         if (state.mode === "support") {
           return {
             text: hi
@@ -2590,7 +2661,7 @@
         };
       }
 
-      // -------------------- G. CHAT PERSISTENCE & RENDERING --------------------
+      // -------------------- H. CHAT PERSISTENCE & RENDERING --------------------
       function loadLocalChats() {
         try { state.chats = JSON.parse(localStorage.getItem(LS_CHATS) || "[]"); }
         catch (_) { state.chats = []; }
@@ -2654,14 +2725,14 @@
         messagesList.classList.add("visible");
         messagesList.innerHTML = "";
 
-        chat.messages.forEach(function (msg) {
+        chat.messages.forEach(function (msg, idx) {
           var row = document.createElement("div");
           row.className = "msg-row " + (msg.role === "user" ? "user" : "bot");
           if (msg.role === "user") {
             row.innerHTML =
               '<div class="msg-content-wrap">' +
-              '<div class="msg-bubble">' + escapeHtml(msg.content) + "</div>" +
-              '<div class="msg-meta"><span>' + formatTime(msg.ts) + "</span></div>" +
+                '<div class="msg-bubble">' + escapeHtml(msg.content) + "</div>" +
+                '<div class="msg-tools"><span class="msg-time">' + formatTime(msg.ts) + "</span></div>" +
               "</div>";
           } else {
             var actionsHtml = "";
@@ -2671,15 +2742,49 @@
                   '<span>' + escapeHtml(a.label) + '</span><span>↗</span></a>';
               }).join("") + "</div>";
             }
+            var modeTag = (MODE_CONFIG[msg.mode || state.mode] || MODE_CONFIG.friend).label;
             row.innerHTML =
-              '<div class="bot-avatar"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#050507"/><path d="M50 16 Q54 44 84 50 Q54 56 50 84 Q46 56 16 50 Q46 44 50 16 Z" fill="#FFFFFF"/></svg></div>' +
+              '<div class="bot-raccoon-avatar" title="BUBLO AI">' + getBubloAvatarSVG() + "</div>" +
               '<div class="msg-content-wrap">' +
-              '<div class="msg-bubble">' + formatBubble(msg.content) + actionsHtml + "</div>" +
-              '<div class="msg-meta"><span>' + formatTime(msg.ts) + '</span><button type="button" class="copy-msg-btn">Copy</button></div>' +
+                '<div class="msg-header-line">' +
+                  '<span class="msg-sender-name">BUBLO</span>' +
+                  '<span class="msg-mode-tag">' + escapeHtml(modeTag) + "</span>" +
+                  '<span class="msg-time">' + formatTime(msg.ts) + "</span>" +
+                "</div>" +
+                '<div class="msg-bubble">' + formatBubble(msg.content) + actionsHtml + "</div>" +
+                '<div class="msg-tools">' +
+                  '<button type="button" class="msg-tool-btn copy-btn">Copy</button>' +
+                  '<button type="button" class="msg-tool-btn regen-btn">↻ Regenerate</button>' +
+                  '<button type="button" class="msg-tool-btn like-btn' + (msg.liked ? " active" : "") + '" aria-label="Like">👍</button>' +
+                "</div>" +
               "</div>";
-            var copyBtn = row.querySelector(".copy-msg-btn");
-            copyBtn.addEventListener("click", function () {
-              copyText(msg.content, copyBtn);
+
+            var copyBtn = row.querySelector(".copy-btn");
+            copyBtn.addEventListener("click", function () { copyText(msg.content, copyBtn); });
+
+            var regenBtn = row.querySelector(".regen-btn");
+            regenBtn.addEventListener("click", function () {
+              var prevUser = null;
+              for (var p = idx - 1; p >= 0; p--) {
+                if (chat.messages[p].role === "user") { prevUser = chat.messages[p].content; break; }
+              }
+              if (!prevUser) return;
+              var fresh = generateReply(prevUser);
+              msg.content = fresh.text;
+              msg.actions = fresh.actions || null;
+              msg.ts = Date.now();
+              saveLocalChats();
+              cloudBridge.saveChat(chat);
+              renderMessages();
+              showToast("Regenerated!");
+            });
+
+            var likeBtn = row.querySelector(".like-btn");
+            likeBtn.addEventListener("click", function () {
+              msg.liked = !msg.liked;
+              likeBtn.classList.toggle("active", msg.liked);
+              saveLocalChats();
+              cloudBridge.saveChat(chat);
             });
           }
           messagesList.appendChild(row);
@@ -2694,8 +2799,11 @@
         row.id = "typingRow";
         row.className = "msg-row bot";
         row.innerHTML =
-          '<div class="bot-avatar"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#050507"/><path d="M50 16 Q54 44 84 50 Q54 56 50 84 Q46 56 16 50 Q46 44 50 16 Z" fill="#FFFFFF"/></svg></div>' +
-          '<div class="msg-content-wrap"><div class="msg-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div></div>';
+          '<div class="bot-raccoon-avatar typing-bob" title="BUBLO is thinking">' + getBubloAvatarSVG() + "</div>" +
+          '<div class="msg-content-wrap">' +
+            '<div class="msg-header-line"><span class="msg-sender-name">BUBLO</span><span class="msg-time">typing...</span></div>' +
+            '<div class="msg-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>' +
+          "</div>";
         messagesList.appendChild(row);
         chatScroll.scrollTop = chatScroll.scrollHeight;
       }
@@ -2741,8 +2849,10 @@
           hideTyping();
           chat.messages.push({
             role: "bot",
+            mode: state.mode,
             content: res.text,
             actions: res.actions || null,
+            liked: false,
             ts: Date.now()
           });
           chat.updatedAt = Date.now();
@@ -2754,7 +2864,7 @@
         }, delay);
       }
 
-      // -------------------- H. AUTH MODAL UI --------------------
+      // -------------------- I. AUTH MODAL UI --------------------
       function setAuthMessage(text, type) {
         authMsgBox.textContent = text;
         authMsgBox.className = "auth-msg " + (type || "");
@@ -2781,7 +2891,7 @@
         authModal.classList.remove("open");
       }
 
-      // -------------------- I. EVENT LISTENERS --------------------
+      // -------------------- J. EVENT LISTENERS --------------------
       skipIntroBtn.addEventListener("click", window.dismissBubloIntro);
       replayIntroBtn.addEventListener("click", playBubloIntro);
 
@@ -2792,7 +2902,7 @@
 
       toggleSidebarBtn.addEventListener("click", toggleSidebar);
       closeSidebarBtn.addEventListener("click", function () {
-        if (window.innerWidth >= 1024) sidebar.classList.add("collapsed");
+        if (window.innerWidth >= 900) sidebar.classList.add("collapsed");
         else closeSidebar();
       });
       sidebarBackdrop.addEventListener("click", closeSidebar);
@@ -2804,9 +2914,16 @@
         });
       }
 
+      var qChips = document.querySelectorAll(".quick-chip");
+      for (var q = 0; q < qChips.length; q++) {
+        qChips[q].addEventListener("click", function () {
+          sendMessage(this.getAttribute("data-q"));
+        });
+      }
+
       chatInput.addEventListener("input", function () {
         chatInput.style.height = "auto";
-        chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + "px";
+        chatInput.style.height = Math.min(chatInput.scrollHeight, 116) + "px";
         sendBtn.disabled = state.isTyping || chatInput.value.trim().length === 0;
       });
 
@@ -2884,7 +3001,6 @@
       }
       window.addEventListener("resize", syncViewport);
 
-      // Expose clean internal hooks for the non-blocking Firebase module
       window.__BUBLO_CORE__ = {
         state: state,
         cloudBridge: cloudBridge,
@@ -2901,7 +3017,7 @@
         renderMessages: renderMessages
       };
 
-      // -------------------- J. BOOT CORE APP IMMEDIATELY --------------------
+      // -------------------- K. BOOT CORE APP IMMEDIATELY --------------------
       var savedTheme = "dark";
       try { savedTheme = localStorage.getItem(LS_THEME) || "dark"; } catch (_) {}
       applyTheme(savedTheme, false);
@@ -3074,7 +3190,7 @@
         cloudBridge.ready = true;
       }
     } catch (_) {
-      // Offline or blocked CDN: app continues smoothly in local Guest mode
+      // Offline or blocked CDN: app continues smoothly in Local Mode
     }
   </script>
 </body>
