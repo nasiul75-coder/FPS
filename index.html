@@ -5,54 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>BUBLO AI • Friend &amp; Support</title>
+  <title>BUBLO AI • Friend &amp; INSTA CREDIT Support</title>
   <style>
     /* ==================== 1. DESIGN TOKENS ==================== */
     :root {
-      --bg-app: #050507;
-      --bg-surface: #101014;
-      --bg-elevated: #17171C;
-      --bg-hover: #212128;
-      --bg-glass: rgba(16, 16, 20, 0.88);
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.18);
-      --text-primary: #FFFFFF;
+      --bg-app: #09090B;
+      --bg-surface: #121216;
+      --bg-elevated: #1A1A20;
+      --bg-hover: #24242C;
+      --bg-glass: rgba(18, 18, 22, 0.88);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --text-primary: #FAFAFA;
       --text-secondary: #A1A1AA;
       --text-muted: #71717A;
-      --accent: #FFFFFF;
-      --accent-text: #050507;
-      --user-bubble: #FFFFFF;
-      --user-text: #050507;
-      --bot-bubble: #121217;
-      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.7);
-      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --accent: #FAFAFA;
+      --accent-text: #09090B;
+      --user-bubble: #FAFAFA;
+      --user-text: #09090B;
+      --bot-bubble: #141419;
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.72);
+      --shadow-sm: 0 4px 18px rgba(0, 0, 0, 0.36);
       --green: #22C55E;
       --danger: #EF4444;
-      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --sidebar-w: 280px;
     }
 
     [data-theme="light"] {
-      --bg-app: #FFFFFF;
-      --bg-surface: #F7F7F9;
-      --bg-elevated: #EFEFF3;
-      --bg-hover: #E5E5EB;
+      --bg-app: #F8F8FA;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F1F1F5;
+      --bg-hover: #E6E6EE;
       --bg-glass: rgba(255, 255, 255, 0.9);
-      --border: rgba(5, 5, 7, 0.09);
-      --border-strong: rgba(5, 5, 7, 0.18);
-      --text-primary: #050507;
+      --border: rgba(9, 9, 11, 0.08);
+      --border-strong: rgba(9, 9, 11, 0.16);
+      --text-primary: #09090B;
       --text-secondary: #52525B;
       --text-muted: #71717A;
-      --accent: #050507;
+      --accent: #09090B;
       --accent-text: #FFFFFF;
-      --user-bubble: #050507;
+      --user-bubble: #09090B;
       --user-text: #FFFFFF;
-      --bot-bubble: #F4F4F7;
-      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.12);
-      --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --bot-bubble: #FFFFFF;
+      --shadow-lg: 0 24px 64px rgba(9, 9, 11, 0.12);
+      --shadow-sm: 0 4px 18px rgba(9, 9, 11, 0.06);
     }
 
-    /* ==================== 2. RESET & IPAD SAFARI LOCK ==================== */
+    /* ==================== 2. RESET & VIEWPORT LOCK ==================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -82,7 +83,7 @@
       display: flex;
       overflow: hidden;
       background-color: var(--bg-app);
-      transition: background-color 0.22s ease, color 0.22s ease;
+      transition: background-color 0.24s ease, color 0.24s ease;
     }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -97,13 +98,19 @@
       outline: none;
     }
 
-    button { cursor: pointer; touch-action: manipulation; }
+    button {
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.14s var(--ease-spring), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    button:active:not(:disabled) { transform: scale(0.96); }
 
     /* ==================== 3. ANIMATED BUBLO INTRO SPLASH ==================== */
     #introOverlay {
       position: fixed;
       inset: 0;
-      z-index: 2000;
+      z-index: 3000;
       background: #050507;
       color: #FFFFFF;
       display: flex;
@@ -112,7 +119,7 @@
       justify-content: center;
       overflow: hidden;
       opacity: 1;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.45s var(--ease-spring);
     }
 
     #introOverlay.intro-exit {
@@ -124,7 +131,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 34%, rgba(5, 5, 7, 0) 65%);
+      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.025) 35%, rgba(5, 5, 7, 0) 68%);
       opacity: 0;
     }
 
@@ -139,8 +146,8 @@
       top: max(18px, env(safe-area-inset-top));
       right: max(18px, env(safe-area-inset-right));
       z-index: 20;
-      pointer-events: auto;
-      padding: 9px 16px;
+      min-height: 40px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -148,14 +155,12 @@
       text-transform: uppercase;
       color: #E4E4E7;
       background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: background-color 0.18s ease, transform 0.12s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .skip-intro-btn:hover { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; }
-    .skip-intro-btn:active { transform: scale(0.95); }
 
     .intro-stage {
       position: relative;
@@ -170,7 +175,7 @@
     .intro-svg {
       width: 100%;
       height: auto;
-      filter: drop-shadow(0 0 32px rgba(255, 255, 255, 0.12));
+      filter: drop-shadow(0 0 34px rgba(255, 255, 255, 0.14));
     }
 
     .intro-brand-footer {
@@ -182,40 +187,28 @@
       opacity: 0;
     }
 
-    .intro-creator-line {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #A1A1AA;
-    }
-
-    .intro-creator-line strong { color: #FFFFFF; }
-
-    .intro-ic-link {
+    .intro-ic-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 12px 5px 6px;
+      gap: 9px;
+      padding: 6px 14px 6px 7px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #FFFFFF;
       text-decoration: none;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      pointer-events: auto;
-      transition: background-color 0.18s ease;
     }
 
-    .intro-ic-link:hover { background: rgba(255, 255, 255, 0.16); }
+    .intro-ic-badge:hover { background: rgba(255, 255, 255, 0.16); }
 
     .intro-progress {
       margin-top: 16px;
-      width: 140px;
-      height: 2px;
+      width: 144px;
+      height: 2.5px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
       overflow: hidden;
@@ -233,8 +226,8 @@
       100% { opacity: 1; transform: scale(1); }
     }
     @keyframes twinkle {
-      0%, 100% { opacity: 0.22; transform: scale(0.75); }
-      50% { opacity: 1; transform: scale(1.18); }
+      0%, 100% { opacity: 0.2; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.2); }
     }
     @keyframes drawOrbit {
       0% { stroke-dashoffset: 1450; opacity: 0; }
@@ -242,7 +235,7 @@
       100% { stroke-dashoffset: 0; opacity: 1; }
     }
     @keyframes raccoonRise {
-      0% { opacity: 0; transform: translateY(52px) scale(0.75); }
+      0% { opacity: 0; transform: translateY(50px) scale(0.76); }
       68% { opacity: 1; transform: translateY(-5px) scale(1.03); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
@@ -253,7 +246,7 @@
       100% { transform: translateX(240px) skewX(-24deg); opacity: 0; }
     }
     @keyframes wordReveal {
-      0% { opacity: 0; transform: translateY(18px) scale(0.92); }
+      0% { opacity: 0; transform: translateY(16px) scale(0.92); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes starSpinPulse {
@@ -270,24 +263,24 @@
       100% { width: 100%; }
     }
 
-    .intro-active .intro-spotlight { animation: spotlightIn 0.75s var(--ease-spring) forwards; }
-    .intro-active .anim-orbit { stroke-dasharray: 1450; stroke-dashoffset: 1450; animation: drawOrbit 0.8s var(--ease-spring) 0.1s forwards; }
-    .intro-active .anim-raccoon { opacity: 0; transform-origin: 250px 210px; animation: raccoonRise 0.68s var(--ease-spring) 0.42s forwards; }
-    .intro-active .anim-sheen { opacity: 0; animation: lensSweep 0.7s ease-in-out 0.95s forwards; }
-    .intro-active .anim-wordmark { opacity: 0; transform-origin: 250px 312px; animation: wordReveal 0.6s var(--ease-spring) 0.92s forwards; }
-    .intro-active .anim-o-star { opacity: 0; transform-origin: 388px 306px; animation: starSpinPulse 0.78s var(--ease-spring) 1.25s forwards; }
+    .intro-active .intro-spotlight { animation: spotlightIn 0.7s var(--ease-spring) forwards; }
+    .intro-active .anim-orbit { stroke-dasharray: 1450; stroke-dashoffset: 1450; animation: drawOrbit 0.78s var(--ease-spring) 0.08s forwards; }
+    .intro-active .anim-raccoon { opacity: 0; transform-origin: 250px 210px; animation: raccoonRise 0.64s var(--ease-spring) 0.36s forwards; }
+    .intro-active .anim-sheen { opacity: 0; animation: lensSweep 0.68s ease-in-out 0.88s forwards; }
+    .intro-active .anim-wordmark { opacity: 0; transform-origin: 250px 312px; animation: wordReveal 0.56s var(--ease-spring) 0.85s forwards; }
+    .intro-active .anim-o-star { opacity: 0; transform-origin: 388px 306px; animation: starSpinPulse 0.72s var(--ease-spring) 1.15s forwards; }
     .intro-active .anim-sp1 { animation: twinkle 1.6s ease-in-out 0.3s infinite; }
     .intro-active .anim-sp2 { animation: twinkle 1.4s ease-in-out 0.6s infinite; }
     .intro-active .anim-sp3 { animation: twinkle 1.9s ease-in-out 0.15s infinite; }
-    .intro-active .intro-brand-footer { animation: metaIn 0.5s var(--ease-spring) 1.45s forwards; }
-    .intro-active .intro-progress-fill { animation: barProgress 2.55s linear forwards; }
+    .intro-active .intro-brand-footer { animation: metaIn 0.48s var(--ease-spring) 1.32s forwards; }
+    .intro-active .intro-progress-fill { animation: barProgress 2.35s linear forwards; }
 
-    /* ==================== 4. SIDEBAR ==================== */
+    /* ==================== 4. SIDEBAR (DESKTOP TOGGLE + MOBILE DRAWER) ==================== */
     #sidebarBackdrop {
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: rgba(0, 0, 0, 0.58);
+      background: rgba(0, 0, 0, 0.56);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       opacity: 0;
@@ -298,7 +291,7 @@
     #sidebarBackdrop.open { opacity: 1; pointer-events: auto; }
 
     #sidebar {
-      width: 288px;
+      width: var(--sidebar-w);
       flex-shrink: 0;
       height: 100%;
       background: var(--bg-surface);
@@ -306,10 +299,21 @@
       display: flex;
       flex-direction: column;
       z-index: 50;
-      transition: transform 0.3s var(--ease-spring), background-color 0.22s ease;
+      will-change: transform, width;
+      transition: transform 0.32s var(--ease-spring), width 0.32s var(--ease-spring), opacity 0.24s ease, background-color 0.24s ease;
     }
 
-    @media (max-width: 960px) {
+    @media (min-width: 1024px) {
+      #sidebar.collapsed {
+        width: 0;
+        opacity: 0;
+        border-right-color: transparent;
+        overflow: hidden;
+        pointer-events: none;
+      }
+    }
+
+    @media (max-width: 1023px) {
       #sidebar {
         position: fixed;
         top: 0;
@@ -327,9 +331,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 15px 16px;
-      padding-top: max(15px, env(safe-area-inset-top));
+      padding: 14px 14px;
+      padding-top: max(14px, env(safe-area-inset-top));
       border-bottom: 1px solid var(--border);
+      min-width: var(--sidebar-w);
     }
 
     .brand-lockup { display: flex; align-items: center; gap: 10px; }
@@ -367,39 +372,39 @@
 
     .sync-pill.synced .sync-dot {
       background: var(--green);
-      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
     }
 
     .sync-pill.synced { color: var(--text-secondary); }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      min-width: 40px;
+      min-height: 40px;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: var(--text-secondary);
-      transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+      flex-shrink: 0;
     }
 
     .icon-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
-    .icon-btn:active { transform: scale(0.94); }
-
-    .sidebar-close-btn { display: none; }
-    @media (max-width: 960px) { .sidebar-close-btn { display: inline-flex; } }
 
     .sidebar-controls {
       padding: 12px 12px 8px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      min-width: var(--sidebar-w);
     }
 
     .new-chat-btn {
       width: 100%;
+      min-height: 42px;
       padding: 10px 14px;
-      border-radius: 11px;
+      border-radius: 12px;
       background: var(--accent);
       color: var(--accent-text);
       font-size: 13px;
@@ -408,30 +413,29 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: opacity 0.16s ease, transform 0.12s ease;
     }
 
     .new-chat-btn:hover { opacity: 0.92; }
-    .new-chat-btn:active { transform: scale(0.98); }
 
     .search-box {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 11px;
-      border-radius: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
     }
 
     .search-box:focus-within { border-color: var(--border-strong); }
-    .search-box input { width: 100%; font-size: 12.5px; color: var(--text-primary); }
+    .search-box input { width: 100%; font-size: 13px; color: var(--text-primary); }
     .search-box input::placeholder { color: var(--text-muted); }
 
     .sidebar-scroll {
       flex: 1;
       overflow-y: auto;
       padding: 4px 12px 12px;
+      min-width: var(--sidebar-w);
     }
 
     .sidebar-label {
@@ -455,12 +459,11 @@
     }
 
     .sidebar-mode-btn {
-      padding: 7px 6px;
+      padding: 8px 6px;
       border-radius: 8px;
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-secondary);
-      transition: all 0.18s ease;
     }
 
     .sidebar-mode-btn.active { background: var(--accent); color: var(--accent-text); }
@@ -475,8 +478,8 @@
       font-size: 13px;
       color: var(--text-secondary);
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
       margin-bottom: 2px;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .history-item:hover { background: var(--bg-hover); color: var(--text-primary); }
@@ -490,9 +493,9 @@
     .history-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .history-del {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -510,6 +513,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      min-width: var(--sidebar-w);
     }
 
     .account-card {
@@ -546,7 +550,7 @@
 
     .auth-action-btn {
       padding: 7px 11px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 11.5px;
       font-weight: 700;
       background: var(--accent);
@@ -570,7 +574,7 @@
       border: 1px solid var(--border);
       text-decoration: none;
       color: var(--text-primary);
-      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.14s var(--ease-spring);
     }
 
     .ic-telegram-card:hover {
@@ -580,12 +584,12 @@
     }
 
     .ic-logo-wrap {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: #FFFFFF;
       color: #050507;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 2px;
@@ -599,8 +603,10 @@
     .ic-tg-badge { font-size: 9.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--accent-text); }
 
     .credits-block { text-align: center; }
-    .credit-line { font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); line-height: 1.6; }
+    .credit-line { font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); line-height: 1.65; }
     .credit-line strong { color: var(--text-primary); font-weight: 800; }
+    .credit-line a { color: var(--text-primary); text-decoration: none; border-bottom: 1px dotted var(--border-strong); }
+    .credit-line a:hover { opacity: 0.8; }
 
     /* ==================== 5. MAIN WORKSPACE ==================== */
     #mainArea {
@@ -614,12 +620,12 @@
 
     .top-bar {
       flex-shrink: 0;
-      min-height: 56px;
+      min-height: 58px;
       padding: max(8px, env(safe-area-inset-top)) 14px 8px;
       border-bottom: 1px solid var(--border);
       background: var(--bg-glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -627,14 +633,22 @@
       z-index: 20;
     }
 
-    .top-left, .top-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .top-left, .top-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .top-left { flex: 1; overflow: hidden; }
 
-    .mobile-menu-btn { display: none; }
-    @media (max-width: 960px) { .mobile-menu-btn { display: inline-flex; } }
+    .top-brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .top-brand-name { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; }
+    @media (max-width: 520px) { .top-brand-name { display: none; } }
 
-    .top-brand { display: flex; align-items: center; gap: 8px; }
-    .top-brand-name { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; }
-    @media (max-width: 480px) { .top-brand-name { display: none; } }
+    .mode-pill-scroll {
+      display: flex;
+      align-items: center;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      margin-left: 4px;
+    }
+    .mode-pill-scroll::-webkit-scrollbar { display: none; }
 
     .mode-pill-group {
       display: inline-flex;
@@ -644,32 +658,34 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       gap: 2px;
+      flex-shrink: 0;
     }
 
     .mode-pill-btn {
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       color: var(--text-secondary);
-      transition: all 0.18s ease;
+      white-space: nowrap;
     }
 
     .mode-pill-btn.active { background: var(--accent); color: var(--accent-text); }
 
     .header-avatar-btn {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: 1px solid var(--border-strong);
       background: var(--bg-elevated);
       color: var(--text-primary);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .header-avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
@@ -678,7 +694,7 @@
       flex: 1;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 20px 16px;
+      padding: 22px 16px;
       display: flex;
       flex-direction: column;
       scroll-behavior: smooth;
@@ -687,12 +703,12 @@
     #welcomeView {
       margin: auto;
       width: 100%;
-      max-width: 620px;
+      max-width: 680px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 10px 4px;
+      padding: 8px 4px 16px;
     }
 
     .welcome-badge {
@@ -707,8 +723,8 @@
       50% { transform: translateY(-6px); }
     }
 
-    .welcome-title { font-size: clamp(22px, 4vw, 28px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
-    .welcome-desc { font-size: 14px; color: var(--text-secondary); max-width: 450px; line-height: 1.55; margin-bottom: 22px; }
+    .welcome-title { font-size: clamp(22px, 4vw, 30px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
+    .welcome-desc { font-size: 14px; color: var(--text-secondary); max-width: 480px; line-height: 1.55; margin-bottom: 22px; }
 
     .starter-grid {
       display: grid;
@@ -717,56 +733,29 @@
       width: 100%;
     }
 
-    @media (max-width: 520px) { .starter-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 540px) { .starter-grid { grid-template-columns: 1fr; } }
 
     .starter-chip {
       text-align: left;
       padding: 13px 15px;
-      border-radius: 14px;
+      border-radius: 15px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      transition: all 0.18s var(--ease-spring);
+      box-shadow: var(--shadow-sm);
     }
 
     .starter-chip:hover { background: var(--bg-elevated); border-color: var(--border-strong); transform: translateY(-2px); }
-    .starter-chip:active { transform: scale(0.98); }
     .starter-tag { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
     .starter-text { font-size: 13.5px; font-weight: 600; color: var(--text-primary); }
-
-    .welcome-brand-bar {
-      margin-top: 22px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .welcome-ic-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 14px 7px 8px;
-      border-radius: 999px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      text-decoration: none;
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 700;
-      transition: all 0.18s var(--ease-spring);
-    }
-
-    .welcome-ic-pill:hover { background: var(--bg-elevated); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
 
     /* Messages */
     #messagesList {
       width: 100%;
-      max-width: 740px;
+      max-width: 800px;
       margin: 0 auto;
       display: none;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
       padding-bottom: 10px;
     }
 
@@ -776,20 +765,21 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      animation: msgSpring 0.28s var(--ease-spring);
+      will-change: transform, opacity;
+      animation: msgSpring 0.3s var(--ease-spring);
     }
 
     @keyframes msgSpring {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .msg-row.user { justify-content: flex-end; }
 
     .bot-avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       background: var(--accent);
       display: flex;
       align-items: center;
@@ -799,14 +789,14 @@
       margin-top: 2px;
     }
 
-    .msg-content-wrap { display: flex; flex-direction: column; align-items: flex-start; max-width: min(82%, 580px); }
+    .msg-content-wrap { display: flex; flex-direction: column; align-items: flex-start; max-width: min(84%, 640px); }
     .msg-row.user .msg-content-wrap { align-items: flex-end; }
 
     .msg-bubble {
-      padding: 12px 15px;
+      padding: 13px 16px;
       border-radius: 18px;
       font-size: 14.5px;
-      line-height: 1.58;
+      line-height: 1.6;
       word-wrap: break-word;
       white-space: pre-wrap;
     }
@@ -823,35 +813,48 @@
       color: var(--text-primary);
       border: 1px solid var(--border);
       border-bottom-left-radius: 5px;
+      box-shadow: var(--shadow-sm);
     }
 
     .msg-bubble strong { font-weight: 700; }
 
-    .chat-tg-chip {
+    .msg-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chat-action-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      margin-top: 8px;
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: 10px;
       background: var(--accent);
       color: var(--accent-text);
       font-size: 12.5px;
       font-weight: 700;
       text-decoration: none;
+      transition: opacity 0.16s ease, transform 0.14s var(--ease-spring);
     }
 
-    .msg-actions {
-      margin-top: 4px;
+    .chat-action-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .chat-action-btn.outline {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .msg-meta {
+      margin-top: 5px;
       display: flex;
       align-items: center;
-      gap: 6px;
-      opacity: 0;
-      transition: opacity 0.16s ease;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
     }
-
-    .msg-row:hover .msg-actions, .msg-row:focus-within .msg-actions { opacity: 1; }
-    @media (hover: none) { .msg-actions { opacity: 0.72; } }
 
     .copy-msg-btn {
       display: inline-flex;
@@ -865,6 +868,7 @@
     }
 
     .copy-msg-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .copy-msg-btn.copied { color: var(--green); }
 
     .typing-dots { display: inline-flex; align-items: center; gap: 5px; padding: 4px 2px; }
     .typing-dots span {
@@ -872,33 +876,34 @@
       height: 6.5px;
       border-radius: 50%;
       background: var(--text-secondary);
-      animation: dotPulse 1.2s infinite ease-in-out;
+      animation: dotPulse 1.15s infinite ease-in-out;
     }
     .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
     .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
     @keyframes dotPulse {
-      0%, 80%, 100% { transform: scale(0.6); opacity: 0.35; }
-      40% { transform: scale(1.1); opacity: 1; }
+      0%, 80%, 100% { transform: translateY(0) scale(0.65); opacity: 0.35; }
+      40% { transform: translateY(-3px) scale(1.1); opacity: 1; }
     }
 
-    /* Bottom Composer */
+    /* ==================== 6. INPUT DOCK & COPYRIGHT FOOTER ==================== */
     .input-dock {
       flex-shrink: 0;
-      padding: 10px 14px max(12px, env(safe-area-inset-bottom));
+      padding: 10px 14px max(10px, env(safe-area-inset-bottom));
       background: var(--bg-app);
       border-top: 1px solid var(--border);
     }
 
     .input-box {
-      max-width: 740px;
+      max-width: 800px;
       margin: 0 auto;
       display: flex;
       align-items: flex-end;
       gap: 8px;
       padding: 8px 8px 8px 15px;
-      border-radius: 16px;
+      border-radius: 17px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .input-box:focus-within { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
@@ -916,9 +921,9 @@
     #chatInput::placeholder { color: var(--text-muted); }
 
     #sendBtn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: var(--accent);
       color: var(--accent-text);
       display: inline-flex;
@@ -927,10 +932,86 @@
       flex-shrink: 0;
     }
 
-    #sendBtn:disabled { opacity: 0.25; cursor: not-allowed; }
-    #sendBtn:not(:disabled):active { transform: scale(0.92); }
+    #sendBtn:disabled { opacity: 0.24; cursor: not-allowed; }
 
-    /* ==================== 6. AUTH MODAL & TOAST ==================== */
+    /* Dedicated Bottom Logo + Copyright Footer */
+    .app-footer {
+      max-width: 800px;
+      margin: 9px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: max-height 0.22s ease, opacity 0.2s ease, margin 0.2s ease, padding 0.2s ease;
+      overflow: hidden;
+    }
+
+    .keyboard-open .app-footer {
+      max-height: 0;
+      opacity: 0;
+      margin-top: 0;
+      padding-top: 0;
+      border-top-color: transparent;
+      pointer-events: none;
+    }
+
+    .footer-logos {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .footer-bublo-mini {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .footer-copy {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .footer-copy strong { color: var(--text-primary); font-weight: 700; }
+
+    .footer-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.16s ease;
+    }
+
+    .footer-link:hover { color: var(--text-primary); }
+
+    @media (max-width: 640px) {
+      .app-footer { justify-content: center; text-align: center; }
+    }
+
+    /* ==================== 7. AUTH MODAL & TOAST ==================== */
     #authModal {
       position: fixed;
       inset: 0;
@@ -951,10 +1032,11 @@
       max-width: 408px;
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 24px;
       box-shadow: var(--shadow-lg);
       position: relative;
+      animation: msgSpring 0.28s var(--ease-spring);
     }
 
     .auth-close { position: absolute; top: 14px; right: 14px; }
@@ -978,6 +1060,7 @@
 
     .google-btn {
       width: 100%;
+      min-height: 44px;
       padding: 11px 14px;
       border-radius: 12px;
       background: var(--bg-elevated);
@@ -1011,6 +1094,7 @@
 
     .field-input {
       width: 100%;
+      min-height: 44px;
       padding: 11px 13px;
       border-radius: 11px;
       background: var(--bg-elevated);
@@ -1024,6 +1108,7 @@
 
     .auth-submit-btn {
       width: 100%;
+      min-height: 44px;
       padding: 11px 14px;
       border-radius: 12px;
       background: var(--accent);
@@ -1161,9 +1246,8 @@
       </svg>
 
       <div class="intro-brand-footer">
-        <div class="intro-creator-line">CREATED BY <strong>IMAGINARY XD</strong></div>
-        <a href="https://t.me/+RIW-APDI62Y0ZTRl" target="_blank" rel="noopener noreferrer" class="intro-ic-link">
-          <span class="ic-logo-wrap" style="width:24px;height:24px;">
+        <a href="https://t.me/+RIW-APDI62Y0ZTRl" target="_blank" rel="noopener noreferrer" class="intro-ic-badge">
+          <span class="ic-logo-wrap" style="width:26px;height:26px;">
             <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
               <defs><path id="icArcIntro" d="M 30,104 A 70,70 0 1,1 170,104" /></defs>
               <circle cx="100" cy="100" r="95" fill="#FFFFFF" stroke="#050507" stroke-width="5" />
@@ -1184,7 +1268,7 @@
               <polygon points="127,76 113,80 123,90" fill="#050507" />
             </svg>
           </span>
-          <span>POWERED BY INSTA CREDIT</span>
+          <span>CREATED BY IMAGINARY XD • POWERED BY INSTA CREDIT</span>
         </a>
       </div>
 
@@ -1205,15 +1289,7 @@
           <div class="brand-badge">
             <svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
               <circle cx="50" cy="50" r="46" fill="#050507" />
-              <path d="M22 36 L16 14 L38 22 Z" fill="#FFFFFF" />
-              <path d="M78 36 L84 14 L62 22 Z" fill="#FFFFFF" />
-              <ellipse cx="50" cy="54" rx="34" ry="28" fill="#FFFFFF" />
-              <path d="M18 46 L82 46 L78 62 C72 68 58 68 50 58 C42 68 28 68 22 62 Z" fill="#050507" />
-              <polygon points="28,48 36,48 30,61 24,61" fill="#FFFFFF" opacity="0.9" />
-              <polygon points="62,48 70,48 64,61 58,61" fill="#FFFFFF" opacity="0.9" />
-              <ellipse cx="50" cy="68" rx="14" ry="9" fill="#FFFFFF" />
-              <circle cx="50" cy="65" r="3.5" fill="#050507" />
-              <path d="M43 72 Q50 77 57 72" fill="none" stroke="#050507" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M50 16 Q54 44 84 50 Q54 56 50 84 Q46 56 16 50 Q46 44 50 16 Z" fill="#FFFFFF" />
             </svg>
           </div>
           <div>
@@ -1224,7 +1300,7 @@
             </div>
           </div>
         </div>
-        <button id="closeSidebarBtn" type="button" class="icon-btn sidebar-close-btn" aria-label="Close Sidebar">
+        <button id="closeSidebarBtn" type="button" class="icon-btn" aria-label="Close Sidebar">
           <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -1297,8 +1373,8 @@
         </a>
 
         <div class="credits-block">
-          <div class="credit-line">CREATED BY <strong>IMAGINARY XD</strong></div>
-          <div class="credit-line">POWERED BY <strong>INSTA CREDIT</strong></div>
+          <div class="credit-line">© 2026 <strong>BUBLO AI</strong> • ALL RIGHTS RESERVED</div>
+          <div class="credit-line">CREATED BY <a href="https://t.me/imaginary_xd" target="_blank" rel="noopener noreferrer"><strong>IMAGINARY XD</strong></a></div>
         </div>
       </div>
     </aside>
@@ -1307,21 +1383,23 @@
     <main id="mainArea">
       <header class="top-bar">
         <div class="top-left">
-          <button id="openSidebarBtn" type="button" class="icon-btn mobile-menu-btn" aria-label="Open Menu">
+          <button id="toggleSidebarBtn" type="button" class="icon-btn" aria-label="Toggle Sidebar" title="Toggle Sidebar">
             <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
 
           <div class="top-brand">
-            <div class="brand-badge" style="width:28px;height:28px;border-radius:8px;padding:3px;">
-              <svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#050507"/><path d="M50 18 Q54 44 82 50 Q54 56 50 82 Q46 56 18 50 Q46 44 50 18 Z" fill="#FFFFFF"/></svg>
+            <div class="brand-badge" style="width:30px;height:30px;border-radius:9px;padding:3px;">
+              <svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#050507"/><path d="M50 16 Q54 44 84 50 Q54 56 50 84 Q46 56 16 50 Q46 44 50 16 Z" fill="#FFFFFF"/></svg>
             </div>
             <span class="top-brand-name">BUBLO</span>
           </div>
 
-          <div class="mode-pill-group" role="tablist" aria-label="Active Mode">
-            <button type="button" class="mode-pill-btn active" data-mode="friend">Friend</button>
-            <button type="button" class="mode-pill-btn" data-mode="support">Support</button>
-            <button type="button" class="mode-pill-btn" data-mode="chill">Chill</button>
+          <div class="mode-pill-scroll">
+            <div class="mode-pill-group" role="tablist" aria-label="Active Mode">
+              <button type="button" class="mode-pill-btn active" data-mode="friend">Friend</button>
+              <button type="button" class="mode-pill-btn" data-mode="support">Support</button>
+              <button type="button" class="mode-pill-btn" data-mode="chill">Chill</button>
+            </div>
           </div>
         </div>
 
@@ -1383,63 +1461,17 @@
           </div>
 
           <h1 id="welcomeHeading" class="welcome-title">Hey, I'm BUBLO.</h1>
-          <p class="welcome-desc">
+          <p id="welcomeDesc" class="welcome-desc">
             Your friendly English &amp; Hinglish companion and INSTA CREDIT support assistant. Instant replies, cloud sync, zero lag.
           </p>
 
-          <div class="starter-grid">
-            <button type="button" class="starter-chip" data-prompt="What's your name?">
-              <span class="starter-tag">Intro</span>
-              <span class="starter-text">What's your name?</span>
-            </button>
-            <button type="button" class="starter-chip" data-prompt="INSTA CREDIT Support" data-mode="support">
-              <span class="starter-tag">Support</span>
-              <span class="starter-text">INSTA CREDIT Support</span>
-            </button>
-            <button type="button" class="starter-chip" data-prompt="Tell me a riddle">
-              <span class="starter-tag">Fun</span>
-              <span class="starter-text">Tell me a riddle</span>
-            </button>
-            <button type="button" class="starter-chip" data-prompt="Mood off hai, baat karte hain">
-              <span class="starter-tag">Friend</span>
-              <span class="starter-text">Mood off hai, baat karte hain</span>
-            </button>
-          </div>
-
-          <div class="welcome-brand-bar">
-            <a href="https://t.me/+RIW-APDI62Y0ZTRl" target="_blank" rel="noopener noreferrer" class="welcome-ic-pill">
-              <span class="ic-logo-wrap" style="width:28px;height:28px;">
-                <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                  <defs><path id="icArcWelcome" d="M 30,104 A 70,70 0 1,1 170,104" /></defs>
-                  <circle cx="100" cy="100" r="95" fill="#FFFFFF" stroke="#050507" stroke-width="5" />
-                  <circle cx="100" cy="100" r="86" fill="none" stroke="#050507" stroke-width="2.2" />
-                  <circle cx="100" cy="100" r="55" fill="none" stroke="#050507" stroke-width="2.8" />
-                  <text font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#050507" letter-spacing="1.4">
-                    <textPath href="#icArcWelcome" startOffset="50%" text-anchor="middle">INSTA CREDIT</textPath>
-                  </text>
-                  <polygon points="31,103 33,108 38,108 34,111 35,116 31,113 27,116 28,111 24,108 29,108" fill="#050507" />
-                  <polygon points="169,103 171,108 176,108 172,111 173,116 169,113 165,116 166,111 162,108 167,108" fill="#050507" />
-                  <polygon points="81,164 83,168 87,168 84,171 85,175 81,172 77,175 78,171 75,168 79,168" fill="#050507" />
-                  <polygon points="100,161 103,168 110,168 104,172 106,179 100,175 94,179 96,172 90,168 97,168" fill="#050507" />
-                  <polygon points="119,164 121,168 125,168 122,171 123,175 119,172 115,175 116,171 113,168 117,168" fill="#050507" />
-                  <rect x="66" y="66" width="68" height="68" rx="18" fill="none" stroke="#050507" stroke-width="8" />
-                  <circle cx="100" cy="100" r="17" fill="none" stroke="#050507" stroke-width="7.5" />
-                  <path d="M 65 112 Q 78 114 88 103 L 96 95 L 103 103 L 122 82" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M 65 112 Q 78 114 88 103 L 96 95 L 103 103 L 122 82" fill="none" stroke="#050507" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-                  <polygon points="127,76 113,80 123,90" fill="#050507" />
-                </svg>
-              </span>
-              <span>POWERED BY INSTA CREDIT (Telegram)</span>
-              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-            </a>
-            <div class="credit-line">CREATED BY <strong>IMAGINARY XD</strong></div>
-          </div>
+          <div id="starterGrid" class="starter-grid"></div>
         </div>
 
         <div id="messagesList"></div>
       </div>
 
-      <!-- Bottom Input Composer -->
+      <!-- Bottom Input Composer + Dedicated Logo & Copyright Footer -->
       <div class="input-dock">
         <div class="input-box">
           <textarea id="chatInput" rows="1" placeholder="Message BUBLO..." autocomplete="off"></textarea>
@@ -1447,6 +1479,40 @@
             <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
         </div>
+
+        <footer class="app-footer" aria-label="BUBLO AI Copyright and Links">
+          <div class="footer-logos">
+            <span class="footer-bublo-mini" title="BUBLO AI">
+              <svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#050507"/><path d="M50 16 Q54 44 84 50 Q54 56 50 84 Q46 56 16 50 Q46 44 50 16 Z" fill="#FFFFFF"/></svg>
+            </span>
+            <a href="https://t.me/+RIW-APDI62Y0ZTRl" target="_blank" rel="noopener noreferrer" class="ic-logo-wrap" style="width:24px;height:24px;" title="INSTA CREDIT">
+              <svg viewBox="0 0 200 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs><path id="icArcFooter" d="M 30,104 A 70,70 0 1,1 170,104" /></defs>
+                <circle cx="100" cy="100" r="95" fill="#FFFFFF" stroke="#050507" stroke-width="5" />
+                <circle cx="100" cy="100" r="86" fill="none" stroke="#050507" stroke-width="2.2" />
+                <circle cx="100" cy="100" r="55" fill="none" stroke="#050507" stroke-width="2.8" />
+                <text font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#050507" letter-spacing="1.2">
+                  <textPath href="#icArcFooter" startOffset="50%" text-anchor="middle">INSTA CREDIT</textPath>
+                </text>
+                <polygon points="31,103 33,108 38,108 34,111 35,116 31,113 27,116 28,111 24,108 29,108" fill="#050507" />
+                <polygon points="169,103 171,108 176,108 172,111 173,116 169,113 165,116 166,111 162,108 167,108" fill="#050507" />
+                <polygon points="81,164 83,168 87,168 84,171 85,175 81,172 77,175 78,171 75,168 79,168" fill="#050507" />
+                <polygon points="100,161 103,168 110,168 104,172 106,179 100,175 94,179 96,172 90,168 97,168" fill="#050507" />
+                <polygon points="119,164 121,168 125,168 122,171 123,175 119,172 115,175 116,171 113,168 117,168" fill="#050507" />
+                <rect x="66" y="66" width="68" height="68" rx="18" fill="none" stroke="#050507" stroke-width="8" />
+                <circle cx="100" cy="100" r="17" fill="none" stroke="#050507" stroke-width="7.5" />
+                <path d="M 65 112 Q 78 114 88 103 L 96 95 L 103 103 L 122 82" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 65 112 Q 78 114 88 103 L 96 95 L 103 103 L 122 82" fill="none" stroke="#050507" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                <polygon points="127,76 113,80 123,90" fill="#050507" />
+              </svg>
+            </a>
+            <span class="footer-copy">© 2026 <strong>BUBLO AI</strong> • All Rights Reserved • Created by <strong>IMAGINARY XD</strong> • Powered by <strong>INSTA CREDIT</strong></span>
+          </div>
+          <div class="footer-links">
+            <a href="https://t.me/+RIW-APDI62Y0ZTRl" target="_blank" rel="noopener noreferrer" class="footer-link">INSTA CREDIT (Telegram) ↗</a>
+            <a href="https://t.me/imaginary_xd" target="_blank" rel="noopener noreferrer" class="footer-link">Owner @imaginary_xd ↗</a>
+          </div>
+        </footer>
       </div>
     </main>
   </div>
@@ -1460,7 +1526,7 @@
 
       <div class="auth-header">
         <div class="brand-badge" style="margin:0 auto;width:40px;height:40px;border-radius:12px;">
-          <svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#050507"/><path d="M50 18 Q54 44 82 50 Q54 56 50 82 Q46 56 18 50 Q46 44 50 18 Z" fill="#FFFFFF"/></svg>
+          <svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#050507"/><path d="M50 16 Q54 44 84 50 Q54 56 50 84 Q46 56 16 50 Q46 44 50 16 Z" fill="#FFFFFF"/></svg>
         </div>
         <h2 id="authModalTitle" class="auth-title">Welcome to BUBLO</h2>
         <p class="auth-sub">Sign in to cloud-sync your chats &amp; memory across devices.</p>
@@ -1501,7 +1567,7 @@
 
   <div id="toast">Copied</div>
 
-  <!-- ==================== 4. ZERO-DEPENDENCY CORE APP SCRIPT ==================== -->
+  <!-- ==================== 4. ZERO-BLOCKING CORE APPLICATION SCRIPT ==================== -->
   <script>
     (function () {
       "use strict";
@@ -1529,7 +1595,7 @@
         var container = document.getElementById("introStars");
         if (!container) return;
         container.innerHTML = "";
-        for (var i = 0; i < 32; i++) {
+        for (var i = 0; i < 30; i++) {
           var dot = document.createElement("div");
           var sz = (Math.random() * 2.2 + 1).toFixed(1);
           dot.style.cssText =
@@ -1555,42 +1621,46 @@
         el.classList.remove("intro-exit", "intro-active");
         void el.offsetWidth;
         el.classList.add("intro-active");
-        introTimer = setTimeout(window.dismissBubloIntro, 2600);
+        introTimer = setTimeout(window.dismissBubloIntro, 2400);
         introFailsafe = setTimeout(function () {
           if (el) {
             el.style.pointerEvents = "none";
             el.style.display = "none";
           }
-        }, 3500);
+        }, 3400);
       }
 
       // -------------------- B. CONSTANTS & STATE --------------------
-      var LS_CHATS = "bublo_v4_chats";
-      var LS_USER_NAME = "bublo_v4_name";
-      var LS_THEME = "bublo_v4_theme";
-      var LS_MODE = "bublo_v4_mode";
+      var LS_CHATS = "bublo_v5_chats";
+      var LS_USER_NAME = "bublo_v5_name";
+      var LS_THEME = "bublo_v5_theme";
+      var LS_MODE = "bublo_v5_mode";
       var TELEGRAM_URL = "https://t.me/+RIW-APDI62Y0ZTRl";
+      var OWNER_URL = "https://t.me/imaginary_xd";
 
-      var currentUser = null;
-      var chats = [];
-      var activeChatId = null;
-      var currentMode = "friend";
-      var userName = "";
-      var searchQuery = "";
-      var lastBotTopic = "";
-      var pendingRiddle = null;
-      var recentReplyMap = {};
-      var isTyping = false;
-      var authTabMode = "signin";
-      var toastTimer = null;
+      var state = {
+        user: null,
+        chats: [],
+        activeChatId: null,
+        mode: "friend",
+        userName: "",
+        searchQuery: "",
+        lastTopic: "",
+        pendingRiddle: null,
+        rpsActive: false,
+        recentReplies: [],
+        isTyping: false,
+        authTab: "signin",
+        baseViewportH: window.innerHeight
+      };
 
       try {
-        currentMode = localStorage.getItem(LS_MODE) || "friend";
-        userName = localStorage.getItem(LS_USER_NAME) || "";
+        state.mode = localStorage.getItem(LS_MODE) || "friend";
+        state.userName = localStorage.getItem(LS_USER_NAME) || "";
       } catch (_) {}
 
-      // Firebase bridge hooks (populated asynchronously by non-blocking loader)
-      var cloud = {
+      // Bridge exposed for the non-blocking Firebase module
+      var cloudBridge = {
         ready: false,
         saveProfile: function () {},
         saveChat: function () {},
@@ -1608,7 +1678,7 @@
       var replayIntroBtn = document.getElementById("replayIntroBtn");
       var sidebar = document.getElementById("sidebar");
       var sidebarBackdrop = document.getElementById("sidebarBackdrop");
-      var openSidebarBtn = document.getElementById("openSidebarBtn");
+      var toggleSidebarBtn = document.getElementById("toggleSidebarBtn");
       var closeSidebarBtn = document.getElementById("closeSidebarBtn");
       var newChatBtn = document.getElementById("newChatBtn");
       var chatSearchInput = document.getElementById("chatSearchInput");
@@ -1629,6 +1699,8 @@
       var chatScroll = document.getElementById("chatScroll");
       var welcomeView = document.getElementById("welcomeView");
       var welcomeHeading = document.getElementById("welcomeHeading");
+      var welcomeDesc = document.getElementById("welcomeDesc");
+      var starterGrid = document.getElementById("starterGrid");
       var messagesList = document.getElementById("messagesList");
       var chatInput = document.getElementById("chatInput");
       var sendBtn = document.getElementById("sendBtn");
@@ -1647,8 +1719,9 @@
       var guestContinueBtn = document.getElementById("guestContinueBtn");
       var authMsgBox = document.getElementById("authMsgBox");
       var toastEl = document.getElementById("toast");
+      var toastTimer = null;
 
-      // -------------------- D. UTILITIES --------------------
+      // -------------------- D. UTILITIES & VIEWPORT SYNC --------------------
       function showToast(msg) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
@@ -1656,20 +1729,27 @@
         toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2000);
       }
 
-      function copyText(text) {
+      function copyText(text, btnEl) {
         var ta = document.createElement("textarea");
         ta.value = text;
         ta.style.position = "fixed";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try {
-          document.execCommand("copy");
-          showToast("Copied to clipboard");
-        } catch (_) {
-          showToast("Copy failed");
-        }
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (_) {}
         document.body.removeChild(ta);
+        if (ok) {
+          showToast("Copied!");
+          if (btnEl) {
+            btnEl.classList.add("copied");
+            btnEl.innerHTML = "✓ Copied!";
+            setTimeout(function () {
+              btnEl.classList.remove("copied");
+              btnEl.innerHTML = "Copy";
+            }, 1500);
+          }
+        }
       }
 
       function escapeHtml(str) {
@@ -1680,89 +1760,154 @@
           .replace(/"/g, "&quot;");
       }
 
+      function formatTime(ts) {
+        try {
+          return new Date(ts || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        } catch (_) { return ""; }
+      }
+
       function formatBubble(str) {
-        var tgChip =
-          '<a href="' + TELEGRAM_URL + '" target="_blank" rel="noopener noreferrer" class="chat-tg-chip">' +
-          '<span>Join INSTA CREDIT on Telegram</span>' +
-          '<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>' +
-          "</a>";
         return escapeHtml(str)
           .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-          .replace(/\[TG_BUTTON\]/g, tgChip);
+          .replace(/@imaginary_xd/g, '<a href="' + OWNER_URL + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;font-weight:700;">@imaginary_xd</a>');
       }
 
       function syncViewport() {
-        if (window.visualViewport) {
-          appShell.style.height = window.visualViewport.height + "px";
-          appShell.style.top = window.visualViewport.offsetTop + "px";
+        var vv = window.visualViewport;
+        var h = vv ? vv.height : window.innerHeight;
+        var topOffset = vv ? vv.offsetTop : 0;
+        appShell.style.height = h + "px";
+        appShell.style.top = topOffset + "px";
+
+        // Detect mobile virtual keyboard open to collapse footer cleanly
+        if (window.innerWidth < 1024) {
+          if (h > state.baseViewportH) state.baseViewportH = h;
+          var kbOpen = (state.baseViewportH - h) > 130;
+          appShell.classList.toggle("keyboard-open", kbOpen);
         } else {
-          appShell.style.height = window.innerHeight + "px";
-          appShell.style.top = "0px";
+          appShell.classList.remove("keyboard-open");
         }
         requestAnimationFrame(function () {
           chatScroll.scrollTop = chatScroll.scrollHeight;
         });
       }
 
-      // -------------------- E. THEME, SIDEBAR & MODE --------------------
+      // -------------------- E. DYNAMIC MODE STARTERS & UI CONTROLS --------------------
+      var MODE_CONFIG = {
+        friend: {
+          desc: "Your friendly English & Hinglish companion and INSTA CREDIT support assistant. Instant replies, cloud sync, zero lag.",
+          placeholder: "Message BUBLO...",
+          starters: [
+            { tag: "Intro", text: "What's your name?" },
+            { tag: "Support", text: "My payment stuck", mode: "support" },
+            { tag: "Game", text: "Tell me a riddle" },
+            { tag: "Friend", text: "Mood off hai, baat karte hain" }
+          ]
+        },
+        support: {
+          desc: "Official INSTA CREDIT Support Desk. Get instant help with stuck payments, refunds, pending orders, or direct Owner @imaginary_xd contact.",
+          placeholder: "Ask INSTA CREDIT Support (e.g. my payment stuck)...",
+          starters: [
+            { tag: "Payment Issue", text: "My payment stuck" },
+            { tag: "Order Help", text: "My order is pending" },
+            { tag: "Refund", text: "How do I get a refund?" },
+            { tag: "Official Contact", text: "Contact Owner @imaginary_xd" }
+          ]
+        },
+        chill: {
+          desc: "Pure chill vibes with BUBLO. Jokes, shayari, Rock-Paper-Scissors, riddles, fun facts, and zero stress.",
+          placeholder: "Chill with BUBLO...",
+          starters: [
+            { tag: "Fun", text: "Tell me a Hinglish joke" },
+            { tag: "Play", text: "Let's play Rock Paper Scissors" },
+            { tag: "Shayari", text: "Ek mast shayari sunao" },
+            { tag: "Fact", text: "Tell me a cool space fact" }
+          ]
+        }
+      };
+
+      function renderStarters() {
+        var cfg = MODE_CONFIG[state.mode] || MODE_CONFIG.friend;
+        welcomeDesc.textContent = cfg.desc;
+        starterGrid.innerHTML = "";
+        cfg.starters.forEach(function (item) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "starter-chip";
+          btn.innerHTML = '<span class="starter-tag">' + escapeHtml(item.tag) + '</span><span class="starter-text">' + escapeHtml(item.text) + "</span>";
+          btn.addEventListener("click", function () {
+            if (item.mode) setMode(item.mode, true);
+            sendMessage(item.text);
+          });
+          starterGrid.appendChild(btn);
+        });
+      }
+
       function applyTheme(theme, syncCloud) {
         document.documentElement.setAttribute("data-theme", theme);
         try { localStorage.setItem(LS_THEME, theme); } catch (_) {}
         sunIcon.style.display = theme === "light" ? "none" : "block";
         moonIcon.style.display = theme === "light" ? "block" : "none";
-        if (syncCloud) cloud.saveProfile();
+        if (syncCloud) cloudBridge.saveProfile();
       }
 
-      function openSidebar() {
-        sidebar.classList.add("open");
-        sidebarBackdrop.classList.add("open");
+      function toggleSidebar() {
+        if (window.innerWidth >= 1024) {
+          sidebar.classList.toggle("collapsed");
+        } else {
+          var isOpen = sidebar.classList.contains("open");
+          sidebar.classList.toggle("open", !isOpen);
+          sidebarBackdrop.classList.toggle("open", !isOpen);
+        }
       }
 
       function closeSidebar() {
-        sidebar.classList.remove("open");
-        sidebarBackdrop.classList.remove("open");
+        if (window.innerWidth < 1024) {
+          sidebar.classList.remove("open");
+          sidebarBackdrop.classList.remove("open");
+        }
       }
 
       function setMode(mode, syncCloud) {
-        currentMode = mode;
+        state.mode = mode;
         try { localStorage.setItem(LS_MODE, mode); } catch (_) {}
         var btns = document.querySelectorAll(".mode-pill-btn, .sidebar-mode-btn");
         for (var i = 0; i < btns.length; i++) {
           btns[i].classList.toggle("active", btns[i].getAttribute("data-mode") === mode);
         }
-        chatInput.placeholder =
-          mode === "support" ? "Ask INSTA CREDIT / BUBLO Support..." :
-          mode === "chill" ? "Chill with BUBLO..." :
-          "Message BUBLO...";
-        if (syncCloud) cloud.saveProfile();
+        var cfg = MODE_CONFIG[mode] || MODE_CONFIG.friend;
+        chatInput.placeholder = cfg.placeholder;
+        renderStarters();
+        if (syncCloud) cloudBridge.saveProfile();
       }
 
       function updateWelcomeHeading() {
-        welcomeHeading.textContent = userName ? ("Hey " + userName + ", I'm BUBLO.") : "Hey, I'm BUBLO.";
+        welcomeHeading.textContent = state.userName ? ("Hey " + state.userName + ", I'm BUBLO.") : "Hey, I'm BUBLO.";
       }
 
       function updateAuthUI(user) {
+        state.user = user;
         if (user) {
           var fallbackName = user.displayName || (user.email ? user.email.split("@")[0] : "Friend");
-          if (!userName) {
-            userName = fallbackName;
-            try { localStorage.setItem(LS_USER_NAME, userName); } catch (_) {}
+          if (!state.userName) {
+            state.userName = fallbackName;
+            try { localStorage.setItem(LS_USER_NAME, state.userName); } catch (_) {}
           }
-          var initial = (userName || "U").charAt(0).toUpperCase();
+          var initial = (state.userName || "U").charAt(0).toUpperCase();
           var avatarHtml = user.photoURL ? ('<img src="' + escapeHtml(user.photoURL) + '" alt="Avatar" />') : initial;
           sidebarAvatar.innerHTML = avatarHtml;
           headerAuthBtn.innerHTML = avatarHtml;
-          sidebarUserName.textContent = userName;
+          sidebarUserName.textContent = state.userName;
           sidebarUserEmail.textContent = user.email || "Cloud Account";
           sidebarAuthBtn.textContent = "Sign Out";
           sidebarAuthBtn.classList.add("secondary");
           syncStatusPill.classList.add("synced");
           syncStatusText.textContent = "Cloud Synced";
         } else {
-          var gInit = userName ? userName.charAt(0).toUpperCase() : "G";
+          var gInit = state.userName ? state.userName.charAt(0).toUpperCase() : "G";
           sidebarAvatar.textContent = gInit;
           headerAuthBtn.textContent = gInit;
-          sidebarUserName.textContent = userName || "Guest User";
+          sidebarUserName.textContent = state.userName || "Guest User";
           sidebarUserEmail.textContent = "Sign in to sync chats";
           sidebarAuthBtn.textContent = "Sign In";
           sidebarAuthBtn.classList.remove("secondary");
@@ -1772,19 +1917,17 @@
         updateWelcomeHeading();
       }
 
-      // -------------------- F. SMART LOCAL FRIEND & SUPPORT AI ENGINE --------------------
-      function pickFresh(category, list) {
+      // -------------------- F. DEEPLY TRAINED LOCAL AI & SUPPORT ENGINE --------------------
+      function pickFresh(list) {
         if (!list || list.length === 0) return "";
         if (list.length === 1) return list[0];
-        var used = recentReplyMap[category] || [];
-        var pool = list.filter(function (item) { return used.indexOf(item) === -1; });
-        if (pool.length === 0) {
-          recentReplyMap[category] = [];
-          pool = list;
-        }
+        var pool = list.filter(function (item) {
+          return state.recentReplies.indexOf(item) === -1;
+        });
+        if (pool.length === 0) pool = list;
         var chosen = pool[Math.floor(Math.random() * pool.length)];
-        var maxTrack = Math.min(3, list.length - 1);
-        recentReplyMap[category] = used.slice(-maxTrack + 1).concat([chosen]);
+        state.recentReplies.push(chosen);
+        if (state.recentReplies.length > 10) state.recentReplies.shift();
         return chosen;
       }
 
@@ -1796,6 +1939,8 @@
           .replace(/\s+/g, " ");
 
         var expanded = rawClean.toLowerCase()
+          .replace(/\bhii+\b/g, "hi")
+          .replace(/\bheyy+\b/g, "hey")
           .replace(/\bwhat's\b|\bwhats\b|\bwhts\b|\bwat's\b|\bwats\b/g, "what is")
           .replace(/\bwho's\b|\bwhos\b/g, "who is")
           .replace(/\bhow's\b|\bhows\b/g, "how is")
@@ -1811,12 +1956,18 @@
           .replace(/\bnm\b/g, "nothing much")
           .replace(/\bidk\b/g, "i do not know")
           .replace(/\bnvm\b/g, "never mind")
-          .replace(/\bty\b|\bthx\b|\btysm\b/g, "thank you")
+          .replace(/\bty\b|\bthx\b|\btysm\b/g, "thanks")
           .replace(/\bgm\b/g, "good morning")
-          .replace(/\bgn\b/g, "good night");
+          .replace(/\bgn\b/g, "good night")
+          .replace(/\bk\b/g, "ok")
+          .replace(/\bky\b/g, "kya")
+          .replace(/\bkese\b/g, "kaise")
+          .replace(/\bnhi\b/g, "nahi")
+          .replace(/\bkr\b/g, "kar")
+          .replace(/\bhu\b/g, "hun");
 
         var plain = expanded
-          .replace(/[^a-z0-9\s]/g, " ")
+          .replace(/[^a-z0-9\s@]/g, " ")
           .replace(/\s+/g, " ")
           .trim();
 
@@ -1827,14 +1978,15 @@
         var t = " " + plain + " ";
         var words = [
           " kaise ", " kaisa ", " kaisi ", " kya ", " haal ", " hal ", " bhai ", " yaar ", " dost ",
-          " mera ", " meri ", " mujhe ", " main ", " mai ", " hoon ", " hun ", " hu ", " hai ", " hain ",
-          " ho ", " raha ", " rahi ", " kar ", " karo ", " kr ", " bata ", " batao ", " suna ", " sunao ",
-          " chahiye ", " madad ", " nahi ", " nhi ", " acha ", " accha ", " theek ", " thik ", " mast ",
+          " mera ", " meri ", " mujhe ", " main ", " mai ", " hoon ", " hun ", " hai ", " hain ",
+          " ho ", " raha ", " rahi ", " kar ", " karo ", " bata ", " batao ", " suna ", " sunao ",
+          " chahiye ", " madad ", " nahi ", " acha ", " accha ", " theek ", " thik ", " mast ",
           " badiya ", " badhiya ", " shukriya ", " dhanyawad ", " aur ", " kon ", " kaun ", " kaha ",
           " kahan ", " kab ", " kyu ", " kyun ", " bor ", " bore ", " udaas ", " udas ", " gussa ",
           " thak ", " namaste ", " salam ", " bolo ", " chal ", " chalo ", " abhi ", " aaj ", " yaad ",
           " rakhna ", " bulao ", " naam ", " tumhara ", " tera ", " tum ", " aap ", " mood off ", " baat ",
-          " kitne ", " baje ", " samay ", " haan ", " sahi ", " tarikh "
+          " kitne ", " baje ", " samay ", " haan ", " sahi ", " tarikh ", " paisa ", " paise ", " kat ",
+          " atak ", " gaya ", " gaye ", " wapas ", " kab tak "
         ];
         for (var i = 0; i < words.length; i++) {
           if (t.indexOf(words[i]) !== -1) return true;
@@ -1842,7 +1994,7 @@
         return false;
       }
 
-      // Safe Recursive-Descent Math Parser (No eval)
+      // Safe Recursive-Descent Math Evaluator (No eval)
       function evaluateArithmetic(expr) {
         var tokens = [];
         var i = 0;
@@ -1899,15 +2051,8 @@
           return base;
         }
         function parseUnary() {
-          if (peek() && peek().type === "op" && peek().val === "-") {
-            next();
-            var v = parseUnary();
-            return v === null ? null : -v;
-          }
-          if (peek() && peek().type === "op" && peek().val === "+") {
-            next();
-            return parseUnary();
-          }
+          if (peek() && peek().type === "op" && peek().val === "-") { next(); var v = parseUnary(); return v === null ? null : -v; }
+          if (peek() && peek().type === "op" && peek().val === "+") { next(); return parseUnary(); }
           return parsePrimary();
         }
         function parsePrimary() {
@@ -1923,86 +2068,165 @@
           }
           return null;
         }
-
         var res = parseExpr();
         if (res === null || pos !== tokens.length || !isFinite(res)) return null;
         return res;
       }
 
-      function tryMath(rawClean) {
-        var cleaned = rawClean.toLowerCase().trim();
-        var pct = cleaned.match(/(\d+(?:\.\d+)?)\s*%\s*(?:of|ka)\s*(\d+(?:\.\d+)?)/);
+      function tryMathAndConvert(rawClean) {
+        var c = rawClean.toLowerCase().trim();
+
+        // Square root
+        var sq = c.match(/(?:sqrt|square root of)\s*\(?\s*(\d+(?:\.\d+)?)\s*\)?/);
+        if (sq) {
+          var v = Math.sqrt(parseFloat(sq[1]));
+          return "√" + sq[1] + " = **" + Number(v.toFixed(4)) + "**";
+        }
+
+        // Percentage
+        var pct = c.match(/(\d+(?:\.\d+)?)\s*%\s*(?:of|ka)\s*(\d+(?:\.\d+)?)/);
         if (pct) {
-          var p = parseFloat(pct[1]);
-          var n = parseFloat(pct[2]);
+          var p = parseFloat(pct[1]), n = parseFloat(pct[2]);
           return p + "% of " + n + " = **" + Number(((p / 100) * n).toFixed(4)) + "**";
         }
-        var expr = cleaned
+
+        // Unit Conversions
+        var conv = c.match(/(-?\d+(?:\.\d+)?)\s*(km|miles?|kg|lbs?|pounds?|c|celsius|f|fahrenheit|cm|feet|ft)\s*(?:to|in)\s*(km|miles?|kg|lbs?|pounds?|c|celsius|f|fahrenheit|cm|feet|ft)/);
+        if (conv) {
+          var val = parseFloat(conv[1]), from = conv[2], to = conv[3];
+          if (from === "km" && to.indexOf("mile") === 0) return val + " km = **" + (val * 0.621371).toFixed(2) + " miles**";
+          if (from.indexOf("mile") === 0 && to === "km") return val + " miles = **" + (val * 1.60934).toFixed(2) + " km**";
+          if (from === "kg" && (to.indexOf("lb") === 0 || to.indexOf("pound") === 0)) return val + " kg = **" + (val * 2.20462).toFixed(2) + " lbs**";
+          if ((from.indexOf("lb") === 0 || from.indexOf("pound") === 0) && to === "kg") return val + " lbs = **" + (val * 0.453592).toFixed(2) + " kg**";
+          if ((from === "c" || from === "celsius") && (to === "f" || to === "fahrenheit")) return val + "°C = **" + ((val * 9 / 5) + 32).toFixed(1) + "°F**";
+          if ((from === "f" || from === "fahrenheit") && (to === "c" || to === "celsius")) return val + "°F = **" + (((val - 32) * 5) / 9).toFixed(1) + "°C**";
+          if (from === "cm" && (to === "feet" || to === "ft")) return val + " cm = **" + (val / 30.48).toFixed(2) + " ft**";
+          if ((from === "feet" || from === "ft") && to === "cm") return val + " ft = **" + (val * 30.48).toFixed(1) + " cm**";
+        }
+
+        // Word math + direct arithmetic
+        var expr = c
           .replace(/^(what is|calculate|solve|kitna hota hai|kitna hai|calc|=)\s*/i, "")
-          .replace(/\bx\b/g, "*")
-          .replace(/×/g, "*")
-          .replace(/÷/g, "/")
+          .replace(/\bplus\b/g, "+")
+          .replace(/\bminus\b/g, "-")
+          .replace(/\btimes\b|\bmultiplied by\b|\bx\b|×/g, "*")
+          .replace(/\bdivided by\b|÷/g, "/")
           .replace(/\?/g, "")
           .trim();
+
         if (/^[\d\s+\-*/().^%]+$/.test(expr) && /[+\-*/^%]/.test(expr) && /\d/.test(expr)) {
-          var val = evaluateArithmetic(expr);
-          if (val !== null) {
-            var fmt = Number.isInteger(val) ? val : Number(val.toFixed(4));
+          var ans = evaluateArithmetic(expr);
+          if (ans !== null) {
+            var fmt = Number.isInteger(ans) ? ans : Number(ans.toFixed(4));
             return expr + " = **" + fmt + "**";
           }
         }
         return null;
       }
 
+      // Knowledge & Entertainment Banks
       var JOKES_EN = [
         "Why don't scientists trust atoms? Because they make up everything!",
         "I told my phone I needed a break, and now it keeps showing me Kit-Kat ads.",
         "Why did the scarecrow win an award? Because he was outstanding in his field!",
         "Parallel lines have so much in common... it's a shame they'll never meet.",
         "Why don't skeletons fight each other? They don't have the guts.",
-        "What do you call fake spaghetti? An impasta!"
+        "What do you call fake spaghetti? An impasta!",
+        "Why did the math book look sad? Because it had too many problems.",
+        "What do you call cheese that isn't yours? Nacho cheese!"
       ];
       var JOKES_HI = [
         "Teacher: 'Homework kahan hai?' Student: 'Sir, aajkal sab cloud pe save hota hai, aur aaj baadal nahi the!'",
         "Dost: 'Bhai aajkal neend bahut aati hai.' Main: 'Toh so ja.' Dost: 'Nahi yaar, sone mein bhi aalas aata hai!'",
         "Ek dost: 'Bhai meri memory bahut sharp hai.' Doosra: 'Accha, pichle mahine wale 500 rupaye?' Pehla: 'Hello? Network cut raha hai...'",
-        "Boy: 'Mujhe tumse kuch kehna hai.' Girl: 'Bolo.' Boy: 'Mera charger wapas kar do, 2% battery bachi hai!'"
+        "Boy: 'Mujhe tumse kuch kehna hai.' Girl: 'Bolo.' Boy: 'Mera charger wapas kar do, 2% battery bachi hai!'",
+        "Mummy: 'Phone rakh de, aankhein kharab ho jayengi.' Main: 'Mummy, main toh dark mode use kar raha hoon!'",
+        "Dost: 'Yaar main diet pe hoon.' Main: 'Toh pizza kyun kha raha hai?' Dost: 'Yeh cheat meal nahi, emotional support pizza hai!'",
+        "Doctor: 'Aapko aaram ki zaroorat hai, yeh neend ki goli le lo.' Patient: 'Kab khaun?' Doctor: 'Khud mat khana, apni biwi ko khila dena!'"
       ];
       var FACTS_EN = [
         "Honey never spoils. Archaeologists found 3,000-year-old honey in Egyptian tombs that is still edible!",
         "A day on Venus is longer than a full year on Venus.",
         "Octopuses have three hearts, nine brains, and blue blood.",
         "Light from the Sun takes about 8 minutes and 20 seconds to reach Earth.",
-        "Bananas are berries, while strawberries are technically not!"
+        "Bananas are berries, while strawberries are technically not!",
+        "There are more stars in the universe than grains of sand on all of Earth's beaches.",
+        "Your brain uses about 20% of your body's total energy even though it's only 2% of your weight.",
+        "Sharks existed before trees — sharks have been around for ~400 million years!"
       ];
       var FACTS_HI = [
         "Kya tumhe pata hai? Shahad (honey) kabhi kharab nahi hota — 3,000 saal purana shahad bhi fresh mil chuka hai!",
         "Venus planet par ek din, uske poore ek saal se bhi lamba hota hai!",
         "Octopus ke paas 3 dil (hearts) aur neela khoon hota hai.",
-        "Chess ka invention India mein hua tha!"
+        "Chess ka invention India mein hua tha!",
+        "Suraj ki roshni ko Earth tak pahunchne mein sirf 8 minute 20 second lagte hain.",
+        "Hamara dimaag (brain) body ki 20% energy akela use karta hai!"
       ];
       var RIDDLES = [
-        { q: "What has keys that can't open locks?", a: ["piano", "keyboard"], display: "A piano (or a keyboard)!" },
+        { q: "What has keys that can't open locks?", a: ["piano", "keyboard"], display: "A piano (or keyboard)!" },
         { q: "The more you take, the more you leave behind. What am I?", a: ["footsteps", "steps", "footprints"], display: "Footsteps!" },
         { q: "What gets wetter the more it dries?", a: ["towel"], display: "A towel!" },
         { q: "What has hands, but cannot clap?", a: ["clock", "watch"], display: "A clock!" },
         { q: "What has to be broken before you can use it?", a: ["egg", "anda"], display: "An egg (Anda)!" },
-        { q: "What goes up but never comes down?", a: ["age", "umar"], display: "Your age!" }
+        { q: "What goes up but never comes down?", a: ["age", "umar"], display: "Your age!" },
+        { q: "I have cities, but no houses. I have mountains, but no trees. What am I?", a: ["map"], display: "A map!" },
+        { q: "What has a neck but no head?", a: ["bottle"], display: "A bottle!" },
+        { q: "What belongs to you, but other people use it more than you do?", a: ["name", "naam"], display: "Your name!" },
+        { q: "What has one eye, but cannot see?", a: ["needle", "sui"], display: "A needle!" }
       ];
       var QUOTES_EN = [
         "Small steps every single day beat big plans that never start. You've got this!",
         "Don't aim for perfection — just aim to be 1% better than yesterday.",
-        "Tough days don't last, but resilient people do. Keep going!"
+        "Tough days don't last, but resilient people do. Keep going!",
+        "Discipline is choosing between what you want now and what you want most.",
+        "Your future self is already thanking you for not giving up today."
       ];
       var QUOTES_HI = [
         "Chhote chhote steps roz lete raho — ek din wahi bada result ban jaate hain. Tu kar lega!",
         "Perfection ke peeche mat bhaag, bas kal se 1% better ban. Tu sahi track pe hai!",
-        "Mushkil waqt hamesha nahi rehta, par strong log hamesha tikte hain."
+        "Mushkil waqt hamesha nahi rehta, par strong log hamesha tikte hain.",
+        "Aaj ki mehnat kal ka sukoon hai — bas rukna mat!"
       ];
       var SHAYARI = [
         "Waqt sabka aata hai, bas sabr aur mehnat ka saath mat chhodna — kal ka din tumhara hi hoga.",
         "Khud pe bharosa rakhna seekh lo yaar, kyunki duniya sirf chamakte sitaron ko salaam karti hai.",
-        "Manzil unhi ko milti hai jinke sapno mein jaan hoti hai, pankhon se kuch nahi hota hauslon se udaan hoti hai."
+        "Manzil unhi ko milti hai jinke sapno mein jaan hoti hai, pankhon se kuch nahi hota hauslon se udaan hoti hai.",
+        "Andhera kitna bhi gehra ho, subah hone se koi nahi rok sakta — bas apni chamak banaye rakhna.",
+        "Har thokar kuch sikha ke jaati hai, jo gir kar uthna jaanta hai wahi duniya jeet jaata hai."
+      ];
+
+      var GK_KB = [
+        { k: /(capital of india|india capital)/, a: "The capital of India is **New Delhi**." },
+        { k: /(prime minister of india|pm of india)/, a: "The Prime Minister of India is **Narendra Modi**." },
+        { k: /(independence day of india|india independence)/, a: "India's Independence Day is celebrated on **15 August** (1947)." },
+        { k: /(republic day of india|india republic)/, a: "India's Republic Day is celebrated on **26 January** (1950)." },
+        { k: /(national animal of india)/, a: "India's national animal is the **Royal Bengal Tiger**." },
+        { k: /(national bird of india)/, a: "India's national bird is the **Indian Peacock**." },
+        { k: /(national anthem of india)/, a: "India's national anthem is **Jana Gana Mana**, written by Rabindranath Tagore." },
+        { k: /(currency of india)/, a: "The currency of India is the **Indian Rupee (INR / ₹)**." },
+        { k: /(how many states in india)/, a: "India has **28 states** and **8 Union Territories**." },
+        { k: /(how many continents)/, a: "There are **7 continents**: Asia, Africa, North America, South America, Antarctica, Europe, and Australia." },
+        { k: /(how many oceans)/, a: "There are **5 oceans**: Pacific, Atlantic, Indian, Southern, and Arctic." },
+        { k: /(largest country|biggest country)/, a: "**Russia** is the largest country in the world by land area." },
+        { k: /(smallest country)/, a: "**Vatican City** is the smallest independent country in the world." },
+        { k: /(highest mountain|tallest mountain|mount everest)/, a: "**Mount Everest** is the highest mountain above sea level at **8,848.86 meters**." },
+        { k: /(longest river)/, a: "The **Nile River** (and the **Amazon River**, depending on measurement) are the longest rivers on Earth." },
+        { k: /(tallest building|burj khalifa)/, a: "The **Burj Khalifa** in Dubai is the tallest building in the world at **828 meters**." },
+        { k: /(how many planets|solar system)/, a: "Our Solar System has **8 planets**: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune." },
+        { k: /(speed of light)/, a: "The speed of light in a vacuum is approximately **299,792 km/s** (about 3 × 10⁸ m/s)." },
+        { k: /(what is h2o|formula of water|chemical formula of water)/, a: "**H₂O** is the chemical formula for **Water** (2 hydrogen atoms + 1 oxygen atom)." },
+        { k: /(how many bones|human bones)/, a: "An adult human body has **206 bones** (babies are born with around 270 that fuse as they grow)." },
+        { k: /(what is photosynthesis)/, a: "**Photosynthesis** is the process plants use to convert sunlight, water, and CO₂ into food (glucose) and oxygen." },
+        { k: /(what is gravity)/, a: "**Gravity** is the invisible force that attracts objects with mass toward each other — it keeps us on Earth and planets orbiting the Sun." },
+        { k: /(what is dna)/, a: "**DNA** (Deoxyribonucleic Acid) is the molecule that carries the genetic instructions for all living organisms." },
+        { k: /(what is ai|what is artificial intelligence)/, a: "**AI (Artificial Intelligence)** is technology that enables computers to understand language, recognize patterns, and assist humans with tasks." },
+        { k: /(what is upi)/, a: "**UPI (Unified Payments Interface)** is India's instant real-time bank-to-bank payment system developed by NPCI." },
+        { k: /(what is vpn)/, a: "A **VPN (Virtual Private Network)** encrypts your internet connection and hides your IP address for extra privacy." },
+        { k: /(what is ram|difference between ram and rom)/, a: "**RAM** is fast, temporary memory your device uses for active apps. **Storage/ROM** keeps your files saved even when powered off." },
+        { k: /(study tips|how to focus|exam tips|procrastination|padhai)/, a: "**Quick Focus & Study Tips:**\n• Use the **Pomodoro method**: 25 mins focused study + 5 mins break.\n• Put your phone on Do Not Disturb.\n• Use **active recall** — close the book and explain the topic in your own words." },
+        { k: /(password tips|cybersecurity|stay safe online)/, a: "**Online Safety Tips:**\n• Use unique passwords (12+ chars) and enable 2FA.\n• Never share OTPs or UPI PINs with anyone.\n• Always verify official handles like @imaginary_xd before making payments." },
+        { k: /(cricket|ipl|virat|dhoni|rohit)/, a: "Cricket is an emotion! Whether it's an IPL last-over thriller or a World Cup chase, nothing beats that energy. Who's your favorite player?" },
+        { k: /(chess)/, a: "Chess is awesome — fun fact, it originated in India! Do you prefer openings like the Italian Game, Sicilian, or just winging it?" }
       ];
 
       var STOP_NAMES = {
@@ -2012,275 +2236,405 @@
         hungry: 1, sleepy: 1, busy: 1, chill: 1, bad: 1, cool: 1, nice: 1
       };
 
+      var SUPPORT_ACTIONS = [
+        { label: "Contact Owner @imaginary_xd", url: OWNER_URL, style: "primary" },
+        { label: "INSTA CREDIT Telegram", url: TELEGRAM_URL, style: "outline" }
+      ];
+
       function rememberName(name) {
-        userName = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
-        try { localStorage.setItem(LS_USER_NAME, userName); } catch (_) {}
-        updateAuthUI(currentUser);
-        cloud.saveProfile();
+        state.userName = name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+        try { localStorage.setItem(LS_USER_NAME, state.userName); } catch (_) {}
+        updateAuthUI(state.user);
+        cloudBridge.saveProfile();
       }
 
+      // Returns { text: string, actions?: Array<{label, url, style}> }
       function generateReply(rawInput) {
         var norm = normalizeInput(rawInput);
         var rawClean = norm.rawClean;
         var plain = norm.plain;
         var hi = isHinglish(plain);
-        var n = userName ? (", " + userName) : "";
+        var n = state.userName ? (", " + state.userName) : "";
 
-        // 0. Interactive Riddle Check
-        if (pendingRiddle) {
-          if (/\b(give up|answer|bata do|batao|i do not know|pata nahi|skip)\b/.test(plain)) {
-            var ansText = pendingRiddle.display;
-            pendingRiddle = null;
-            lastBotTopic = "riddle";
-            return hi ? ("Answer hai: **" + ansText + "** Haha, ek aur riddle try karein?") : ("The answer is: **" + ansText + "** Want to try another riddle?");
-          }
-          for (var r = 0; r < pendingRiddle.a.length; r++) {
-            if (plain.indexOf(pendingRiddle.a[r]) !== -1) {
-              var winAns = pendingRiddle.display;
-              pendingRiddle = null;
-              lastBotTopic = "riddle";
-              return hi ? ("Ekdum sahi jawab" + n + "! **" + winAns + "** Sharp mind hai tumhara!") : ("Spot on" + n + "! **" + winAns + "** Sharp thinking!");
-            }
-          }
-          if (plain.split(" ").length <= 3 && !/\b(hi|hello|time|date|joke|support|name)\b/.test(plain)) {
-            return hi ? 'Close try, par woh nahi! Ek aur guess karo, ya "answer" likh do.' : 'Nice guess, but not quite! Try again or say "give up" for the answer.';
-          }
-          pendingRiddle = null;
+        // ==================== PRIORITY 1: INSTA CREDIT SUPPORT SYSTEM ====================
+        // 1A. Payment Stuck / Deducted / UPI Pending / Failed
+        if (/(payment stuck|my payment stuck|paisa kat|paise kat|paise atak|paisa atak|payment failed|upi stuck|amount deducted|money deducted|paid but not|payment pending|transaction stuck|utr)/.test(plain)) {
+          state.lastTopic = "support";
+          return {
+            text: hi
+              ? ("Tension mat lo" + n + "! **Payment Stuck / Deducted Help:**\n\n**Try to wait until the refund is processed** (bank/UPI auto-refunds usually take 24–48 hours), or **contact Owner @imaginary_xd** directly with your payment screenshot & UTR/Transaction ID for fast resolution.")
+              : ("Don't worry" + n + "! **Payment Stuck / Deducted Help:**\n\n**Try to wait until the refund is processed** (bank/UPI auto-refunds usually take 24–48 hours), or **contact Owner @imaginary_xd** directly with your payment screenshot & UTR/Transaction ID for fast resolution."),
+            actions: SUPPORT_ACTIONS
+          };
         }
 
-        // 1. Name Setting
+        // 1B. Refund / Money Back / Cancel Order
+        if (/(refund|money back|paisa wapas|paise wapas|cancel order)/.test(plain)) {
+          state.lastTopic = "support";
+          return {
+            text: hi
+              ? ("**Refund & Cancellation Help:**\n• Agar payment failed ya stuck hui thi, toh pehle bank/UPI auto-refund window (24–48 hours) ka wait karein.\n• Direct refund check ke liye apna **Transaction ID + Payment Screenshot** Owner @imaginary_xd ko bhejein.")
+              : ("**Refund & Cancellation Help:**\n• If your payment failed or got stuck, please wait for the standard bank/UPI auto-refund window (24–48 hours).\n• For direct refund verification, send your **Transaction ID + payment screenshot** to Owner @imaginary_xd."),
+            actions: SUPPORT_ACTIONS
+          };
+        }
+
+        // 1C. Order Pending / Delayed / Not Delivered
+        if (/(order pending|order delayed|not delivered|order not received|order status|order stuck|processing)/.test(plain)) {
+          state.lastTopic = "support";
+          return {
+            text: hi
+              ? ("**Order Status & Delay Help:**\n• Peak traffic ke time orders process hone mein thoda waqt lag sakta hai.\n• Agar aapka order kaafi der se pending hai, toh apna **Order ID + Screenshot** Owner @imaginary_xd ko send karein ya INSTA CREDIT Telegram channel par updates dekhein.")
+              : ("**Order Status & Delay Help:**\n• During peak traffic, orders may take a short while to complete.\n• If your order stays pending, please share your **Order ID + screenshot** with Owner @imaginary_xd or check live updates in the INSTA CREDIT Telegram channel."),
+            actions: SUPPORT_ACTIONS
+          };
+        }
+
+        // 1D. Trust / Verification / Scam Alert
+        if (/(scam|fake|real|trusted|legit|official|verify|impersonator)/.test(plain)) {
+          state.lastTopic = "support";
+          return {
+            text: "**Official Verification & Safety:**\n• Official Owner: @imaginary_xd\n• Official Channel: **INSTA CREDIT Telegram**\n• Always verify the exact handle before paying and beware of fake impersonators.",
+            actions: SUPPORT_ACTIONS
+          };
+        }
+
+        // 1E. Contact Owner / Admin / Support / Services / Pricing
+        if (/(contact owner|@imaginary_xd|owner|admin|insta credit|telegram|pricing|price|rates|services|promotions|how to order|buy credits)/.test(plain)) {
+          state.lastTopic = "support";
+          return {
+            text: hi
+              ? ("**INSTA CREDIT Official Support & Services:**\n• Latest rates, offers, aur updates ke liye hamara official **INSTA CREDIT Telegram** channel join karein.\n• Orders, payments, ya direct help ke liye Owner @imaginary_xd se contact karein.")
+              : ("**INSTA CREDIT Official Support & Services:**\n• Join our official **INSTA CREDIT Telegram** channel for the latest services, rates, and offers.\n• For orders, payments, or direct help, message Owner @imaginary_xd directly."),
+            actions: SUPPORT_ACTIONS
+          };
+        }
+
+        // 1F. App / Login / Sync Help
+        if (/(login issue|cant login|cannot login|sync issue|google login|reset password|account help)/.test(plain)) {
+          state.lastTopic = "support";
+          return {
+            text: "**BUBLO Account & Cloud Sync Help:**\n• Click **Sign In** in the sidebar or top-right avatar.\n• Use **Google Sign-In** or **Email & Password** to sync your chats across devices.\n• You can also use **Guest Mode** anytime. For persistent issues, reach out to @imaginary_xd.",
+            actions: SUPPORT_ACTIONS
+          };
+        }
+
+        // ==================== PRIORITY 2: INTERACTIVE CONTEXT CONTINUATIONS ====================
+        // 2A. Active Riddle Guessing
+        if (state.pendingRiddle) {
+          if (/\b(give up|answer|bata do|batao|i do not know|pata nahi|skip)\b/.test(plain)) {
+            var ans = state.pendingRiddle.display;
+            state.pendingRiddle = null;
+            state.lastTopic = "riddle";
+            return { text: hi ? ("Answer hai: **" + ans + "** Haha, ek aur riddle try karein?") : ("The answer is: **" + ans + "** Want another riddle?") };
+          }
+          for (var r = 0; r < state.pendingRiddle.a.length; r++) {
+            if (plain.indexOf(state.pendingRiddle.a[r]) !== -1) {
+              var win = state.pendingRiddle.display;
+              state.pendingRiddle = null;
+              state.lastTopic = "riddle";
+              return { text: hi ? ("Ekdum sahi jawab" + n + "! **" + win + "** Sharp mind hai tumhara!") : ("Spot on" + n + "! **" + win + "** Sharp thinking!") };
+            }
+          }
+          if (plain.split(" ").length <= 3 && !/\b(hi|hello|time|date|joke|support|name|rock|paper|scissors)\b/.test(plain)) {
+            return { text: hi ? 'Close try, par woh nahi! Ek aur guess karo, ya "answer" likh do.' : 'Nice guess, not quite! Try again or say "give up" for the answer.' };
+          }
+          state.pendingRiddle = null;
+        }
+
+        // 2B. Rock-Paper-Scissors
+        if (/(rock paper scissors|play rps)/.test(plain)) {
+          state.rpsActive = true;
+          state.lastTopic = "game";
+          return { text: "Game on" + n + "! Type **Rock**, **Paper**, or **Scissors**!" };
+        }
+        if (/^(rock|paper|scissors)$/.test(plain)) {
+          state.rpsActive = true;
+          state.lastTopic = "game";
+          var choices = ["rock", "paper", "scissors"];
+          var botPick = choices[Math.floor(Math.random() * 3)];
+          var outcome = plain === botPick
+            ? "It's a **tie**!"
+            : ((plain === "rock" && botPick === "scissors") || (plain === "paper" && botPick === "rock") || (plain === "scissors" && botPick === "paper"))
+              ? "**You win!**"
+              : "**I win!**";
+          return { text: "You chose **" + plain + "**, I chose **" + botPick + "** — " + outcome + " Play again?" };
+        }
+
+        // 2C. "Another" / "More" / "Next" Continuation
+        if (/^(another|more|one more|aur|ek aur|next)$/.test(plain)) {
+          if (state.lastTopic === "joke") return { text: hi ? pickFresh(JOKES_HI) : pickFresh(JOKES_EN) };
+          if (state.lastTopic === "fact") return { text: hi ? pickFresh(FACTS_HI) : pickFresh(FACTS_EN) };
+          if (state.lastTopic === "shayari") return { text: pickFresh(SHAYARI) };
+          if (state.lastTopic === "riddle") {
+            state.pendingRiddle = RIDDLES[Math.floor(Math.random() * RIDDLES.length)];
+            return { text: "Next riddle: **" + state.pendingRiddle.q + '**\n(Type your guess or say "give up"!)' };
+          }
+        }
+
+        // ==================== PRIORITY 3: IDENTITY, CREATOR & MEMORY ====================
         var nameRegexes = [
           /(?:my name is|call me|i am called|you can call me)\s+([a-z]{2,20})/i,
           /(?:mera naam|mera name|mujhe)\s+([a-z]{2,20})(?:\s+(?:hai|h|bulao|bolna|yaad rakhna))?/i,
-          /^(?:i am|main|mai)\s+([a-z]{2,20})(?:\s+(?:hoon|hun|hu))?$/i
+          /^(?:i am|main|mai)\s+([a-z]{2,20})(?:\s+(?:hoon|hun))?$/i
         ];
         for (var k = 0; k < nameRegexes.length; k++) {
           var nm = plain.match(nameRegexes[k]);
           if (nm && nm[1] && !STOP_NAMES[nm[1]]) {
             rememberName(nm[1]);
-            lastBotTopic = "name_set";
-            return hi
-              ? ("Done! Maine yaad rakh liya — tumhara naam **" + userName + "** hai. Nice to meet you, " + userName + "! Batao aaj kya chal raha hai?")
-              : ("Got it! I'll remember your name — **" + userName + "**. Awesome to meet you, " + userName + "! What's on your mind today?");
+            state.lastTopic = "greeting";
+            return {
+              text: hi
+                ? ("Done! Maine yaad rakh liya — tumhara naam **" + state.userName + "** hai. Nice to meet you, " + state.userName + "! Batao aaj kya chal raha hai?")
+                : ("Got it! I'll remember your name — **" + state.userName + "**. Awesome to meet you, " + state.userName + "! What's on your mind today?")
+            };
           }
         }
 
-        // 2. Asking Own Name
-        if (/(what is my name|tell me my name|do you know my name|who am i|mera naam kya hai|mera name kya hai|mera naam bata|mai kaun hu)/.test(plain)) {
-          if (userName) return hi ? ("Bilkul pata hai! Tumhara naam **" + userName + "** hai.") : ("Of course I know! Your name is **" + userName + "**.");
-          return hi ? 'Abhi tak tumne apna naam nahi bataya! Bas likho "Mera naam ___ hai".' : 'You haven\'t told me yet! Just say "My name is ___" and I\'ll remember it.';
+        if (/(what is my name|tell me my name|do you know my name|who am i|mera naam kya hai|mera name kya hai|mera naam bata|mai kaun hun)/.test(plain)) {
+          if (state.userName) return { text: hi ? ("Bilkul pata hai! Tumhara naam **" + state.userName + "** hai.") : ("Of course I know! Your name is **" + state.userName + "**.") };
+          return { text: hi ? 'Abhi tak tumne apna naam nahi bataya! Bas likho "Mera naam ___ hai".' : 'You haven\'t told me yet! Just say "My name is ___" and I\'ll remember it.' };
         }
 
-        // 3. Identity & Bot Name
         if (/^(name|your name|bublo|bublo ai)$/.test(plain) ||
             /(what is your name|tell me your name|tumhara naam|tera naam|aapka naam|naam kya hai|who are you|tum kaun ho|aap kaun|about bublo)/.test(plain)) {
-          lastBotTopic = "identity";
-          return hi
-            ? "Main **BUBLO** hoon — tumhara chill Friend aur Support AI! Mujhe **IMAGINARY XD** ne create kiya hai aur main **INSTA CREDIT** ke dwara powered hoon."
-            : "I'm **BUBLO** — your chill Friend & Support AI, created by **IMAGINARY XD** and powered by **INSTA CREDIT**!";
+          return {
+            text: hi
+              ? "Main **BUBLO** hoon — tumhara chill Friend aur **INSTA CREDIT** Support AI! Mujhe **IMAGINARY XD** (@imaginary_xd) ne banaya hai."
+              : "I'm **BUBLO** — your chill Friend & **INSTA CREDIT** Support AI, created by **IMAGINARY XD** (@imaginary_xd)!"
+          };
         }
 
-        // 4. Creator / Powered By / Telegram
-        if (/(who made you|who created you|kisne banaya|creator|developer|owner|imaginary|insta credit|telegram|channel|redirect|link)/.test(plain)) {
-          lastBotTopic = "support";
-          return hi
-            ? "**BUBLO AI** ko **IMAGINARY XD** ne create kiya hai aur yeh **INSTA CREDIT** ke dwara powered hai!\n\nOfficial Telegram channel join karne ke liye neeche click karein:\n[TG_BUTTON]"
-            : "**BUBLO AI** is created by **IMAGINARY XD** and powered by **INSTA CREDIT**!\n\nJoin our official Telegram channel below:\n[TG_BUTTON]";
+        if (/(who made you|who created you|kisne banaya|creator|developer|imaginary xd)/.test(plain)) {
+          return {
+            text: "**BUBLO AI** is created by **IMAGINARY XD** (@imaginary_xd) and powered by **INSTA CREDIT**!",
+            actions: SUPPORT_ACTIONS
+          };
         }
 
-        // 5. Live Time & Date
+        if (/(are you human|are you chatgpt|are you gemini|what can you do|your features)/.test(plain)) {
+          return {
+            text: "I'm **BUBLO AI** — a custom, lightning-fast local Friend & **INSTA CREDIT** Support AI! I can:\n• Help with **INSTA CREDIT** payments, orders & refunds\n• Chat in **English & Hinglish** and remember your name\n• Answer GK & science Q&A, do math & unit conversions\n• Tell jokes, shayari, riddles, and play Rock-Paper-Scissors!"
+          };
+        }
+
+        // ==================== PRIORITY 4: SMART UTILITIES ====================
         if (/^(time|clock|samay)$/.test(plain) || /(what time|current time|time kya|kitne baje|kya time|abhi time|time bata)/.test(plain)) {
-          var now = new Date();
-          var t = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-          return hi ? ("Abhi time ho raha hai **" + t + "**.") : ("It's currently **" + t + "**.");
+          var t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          return { text: hi ? ("Abhi time ho raha hai **" + t + "**.") : ("It's currently **" + t + "**.") };
         }
         if (/^(date|today|day|year|month)$/.test(plain) || /(what date|todays date|aaj ki date|aaj kya date|aaj kya tarikh|what day|aaj kaun sa din)/.test(plain)) {
           var d = new Date().toLocaleDateString([], { weekday: "long", year: "numeric", month: "long", day: "numeric" });
-          return hi ? ("Aaj hai **" + d + "**.") : ("Today is **" + d + "**.");
+          return { text: hi ? ("Aaj hai **" + d + "**.") : ("Today is **" + d + "**.") };
+        }
+        if (/(days until weekend|days left for weekend|weekend)/.test(plain)) {
+          var dow = new Date().getDay();
+          var left = dow === 0 || dow === 6 ? 0 : (6 - dow);
+          return { text: left === 0 ? "It's already the **weekend**! Enjoy!" : ("**" + left + " day" + (left > 1 ? "s" : "") + "** left until the weekend!") };
+        }
+        if (/(days until new year|new year)/.test(plain)) {
+          var nowD = new Date();
+          var nextNY = new Date(nowD.getFullYear() + 1, 0, 1);
+          var diffDays = Math.ceil((nextNY - nowD) / (1000 * 60 * 60 * 24));
+          return { text: "**" + diffDays + " days** left until New Year's Day (" + (nowD.getFullYear() + 1) + ")!" };
         }
 
-        // 6. Math & Mini-Tools
-        var mathRes = tryMath(rawClean);
+        var mathRes = tryMathAndConvert(rawClean);
         if (mathRes) {
-          lastBotTopic = "math";
-          return hi ? ("Yeh lo instant calculation:\n" + mathRes) : ("Here's the result:\n" + mathRes);
+          state.lastTopic = "math";
+          return { text: hi ? ("Yeh lo instant result:\n" + mathRes) : ("Here's the result:\n" + mathRes) };
         }
+
         if (/(flip a coin|coin flip|toss a coin|heads or tails|sikka uchal|^toss$|^coin$)/.test(plain)) {
           var side = Math.random() < 0.5 ? "Heads" : "Tails";
-          return hi ? ("Sikka uchala... aur aaya **" + side + "**!") : ("Flipped a coin... it landed on **" + side + "**!");
+          return { text: hi ? ("Sikka uchala... aur aaya **" + side + "**!") : ("Flipped a coin... it landed on **" + side + "**!") };
         }
         if (/(roll a dice|roll dice|dice roll|ludo dice|^dice$)/.test(plain)) {
           var roll = Math.floor(Math.random() * 6) + 1;
-          return hi ? ("Dice roll kiya... tumhara number aaya **" + roll + "**!") : ("Rolled the dice... you got **" + roll + "**!");
+          return { text: hi ? ("Dice roll kiya... tumhara number aaya **" + roll + "**!") : ("Rolled the dice... you got **" + roll + "**!") };
+        }
+        var randMatch = plain.match(/random number(?:\s+(?:between|from))?\s+(\d+)\s+(?:to|and)\s+(\d+)/);
+        if (randMatch) {
+          var mn = Math.min(parseInt(randMatch[1], 10), parseInt(randMatch[2], 10));
+          var mx = Math.max(parseInt(randMatch[1], 10), parseInt(randMatch[2], 10));
+          var rn = Math.floor(Math.random() * (mx - mn + 1)) + mn;
+          return { text: "Random number (" + mn + "–" + mx + "): **" + rn + "**!" };
         }
         var choiceMatch = rawClean.match(/(?:choose|pick|decide)\s+(?:between\s+)?(.+?)\s+(?:or|and|ya)\s+(.+)/i);
         if (choiceMatch) {
-          var chosen = Math.random() < 0.5 ? choiceMatch[1].trim() : choiceMatch[2].trim().replace(/\?$/, "");
-          return hi ? ("Mera vote jaata hai **" + chosen + "** ko!") : ("I'd go with **" + chosen + "**!");
+          var pick = Math.random() < 0.5 ? choiceMatch[1].trim() : choiceMatch[2].trim().replace(/\?$/, "");
+          return { text: hi ? ("Mera vote jaata hai **" + pick + "** ko!") : ("I'd go with **" + pick + "**!") };
         }
 
-        // 7. Playful Coding Refusal
-        if (/(write code|python|javascript|html|css|c\+\+|java|coding|program|script|react|debug|bug)/.test(plain)) {
-          return hi
-            ? ("Main tumhara chill Friend aur Support raccoon hoon" + n + ", coding bot nahi! Mujhse baatein karo, joke suno, quick math karao, ya INSTA CREDIT support lo.")
-            : ("I'm your chill Friend & Support raccoon" + n + ", not a coding bot! Ask me to chat, crack a joke, do quick math, or help with INSTA CREDIT support.");
-        }
-
-        // 8. Greetings
-        if (/^(hi|hello|hey|hii|hiii|hlo|helo|yo|sup|wassup|namaste|namaskar|salam|salaam|good morning|good afternoon|good evening|good night)\b/.test(plain)) {
-          lastBotTopic = "greeting_day_check";
-          if (/good morning/.test(plain)) return hi ? ("Good morning" + n + "! Naya din, nayi energy — aaj kya plan hai?") : ("Good morning" + n + "! Wishing you an awesome day ahead.");
-          if (/good night/.test(plain)) return hi ? ("Good night" + n + "! Acchi neend lo, kal milte hain.") : ("Good night" + n + "! Get some great rest — talk soon.");
-          return hi
-            ? pickFresh("greet_hi", ["Hey" + n + "! Kaise ho? Batao aaj kya chal raha hai?", "Namaste" + n + "! BUBLO hazir hai — kya haal chaal?", "Yo" + n + "! Sab badhiya? Aaj ka din kaisa ja raha hai?"])
-            : pickFresh("greet_en", ["Hey" + n + "! Good to see you. How's your day going?", "Hello" + n + "! BUBLO here — how's everything going today?", "Yo" + n + "! Ready to hang out. How are you doing?"]);
-        }
-
-        // 9. How Are You
-        if (/(how are you|kaise ho|kya haal|kya hal|kaisa hai|how is it going|kya chal raha|what are you doing)/.test(plain)) {
-          lastBotTopic = "mood_check";
-          return hi
-            ? pickFresh("hru_hi", ["Ekdum mast hoon" + n + ", sunglasses on aur full chill mode! Tum batao, kaise ho?", "Ek number yaar" + n + "! Tumhara din kaisa ja raha hai?"])
-            : pickFresh("hru_en", ["Doing awesome" + n + " — sunglasses on, zero stress! How about you?", "Feeling great and ready to hang out" + n + "! What's the vibe on your end?"]);
-        }
-
-        // 10. Contextual Short Replies
-        if (/^(good|great|fine|awesome|nice|amazing|super|cool|mast|badhiya|badiya|thik|theek|theek hai|thik hai|sab badhiya|all good|chill|chilling|vibing|happy)$/.test(plain)) {
-          lastBotTopic = "chatting";
-          return hi
-            ? pickFresh("pos_hi", [
-                "Wah, yeh sunke accha laga" + n + "! Aaj ka kya plan hai — chill, kaam, ya bas timepass?",
-                "Ekdum badhiya" + n + "! Batao koi fun fact sunaun, ek joke, ya bas baatein karein?",
-                "Mast vibe hai" + n + "! Kuch naya chal raha hai aajkal?"
-              ])
-            : pickFresh("pos_en", [
-                "Love to hear that" + n + "! What's the plan for today — chilling, working, or just vibing?",
-                "Awesome" + n + "! Glad things are going smooth. Want a fun fact, a quick riddle, or just a chill chat?",
-                "Nice energy" + n + "! Anything exciting on your mind today?"
-              ]);
-        }
-
-        if (/^(not good|bad|not great|terrible|meh|nothing|nothing much|kuch nahi|busy|hungry)$/.test(plain)) {
-          if (/hungry/.test(plain)) return hi ? ("Kuch accha kha lo yaar" + n + "! Khali pet kuch nahi hota.") : ("Go grab a good snack" + n + "! You deserve it.");
-          if (/busy/.test(plain)) return hi ? ("All the best kaam ke liye" + n + "! Jab free ho jao tab baat karte hain.") : ("Respect the hustle" + n + "! Drop by whenever you're free.");
-          if (/(not good|bad|terrible|meh)/.test(plain)) {
-            lastBotTopic = "mood_check";
-            return hi ? ("Arre kya hua" + n + "? Baat karni ho toh batao, main sun raha hoon — ya mood fresh karne ke liye ek joke sunaun?") : ("Sorry to hear that" + n + ". Want to talk about it, or should I cheer you up with a joke?");
+        // ==================== PRIORITY 5: GENERAL KNOWLEDGE & Q&A ====================
+        for (var g = 0; g < GK_KB.length; g++) {
+          if (GK_KB[g].k.test(plain)) {
+            state.lastTopic = "gk";
+            return { text: GK_KB[g].a };
           }
-          return hi ? ("Haha bilkul chill scene hai" + n + "! Bore ho rahe ho toh ek riddle ya joke try karein?") : ("Super chill vibes" + n + "! Want to kill some time with a riddle or a joke?");
         }
 
-        // 11. Emotional Support
-        if (/(mood off|sad|depressed|lonely|upset|udaas|udas|rona|cry|dukhi|stress|stressed|tension|anxious|overthinking)/.test(plain)) {
-          lastBotTopic = "mood_check";
-          return hi
-            ? ("Arre yaar" + n + ", tension mat le. Tu akela nahi hai — dil halka karna ho toh batao kya hua, main sun raha hoon. Ya koi joke sunaun mood fresh karne ke liye?")
-            : ("Hey" + n + ", I'm sorry you're feeling that way. Take a slow breath — you don't have to carry it all alone. Want to talk about it, or want a quick joke to lighten the mood?");
+        // ==================== PRIORITY 6: SOCIAL, MOOD, FUN & BANTER ====================
+        if (/^(hi|hello|hey|hlo|helo|yo|sup|wassup|namaste|namaskar|salam|salaam|good morning|good afternoon|good evening|good night)\b/.test(plain)) {
+          state.lastTopic = "greeting";
+          if (/good morning/.test(plain)) return { text: hi ? ("Good morning" + n + "! Naya din, nayi energy — aaj kya plan hai?") : ("Good morning" + n + "! Wishing you an awesome day ahead.") };
+          if (/good night/.test(plain)) return { text: hi ? ("Good night" + n + "! Acchi neend lo, kal milte hain.") : ("Good night" + n + "! Get some great rest — talk soon.") };
+          return {
+            text: hi
+              ? pickFresh(["Hey" + n + "! Kaise ho? Batao aaj kya chal raha hai?", "Namaste" + n + "! BUBLO hazir hai — kya haal chaal?", "Yo" + n + "! Sab badhiya? Aaj ka din kaisa ja raha hai?"])
+              : pickFresh(["Hey" + n + "! Good to see you. How's your day going?", "Hello" + n + "! BUBLO here — how's everything going today?", "Yo" + n + "! Ready to hang out. How are you doing?"])
+          };
         }
+
+        if (/(how are you|kaise ho|kya haal|kya hal|kaisa hai|how is it going|kya chal raha|what are you doing)/.test(plain)) {
+          state.lastTopic = "mood";
+          return {
+            text: hi
+              ? pickFresh(["Ekdum mast hoon" + n + ", sunglasses on aur full chill mode! Tum batao, kaise ho?", "Ek number yaar" + n + "! Tumhara din kaisa ja raha hai?"])
+              : pickFresh(["Doing awesome" + n + " — sunglasses on, zero stress! How about you?", "Feeling great and ready to hang out" + n + "! What's the vibe on your end?"])
+          };
+        }
+
+        if (/^(good|great|fine|awesome|nice|amazing|super|cool|mast|badhiya|badiya|thik|theek|theek hai|thik hai|sab badhiya|all good|chill|chilling|vibing|happy)$/.test(plain)) {
+          state.lastTopic = "chatting";
+          return {
+            text: hi
+              ? pickFresh([
+                  "Wah, yeh sunke accha laga" + n + "! Aaj ka kya plan hai — chill, kaam, ya bas timepass?",
+                  "Ekdum badhiya" + n + "! Batao koi fun fact sunaun, ek joke, ya bas baatein karein?",
+                  "Mast vibe hai" + n + "! Kuch naya chal raha hai aajkal?"
+                ])
+              : pickFresh([
+                  "Love to hear that" + n + "! What's the plan for today — chilling, working, or just vibing?",
+                  "Awesome" + n + "! Glad things are going smooth. Want a fun fact, a quick riddle, or just a chill chat?",
+                  "Nice energy" + n + "! Anything exciting on your mind today?"
+                ])
+          };
+        }
+
+        if (/(mood off|sad|depressed|lonely|upset|udaas|udas|rona|cry|dukhi|stress|stressed|tension|anxious|overthinking|heartbroken|not good|bad|terrible)/.test(plain)) {
+          state.lastTopic = "mood";
+          return {
+            text: hi
+              ? ("Arre yaar" + n + ", tension mat le. Tu akela nahi hai — dil halka karna ho toh batao kya hua, main sun raha hoon. Ya mood fresh karne ke liye ek joke sunaun?")
+              : ("Hey" + n + ", I'm sorry you're feeling that way. Take a slow breath — you don't have to carry it all alone. Want to talk about it, or want a quick joke to lighten the mood?")
+          };
+        }
+
         if (/(tired|sleepy|thak gaya|thak gayi|neend|exhausted)/.test(plain)) {
-          return hi ? ("Thoda rest le lo" + n + "! Paani piyo aur acchi neend lo.") : ("Sounds like you've earned a proper break" + n + ". Hydrate and get some solid rest!");
+          return { text: hi ? ("Thoda rest le lo" + n + "! Paani piyo aur acchi neend lo.") : ("Sounds like you've earned a proper break" + n + ". Hydrate and get some solid rest!") };
         }
         if (/(bored|boring|bore ho|bor ho|timepass)/.test(plain)) {
-          lastBotTopic = "joke";
-          return hi
-            ? ("Bore mat ho" + n + "! Ek joke suno:\n\n" + pickFresh("joke_hi", JOKES_HI))
-            : ("Let's fix that boredom" + n + "! Here's a quick one:\n\n" + pickFresh("joke_en", JOKES_EN));
+          state.lastTopic = "joke";
+          return { text: hi ? ("Bore mat ho" + n + "! Ek joke suno:\n\n" + pickFresh(JOKES_HI)) : ("Let's fix that boredom" + n + "! Here's a quick one:\n\n" + pickFresh(JOKES_EN)) };
+        }
+        if (/(hungry|bhookh)/.test(plain)) {
+          return { text: hi ? ("Kuch accha kha lo yaar" + n + "! Khali pet kuch nahi hota.") : ("Go grab a good snack" + n + "! You deserve it.") };
         }
 
-        // 12. Support Mode
-        if (currentMode === "support" || /(support|help|order|credit|refund|pricing|price|plan|service|admin|contact|login|password|sync)/.test(plain)) {
-          lastBotTopic = "support";
-          if (/(login|sign in|google|password|reset|sync|account)/.test(plain)) {
-            return hi
-              ? "**Account & Cloud Sync Help:**\n1. Top-right avatar ya sidebar mein **Sign In** click karein.\n2. **Google** ya **Email/Password** se login karein — chats aur naam cloud par sync ho jayenge."
-              : "**Account & Cloud Sync Help:**\n1. Click **Sign In** in the sidebar or top-right avatar.\n2. Sign in with **Google** or **Email & Password** to sync your chats & memory.";
-          }
-          return hi
-            ? ("**INSTA CREDIT & BUBLO Support**" + n + ":\nOrders, Credits, Promotions & direct Admin Help ke liye hamare official Telegram channel par connect karein:\n[TG_BUTTON]")
-            : ("**INSTA CREDIT & BUBLO Support**" + n + ":\nFor orders, credits, promotions, or direct admin help, connect with us on our official Telegram channel:\n[TG_BUTTON]");
-        }
-
-        // 13. Jokes, Facts, Riddles, Quotes, Shayari
-        if (/(joke|funny|hasa|hasao|chutkula|laugh)/.test(plain)) { lastBotTopic = "joke"; return hi ? pickFresh("joke_hi", JOKES_HI) : pickFresh("joke_en", JOKES_EN); }
-        if (/(fact|fun fact|did you know|kuch naya|interesting)/.test(plain)) { lastBotTopic = "fact"; return hi ? pickFresh("fact_hi", FACTS_HI) : pickFresh("fact_en", FACTS_EN); }
+        if (/(joke|funny|hasa|hasao|chutkula|laugh)/.test(plain)) { state.lastTopic = "joke"; return { text: hi ? pickFresh(JOKES_HI) : pickFresh(JOKES_EN) }; }
+        if (/(fact|fun fact|did you know|kuch naya|interesting)/.test(plain)) { state.lastTopic = "fact"; return { text: hi ? pickFresh(FACTS_HI) : pickFresh(FACTS_EN) }; }
         if (/(riddle|paheli|puzzle)/.test(plain)) {
-          lastBotTopic = "riddle";
-          pendingRiddle = pickFresh("riddle", RIDDLES);
-          return "Riddle time: **" + pendingRiddle.q + '**\n(Type your guess, or say "give up"!)';
+          state.lastTopic = "riddle";
+          state.pendingRiddle = RIDDLES[Math.floor(Math.random() * RIDDLES.length)];
+          return { text: "Riddle time: **" + state.pendingRiddle.q + '**\n(Type your guess, or say "give up"!)' };
         }
-        if (/(motivate|motivation|inspire|quote|himmat|study|exam|padhai)/.test(plain)) { lastBotTopic = "quote"; return hi ? pickFresh("quote_hi", QUOTES_HI) : pickFresh("quote_en", QUOTES_EN); }
-        if (/(shayari|poetry|sher)/.test(plain)) { lastBotTopic = "shayari"; return pickFresh("shayari", SHAYARI); }
+        if (/(motivate|motivation|inspire|quote|himmat)/.test(plain)) { state.lastTopic = "quote"; return { text: hi ? pickFresh(QUOTES_HI) : pickFresh(QUOTES_EN) }; }
+        if (/(shayari|poetry|sher)/.test(plain)) { state.lastTopic = "shayari"; return { text: pickFresh(SHAYARI) }; }
 
-        // 14. Thanks, Bye, Reactions
-        if (/(thank you|thanks|shukriya|dhanyawad)/.test(plain)) return hi ? ("Arre koi baat nahi" + n + "! Dost kis kaam aate hain?") : ("Anytime" + n + "! Always happy to help.");
-        if (/^(bye|goodbye|cya|see you|chalta hu|chalti hu)\b/.test(plain)) return hi ? ("Bye" + n + "! Apna khayal rakhna, phir milte hain!") : ("Take care" + n + "! Catch you later!");
-        if (/^(lol|lmao|haha|hehe|xd|ok|okay|k|yes|yeah|haan|no|nah|nahi|hmm|acha|accha)$/.test(plain)) {
-          return hi
-            ? pickFresh("react_hi", ["Haha sahi hai" + n + "! Aur batao kya chal raha hai?", "Badiya" + n + "! Kuch aur try karein — joke, riddle, ya fun fact?"])
-            : pickFresh("react_en", ["Haha fair enough" + n + "! What's next on your mind?", "Totally" + n + "! Want a quick riddle, joke, or fun fact?"]);
+        if (/(thanks|thank you|shukriya|dhanyawad)/.test(plain)) return { text: hi ? ("Arre koi baat nahi" + n + "! Dost kis kaam aate hain?") : ("Anytime" + n + "! Always happy to help.") };
+        if (/^(bye|goodbye|cya|see you|chalta hun|chalti hun)\b/.test(plain)) return { text: hi ? ("Bye" + n + "! Apna khayal rakhna, phir milte hain!") : ("Take care" + n + "! Catch you later!") };
+        if (/^(lol|lmao|haha|hehe|xd|ok|okay|yes|yeah|haan|no|nah|nahi|hmm|acha|accha)$/.test(plain)) {
+          return {
+            text: hi
+              ? pickFresh(["Haha sahi hai" + n + "! Aur batao kya chal raha hai?", "Badiya" + n + "! Kuch aur try karein — joke, riddle, ya shayari?"])
+              : pickFresh(["Haha fair enough" + n + "! What's next on your mind?", "Totally" + n + "! Want a quick riddle, joke, or fun fact?"])
+          };
         }
 
-        // 15. Conversational Topic-Aware Fallback (Never Repeats)
-        var shortEcho = rawClean.length > 42 ? rawClean.slice(0, 42) + "..." : rawClean;
+        // ==================== PRIORITY 7: FRIENDLY CODING BOUNDARY ====================
+        if (/(write code|python|javascript|html|css|c\+\+|java|coding|program|script|react|debug|bug)/.test(plain)) {
+          return {
+            text: hi
+              ? ("Main tumhara chill Friend aur **INSTA CREDIT** Support raccoon hoon" + n + ", coding bot nahi! Mujhse baatein karo, GK/math poochho, ya INSTA CREDIT support lo.")
+              : ("I'm your chill Friend & **INSTA CREDIT** Support raccoon" + n + ", not a coding bot! Ask me general Q&A, math, jokes, or INSTA CREDIT support anytime.")
+          };
+        }
+
+        // ==================== PRIORITY 8: SMART SUPPORT / CONVERSATIONAL FALLBACK ====================
+        if (state.mode === "support") {
+          return {
+            text: hi
+              ? ("**INSTA CREDIT Support Desk:**\nAap mujhse payment stuck, refund, ya pending order ke baare mein pooch sakte hain — ya direct Owner @imaginary_xd se connect karein:")
+              : ("**INSTA CREDIT Support Desk:**\nYou can ask me about stuck payments, refunds, or pending orders — or connect directly with Owner @imaginary_xd below:"),
+            actions: SUPPORT_ACTIONS
+          };
+        }
+
+        var echo = rawClean.length > 44 ? rawClean.slice(0, 44) + "..." : rawClean;
         if (hi) {
-          return pickFresh("fb_hi", [
-            '"' + shortEcho + '" — interesting baat hai' + n + "! Thoda aur batao iske baare mein.",
-            "Samajh gaya" + n + "! Tumhara is par kya thought hai? (Waise time, math, riddles, ya INSTA CREDIT support bhi pooch sakte ho.)",
-            "Full chill scene hai" + n + "! Aage batao kya chal raha hai?"
-          ]);
+          return {
+            text: pickFresh([
+              '"' + echo + '" — interesting baat hai' + n + "! Thoda aur batao iske baare mein.",
+              "Samajh gaya" + n + "! Tumhara is par kya thought hai? (Waise GK, math, riddles, ya INSTA CREDIT support bhi pooch sakte ho.)",
+              "Full chill scene hai" + n + "! Aage batao kya chal raha hai?"
+            ])
+          };
         }
-        return pickFresh("fb_en", [
-          '"' + shortEcho + '" — that\'s interesting' + n + "! Tell me a little more about it.",
-          "I hear you" + n + "! What's your take on it? (You can also ask me for the time, quick math, riddles, or INSTA CREDIT support anytime.)",
-          "Vibing with that" + n + "! Want to keep chatting or try a quick riddle?"
-        ]);
+        return {
+          text: pickFresh([
+            '"' + echo + '" — that\'s interesting' + n + "! Tell me a little more about it.",
+            "I hear you" + n + "! What's your take on it? (You can also ask me GK questions, quick math, riddles, or INSTA CREDIT support anytime.)",
+            "Vibing with that" + n + "! Want to keep chatting or play Rock-Paper-Scissors?"
+          ])
+        };
       }
 
       // -------------------- G. CHAT PERSISTENCE & RENDERING --------------------
       function loadLocalChats() {
-        try { chats = JSON.parse(localStorage.getItem(LS_CHATS) || "[]"); }
-        catch (_) { chats = []; }
+        try { state.chats = JSON.parse(localStorage.getItem(LS_CHATS) || "[]"); }
+        catch (_) { state.chats = []; }
       }
 
       function saveLocalChats() {
-        try { localStorage.setItem(LS_CHATS, JSON.stringify(chats)); } catch (_) {}
+        try { localStorage.setItem(LS_CHATS, JSON.stringify(state.chats)); } catch (_) {}
       }
 
       function getActiveChat() {
-        for (var i = 0; i < chats.length; i++) {
-          if (chats[i].id === activeChatId) return chats[i];
+        for (var i = 0; i < state.chats.length; i++) {
+          if (state.chats[i].id === state.activeChatId) return state.chats[i];
         }
         return null;
       }
 
       function renderSidebarHistory() {
         chatHistoryList.innerHTML = "";
-        var q = searchQuery.toLowerCase();
-        var filtered = chats.filter(function (c) { return c.title.toLowerCase().indexOf(q) !== -1; });
+        var q = state.searchQuery.toLowerCase();
+        var filtered = state.chats.filter(function (c) { return c.title.toLowerCase().indexOf(q) !== -1; });
         if (filtered.length === 0) {
-          chatHistoryList.innerHTML = '<div style="padding:10px 6px;font-size:12px;color:var(--text-muted);">' + (chats.length ? "No matching chats." : "No saved chats yet.") + "</div>";
+          chatHistoryList.innerHTML = '<div style="padding:10px 6px;font-size:12px;color:var(--text-muted);">' + (state.chats.length ? "No matching chats." : "No saved chats yet.") + "</div>";
           return;
         }
         filtered.forEach(function (chat) {
           var el = document.createElement("div");
-          el.className = "history-item" + (chat.id === activeChatId ? " active" : "");
+          el.className = "history-item" + (chat.id === state.activeChatId ? " active" : "");
           el.innerHTML =
             '<span class="history-title">' + escapeHtml(chat.title) + "</span>" +
             '<button type="button" class="history-del" title="Delete chat" aria-label="Delete chat">' +
             '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>' +
             "</button>";
           el.addEventListener("click", function () {
-            activeChatId = chat.id;
+            state.activeChatId = chat.id;
             renderSidebarHistory();
             renderMessages();
             closeSidebar();
           });
           el.querySelector(".history-del").addEventListener("click", function (e) {
             e.stopPropagation();
-            chats = chats.filter(function (c) { return c.id !== chat.id; });
-            if (activeChatId === chat.id) activeChatId = null;
+            state.chats = state.chats.filter(function (c) { return c.id !== chat.id; });
+            if (state.activeChatId === chat.id) state.activeChatId = null;
             saveLocalChats();
-            cloud.deleteChat(chat.id);
+            cloudBridge.deleteChat(chat.id);
             renderSidebarHistory();
             renderMessages();
           });
@@ -2304,21 +2658,35 @@
           var row = document.createElement("div");
           row.className = "msg-row " + (msg.role === "user" ? "user" : "bot");
           if (msg.role === "user") {
-            row.innerHTML = '<div class="msg-content-wrap"><div class="msg-bubble">' + escapeHtml(msg.content) + "</div></div>";
-          } else {
             row.innerHTML =
-              '<div class="bot-avatar"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#050507"/><path d="M50 18 Q54 44 82 50 Q54 56 50 82 Q46 56 18 50 Q46 44 50 18 Z" fill="#FFFFFF"/></svg></div>' +
               '<div class="msg-content-wrap">' +
-              '<div class="msg-bubble">' + formatBubble(msg.content) + "</div>" +
-              '<div class="msg-actions"><button type="button" class="copy-msg-btn">Copy</button></div>' +
+              '<div class="msg-bubble">' + escapeHtml(msg.content) + "</div>" +
+              '<div class="msg-meta"><span>' + formatTime(msg.ts) + "</span></div>" +
               "</div>";
-            row.querySelector(".copy-msg-btn").addEventListener("click", function () {
-              copyText(msg.content.replace(/\[TG_BUTTON\]/g, TELEGRAM_URL));
+          } else {
+            var actionsHtml = "";
+            if (msg.actions && msg.actions.length) {
+              actionsHtml = '<div class="msg-action-row">' + msg.actions.map(function (a) {
+                return '<a href="' + escapeHtml(a.url) + '" target="_blank" rel="noopener noreferrer" class="chat-action-btn ' + (a.style === "outline" ? "outline" : "") + '">' +
+                  '<span>' + escapeHtml(a.label) + '</span><span>↗</span></a>';
+              }).join("") + "</div>";
+            }
+            row.innerHTML =
+              '<div class="bot-avatar"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#050507"/><path d="M50 16 Q54 44 84 50 Q54 56 50 84 Q46 56 16 50 Q46 44 50 16 Z" fill="#FFFFFF"/></svg></div>' +
+              '<div class="msg-content-wrap">' +
+              '<div class="msg-bubble">' + formatBubble(msg.content) + actionsHtml + "</div>" +
+              '<div class="msg-meta"><span>' + formatTime(msg.ts) + '</span><button type="button" class="copy-msg-btn">Copy</button></div>' +
+              "</div>";
+            var copyBtn = row.querySelector(".copy-msg-btn");
+            copyBtn.addEventListener("click", function () {
+              copyText(msg.content, copyBtn);
             });
           }
           messagesList.appendChild(row);
         });
-        chatScroll.scrollTop = chatScroll.scrollHeight;
+        requestAnimationFrame(function () {
+          chatScroll.scrollTop = chatScroll.scrollHeight;
+        });
       }
 
       function showTyping() {
@@ -2326,7 +2694,7 @@
         row.id = "typingRow";
         row.className = "msg-row bot";
         row.innerHTML =
-          '<div class="bot-avatar"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#050507"/><path d="M50 18 Q54 44 82 50 Q54 56 50 82 Q46 56 18 50 Q46 44 50 18 Z" fill="#FFFFFF"/></svg></div>' +
+          '<div class="bot-avatar"><svg viewBox="0 0 100 100" width="100%" height="100%"><circle cx="50" cy="50" r="46" fill="#050507"/><path d="M50 16 Q54 44 84 50 Q54 56 50 84 Q46 56 16 50 Q46 44 50 16 Z" fill="#FFFFFF"/></svg></div>' +
           '<div class="msg-content-wrap"><div class="msg-bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div></div>';
         messagesList.appendChild(row);
         chatScroll.scrollTop = chatScroll.scrollHeight;
@@ -2339,7 +2707,7 @@
 
       function sendMessage(overrideText) {
         var text = (overrideText !== undefined ? overrideText : chatInput.value).trim();
-        if (!text || isTyping) return;
+        if (!text || state.isTyping) return;
 
         var chat = getActiveChat();
         if (!chat) {
@@ -2349,34 +2717,39 @@
             updatedAt: Date.now(),
             messages: []
           };
-          chats.unshift(chat);
-          activeChatId = chat.id;
+          state.chats.unshift(chat);
+          state.activeChatId = chat.id;
         }
 
-        chat.messages.push({ role: "user", content: text });
+        chat.messages.push({ role: "user", content: text, ts: Date.now() });
         chat.updatedAt = Date.now();
         saveLocalChats();
-        cloud.saveChat(chat);
+        cloudBridge.saveChat(chat);
 
         chatInput.value = "";
         chatInput.style.height = "auto";
         sendBtn.disabled = true;
-        isTyping = true;
+        state.isTyping = true;
 
         renderSidebarHistory();
         renderMessages();
         showTyping();
 
-        var delay = 320 + Math.floor(Math.random() * 180);
+        var delay = 280 + Math.floor(Math.random() * 180);
         setTimeout(function () {
-          var reply = generateReply(text);
+          var res = generateReply(text);
           hideTyping();
-          chat.messages.push({ role: "bot", content: reply });
+          chat.messages.push({
+            role: "bot",
+            content: res.text,
+            actions: res.actions || null,
+            ts: Date.now()
+          });
           chat.updatedAt = Date.now();
           saveLocalChats();
-          cloud.saveChat(chat);
+          cloudBridge.saveChat(chat);
           renderMessages();
-          isTyping = false;
+          state.isTyping = false;
           sendBtn.disabled = chatInput.value.trim().length === 0;
         }, delay);
       }
@@ -2389,7 +2762,7 @@
       }
 
       function setAuthTab(tab) {
-        authTabMode = tab;
+        state.authTab = tab;
         tabSignIn.classList.toggle("active", tab === "signin");
         tabSignUp.classList.toggle("active", tab === "signup");
         authNameInput.style.display = tab === "signup" ? "block" : "none";
@@ -2417,8 +2790,11 @@
         applyTheme(curr === "dark" ? "light" : "dark", true);
       });
 
-      openSidebarBtn.addEventListener("click", openSidebar);
-      closeSidebarBtn.addEventListener("click", closeSidebar);
+      toggleSidebarBtn.addEventListener("click", toggleSidebar);
+      closeSidebarBtn.addEventListener("click", function () {
+        if (window.innerWidth >= 1024) sidebar.classList.add("collapsed");
+        else closeSidebar();
+      });
       sidebarBackdrop.addEventListener("click", closeSidebar);
 
       var modeBtns = document.querySelectorAll(".mode-pill-btn, .sidebar-mode-btn");
@@ -2431,7 +2807,7 @@
       chatInput.addEventListener("input", function () {
         chatInput.style.height = "auto";
         chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + "px";
-        sendBtn.disabled = isTyping || chatInput.value.trim().length === 0;
+        sendBtn.disabled = state.isTyping || chatInput.value.trim().length === 0;
       });
 
       chatInput.addEventListener("keydown", function (e) {
@@ -2444,7 +2820,7 @@
       sendBtn.addEventListener("click", function () { sendMessage(); });
 
       newChatBtn.addEventListener("click", function () {
-        activeChatId = null;
+        state.activeChatId = null;
         renderSidebarHistory();
         renderMessages();
         closeSidebar();
@@ -2452,18 +2828,9 @@
       });
 
       chatSearchInput.addEventListener("input", function (e) {
-        searchQuery = e.target.value;
+        state.searchQuery = e.target.value;
         renderSidebarHistory();
       });
-
-      var starterChips = document.querySelectorAll(".starter-chip");
-      for (var s = 0; s < starterChips.length; s++) {
-        starterChips[s].addEventListener("click", function () {
-          var dm = this.getAttribute("data-mode");
-          if (dm) setMode(dm, true);
-          sendMessage(this.getAttribute("data-prompt"));
-        });
-      }
 
       tabSignIn.addEventListener("click", function () { setAuthTab("signin"); });
       tabSignUp.addEventListener("click", function () { setAuthTab("signup"); });
@@ -2472,37 +2839,34 @@
       authModal.addEventListener("click", function (e) { if (e.target === authModal) closeAuthModal(); });
 
       sidebarAuthBtn.addEventListener("click", function () {
-        if (currentUser && cloud.signOutUser) {
-          cloud.signOutUser();
-        } else {
-          openAuthModal("signin");
-        }
+        if (state.user && cloudBridge.signOutUser) cloudBridge.signOutUser();
+        else openAuthModal("signin");
       });
 
       headerAuthBtn.addEventListener("click", function () {
-        if (currentUser) openSidebar();
+        if (state.user) toggleSidebar();
         else openAuthModal("signin");
       });
 
       googleSignInBtn.addEventListener("click", function () {
-        if (!cloud.ready || !cloud.signInGoogle) {
-          setAuthMessage("Cloud authentication is still connecting. Please try again in a moment.", "error");
+        if (!cloudBridge.ready || !cloudBridge.signInGoogle) {
+          setAuthMessage("Cloud authentication is connecting. Please try again in a moment.", "error");
           return;
         }
-        cloud.signInGoogle();
+        cloudBridge.signInGoogle();
       });
 
       authForm.addEventListener("submit", function (e) {
         e.preventDefault();
-        if (!cloud.ready) {
-          setAuthMessage("Cloud authentication is still connecting. Please try again in a moment.", "error");
+        if (!cloudBridge.ready) {
+          setAuthMessage("Cloud authentication is connecting. Please try again in a moment.", "error");
           return;
         }
         var email = authEmailInput.value.trim();
         var pass = authPassInput.value;
         var fullName = authNameInput.value.trim();
-        if (authTabMode === "signup" && cloud.signUpEmail) cloud.signUpEmail(email, pass, fullName);
-        else if (cloud.signInEmail) cloud.signInEmail(email, pass);
+        if (state.authTab === "signup" && cloudBridge.signUpEmail) cloudBridge.signUpEmail(email, pass, fullName);
+        else if (cloudBridge.signInEmail) cloudBridge.signInEmail(email, pass);
       });
 
       forgotPassBtn.addEventListener("click", function () {
@@ -2511,7 +2875,7 @@
           setAuthMessage("Enter your email address above first, then click Forgot Password.", "error");
           return;
         }
-        if (cloud.ready && cloud.resetPassword) cloud.resetPassword(email);
+        if (cloudBridge.ready && cloudBridge.resetPassword) cloudBridge.resetPassword(email);
       });
 
       if (window.visualViewport) {
@@ -2520,181 +2884,198 @@
       }
       window.addEventListener("resize", syncViewport);
 
-      // -------------------- J. NON-BLOCKING FIREBASE LAZY LOADER --------------------
-      async function initFirebaseCloud() {
-        try {
-          var firebaseConfig = {
-            apiKey: "AIzaSyD1iPcSDCGCZy6nIvR_YTXQeSwTl4KgVCw",
-            authDomain: "bublo-23cd5.firebaseapp.com",
-            databaseURL: "https://bublo-23cd5-default-rtdb.firebaseio.com",
-            projectId: "bublo-23cd5",
-            storageBucket: "bublo-23cd5.firebasestorage.app",
-            messagingSenderId: "282355707754",
-            appId: "1:282355707754:web:b9c0af1426259dd6607f13",
-            measurementId: "G-KJW4B9GJJM"
-          };
+      // Expose clean internal hooks for the non-blocking Firebase module
+      window.__BUBLO_CORE__ = {
+        state: state,
+        cloudBridge: cloudBridge,
+        LS_USER_NAME: LS_USER_NAME,
+        authSubmitBtn: authSubmitBtn,
+        setAuthMessage: setAuthMessage,
+        closeAuthModal: closeAuthModal,
+        showToast: showToast,
+        updateAuthUI: updateAuthUI,
+        setMode: setMode,
+        applyTheme: applyTheme,
+        saveLocalChats: saveLocalChats,
+        renderSidebarHistory: renderSidebarHistory,
+        renderMessages: renderMessages
+      };
 
-          var appMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
-          var authMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
-          var dbMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
-
-          var fbApp = appMod.initializeApp(firebaseConfig);
-          var fbAuth = authMod.getAuth(fbApp);
-          var fbDb = dbMod.getDatabase(fbApp);
-          var googleProvider = new authMod.GoogleAuthProvider();
-
-          cloud.saveProfile = async function () {
-            if (!currentUser) return;
-            try {
-              await dbMod.set(dbMod.ref(fbDb, "users/" + currentUser.uid + "/profile"), {
-                name: userName || currentUser.displayName || "",
-                email: currentUser.email || "",
-                mode: currentMode,
-                theme: document.documentElement.getAttribute("data-theme") || "dark",
-                updatedAt: Date.now()
-              });
-            } catch (_) {}
-          };
-
-          cloud.saveChat = async function (chat) {
-            if (!currentUser || !chat) return;
-            try {
-              await dbMod.set(dbMod.ref(fbDb, "users/" + currentUser.uid + "/chats/" + chat.id), chat);
-            } catch (_) {}
-          };
-
-          cloud.deleteChat = async function (chatId) {
-            if (!currentUser) return;
-            try {
-              await dbMod.remove(dbMod.ref(fbDb, "users/" + currentUser.uid + "/chats/" + chatId));
-            } catch (_) {}
-          };
-
-          cloud.signInGoogle = async function () {
-            setAuthMessage("", "");
-            try {
-              await authMod.signInWithPopup(fbAuth, googleProvider);
-              closeAuthModal();
-              showToast("Signed in with Google");
-            } catch (err) {
-              if (err && err.code === "auth/unauthorized-domain") {
-                setAuthMessage(
-                  "Domain not authorized (" + window.location.hostname + "). Add this domain in Firebase Console -> Authentication -> Settings -> Authorized domains.",
-                  "error"
-                );
-              } else if (err && err.code === "auth/popup-closed-by-user") {
-                setAuthMessage("Google sign-in popup was closed. Try again anytime.", "error");
-              } else {
-                setAuthMessage((err && err.message) || "Google sign-in failed.", "error");
-              }
-            }
-          };
-
-          cloud.signInEmail = async function (email, pass) {
-            setAuthMessage("", "");
-            authSubmitBtn.disabled = true;
-            try {
-              await authMod.signInWithEmailAndPassword(fbAuth, email, pass);
-              closeAuthModal();
-              showToast("Welcome back!");
-            } catch (err) {
-              setAuthMessage((err && err.message) || "Invalid email or password.", "error");
-            } finally {
-              authSubmitBtn.disabled = false;
-            }
-          };
-
-          cloud.signUpEmail = async function (email, pass, fullName) {
-            setAuthMessage("", "");
-            authSubmitBtn.disabled = true;
-            try {
-              var cred = await authMod.createUserWithEmailAndPassword(fbAuth, email, pass);
-              if (fullName) {
-                await authMod.updateProfile(cred.user, { displayName: fullName });
-                userName = fullName;
-                try { localStorage.setItem(LS_USER_NAME, userName); } catch (_) {}
-              }
-              closeAuthModal();
-              showToast("Account created & synced");
-            } catch (err) {
-              setAuthMessage((err && err.message) || "Sign up failed.", "error");
-            } finally {
-              authSubmitBtn.disabled = false;
-            }
-          };
-
-          cloud.resetPassword = async function (email) {
-            try {
-              await authMod.sendPasswordResetEmail(fbAuth, email);
-              setAuthMessage("Password reset link sent! Check your inbox.", "success");
-            } catch (err) {
-              setAuthMessage((err && err.message) || "Could not send reset email.", "error");
-            }
-          };
-
-          cloud.signOutUser = async function () {
-            try {
-              await authMod.signOut(fbAuth);
-              showToast("Signed out");
-            } catch (_) {}
-          };
-
-          authMod.onAuthStateChanged(fbAuth, async function (user) {
-            currentUser = user;
-            updateAuthUI(user);
-            if (user) {
-              try {
-                var snap = await dbMod.get(dbMod.ref(fbDb, "users/" + user.uid));
-                if (snap.exists()) {
-                  var data = snap.val();
-                  if (data.profile) {
-                    if (data.profile.name) {
-                      userName = data.profile.name;
-                      try { localStorage.setItem(LS_USER_NAME, userName); } catch (_) {}
-                    }
-                    if (data.profile.mode) setMode(data.profile.mode, false);
-                    if (data.profile.theme) applyTheme(data.profile.theme, false);
-                  }
-                  if (data.chats) {
-                    chats = Object.values(data.chats).sort(function (a, b) {
-                      return (b.updatedAt || 0) - (a.updatedAt || 0);
-                    });
-                    saveLocalChats();
-                  }
-                } else {
-                  await cloud.saveProfile();
-                  for (var idx = 0; idx < chats.length; idx++) {
-                    await cloud.saveChat(chats[idx]);
-                  }
-                }
-              } catch (_) {}
-              updateAuthUI(user);
-              renderSidebarHistory();
-              renderMessages();
-            }
-          });
-
-          cloud.ready = true;
-        } catch (_) {
-          // Offline or blocked CDN: app continues running 100% locally in Guest mode
-        }
-      }
-
-      // -------------------- K. BOOT CORE APP IMMEDIATELY --------------------
+      // -------------------- J. BOOT CORE APP IMMEDIATELY --------------------
       var savedTheme = "dark";
       try { savedTheme = localStorage.getItem(LS_THEME) || "dark"; } catch (_) {}
       applyTheme(savedTheme, false);
-      setMode(currentMode, false);
+      setMode(state.mode, false);
       loadLocalChats();
       updateAuthUI(null);
       renderSidebarHistory();
       renderMessages();
       syncViewport();
       playBubloIntro();
-
-      // Load Firebase asynchronously without ever blocking the UI or intro
-      setTimeout(initFirebaseCloud, 50);
     })();
+  </script>
+
+  <!-- ==================== 5. NON-BLOCKING FIREBASE AUTH & RTDB MODULE ==================== -->
+  <script type="module">
+    try {
+      const core = window.__BUBLO_CORE__;
+      if (core) {
+        const firebaseConfig = {
+          apiKey: "AIzaSyD1iPcSDCGCZy6nIvR_YTXQeSwTl4KgVCw",
+          authDomain: "bublo-23cd5.firebaseapp.com",
+          databaseURL: "https://bublo-23cd5-default-rtdb.firebaseio.com",
+          projectId: "bublo-23cd5",
+          storageBucket: "bublo-23cd5.firebasestorage.app",
+          messagingSenderId: "282355707754",
+          appId: "1:282355707754:web:b9c0af1426259dd6607f13",
+          measurementId: "G-KJW4B9GJJM"
+        };
+
+        const [appMod, authMod, dbMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")
+        ]);
+
+        const fbApp = appMod.initializeApp(firebaseConfig);
+        const fbAuth = authMod.getAuth(fbApp);
+        const fbDb = dbMod.getDatabase(fbApp);
+        const googleProvider = new authMod.GoogleAuthProvider();
+        const { state, cloudBridge } = core;
+
+        cloudBridge.saveProfile = async () => {
+          if (!state.user) return;
+          try {
+            await dbMod.set(dbMod.ref(fbDb, "users/" + state.user.uid + "/profile"), {
+              name: state.userName || state.user.displayName || "",
+              email: state.user.email || "",
+              mode: state.mode,
+              theme: document.documentElement.getAttribute("data-theme") || "dark",
+              updatedAt: Date.now()
+            });
+          } catch (_) {}
+        };
+
+        cloudBridge.saveChat = async (chat) => {
+          if (!state.user || !chat) return;
+          try {
+            await dbMod.set(dbMod.ref(fbDb, "users/" + state.user.uid + "/chats/" + chat.id), chat);
+          } catch (_) {}
+        };
+
+        cloudBridge.deleteChat = async (chatId) => {
+          if (!state.user) return;
+          try {
+            await dbMod.remove(dbMod.ref(fbDb, "users/" + state.user.uid + "/chats/" + chatId));
+          } catch (_) {}
+        };
+
+        cloudBridge.signInGoogle = async () => {
+          core.setAuthMessage("", "");
+          try {
+            await authMod.signInWithPopup(fbAuth, googleProvider);
+            core.closeAuthModal();
+            core.showToast("Signed in with Google");
+          } catch (err) {
+            if (err && err.code === "auth/unauthorized-domain") {
+              core.setAuthMessage(
+                "Domain not authorized (" + window.location.hostname + "). Add this domain in Firebase Console -> Authentication -> Settings -> Authorized domains.",
+                "error"
+              );
+            } else if (err && err.code === "auth/popup-closed-by-user") {
+              core.setAuthMessage("Google sign-in popup was closed. Try again anytime.", "error");
+            } else {
+              core.setAuthMessage((err && err.message) || "Google sign-in failed.", "error");
+            }
+          }
+        };
+
+        cloudBridge.signInEmail = async (email, pass) => {
+          core.setAuthMessage("", "");
+          core.authSubmitBtn.disabled = true;
+          try {
+            await authMod.signInWithEmailAndPassword(fbAuth, email, pass);
+            core.closeAuthModal();
+            core.showToast("Welcome back!");
+          } catch (err) {
+            core.setAuthMessage((err && err.message) || "Invalid email or password.", "error");
+          } finally {
+            core.authSubmitBtn.disabled = false;
+          }
+        };
+
+        cloudBridge.signUpEmail = async (email, pass, fullName) => {
+          core.setAuthMessage("", "");
+          core.authSubmitBtn.disabled = true;
+          try {
+            const cred = await authMod.createUserWithEmailAndPassword(fbAuth, email, pass);
+            if (fullName) {
+              await authMod.updateProfile(cred.user, { displayName: fullName });
+              state.userName = fullName;
+              try { localStorage.setItem(core.LS_USER_NAME, fullName); } catch (_) {}
+            }
+            core.closeAuthModal();
+            core.showToast("Account created & synced");
+          } catch (err) {
+            core.setAuthMessage((err && err.message) || "Sign up failed.", "error");
+          } finally {
+            core.authSubmitBtn.disabled = false;
+          }
+        };
+
+        cloudBridge.resetPassword = async (email) => {
+          try {
+            await authMod.sendPasswordResetEmail(fbAuth, email);
+            core.setAuthMessage("Password reset link sent! Check your inbox.", "success");
+          } catch (err) {
+            core.setAuthMessage((err && err.message) || "Could not send reset email.", "error");
+          }
+        };
+
+        cloudBridge.signOutUser = async () => {
+          try {
+            await authMod.signOut(fbAuth);
+            core.showToast("Signed out");
+          } catch (_) {}
+        };
+
+        authMod.onAuthStateChanged(fbAuth, async (user) => {
+          core.updateAuthUI(user);
+          if (user) {
+            try {
+              const snap = await dbMod.get(dbMod.ref(fbDb, "users/" + user.uid));
+              if (snap.exists()) {
+                const data = snap.val();
+                if (data.profile) {
+                  if (data.profile.name) {
+                    state.userName = data.profile.name;
+                    try { localStorage.setItem(core.LS_USER_NAME, state.userName); } catch (_) {}
+                  }
+                  if (data.profile.mode) core.setMode(data.profile.mode, false);
+                  if (data.profile.theme) core.applyTheme(data.profile.theme, false);
+                }
+                if (data.chats) {
+                  state.chats = Object.values(data.chats).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+                  core.saveLocalChats();
+                }
+              } else {
+                await cloudBridge.saveProfile();
+                for (let i = 0; i < state.chats.length; i++) {
+                  await cloudBridge.saveChat(state.chats[i]);
+                }
+              }
+            } catch (_) {}
+            core.updateAuthUI(user);
+            core.renderSidebarHistory();
+            core.renderMessages();
+          }
+        });
+
+        cloudBridge.ready = true;
+      }
+    } catch (_) {
+      // Offline or blocked CDN: app continues smoothly in local Guest mode
+    }
   </script>
 </body>
 </html>
